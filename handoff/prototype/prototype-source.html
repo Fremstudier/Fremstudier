@@ -1,0 +1,394 @@
+<title>Frem prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Layout: editorial index. Hairline rules, rows not cards, one green accent, square corners. */
+:root{--bg:#F6F4EE;--panel:#ECE9DE;--ink:#1B1F1C;--muted:#5C625D;--rule:#C9C4B6;--rule-soft:#E1DDD1;--accent:#1F5F4E;--accent-soft:#DDEADF;--on-accent:#FFFFFF;--met:#1B6B3B;--unmet:#A5420F;--unk:#585E5A;--focus:#1B5A4A;
+ --f-text:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--f-mono:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1210;--panel:#171D1A;--ink:#F1F3EE;--muted:#A2A9A4;--rule:#F1F3EE;--rule-soft:#2B332F;--accent:#86CDB2;--accent-soft:#1C3A31;--on-accent:#0E1210;--met:#7FD39B;--unmet:#F29A6B;--unk:#A2A9A4;--focus:#86CDB2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1210;--panel:#171D1A;--ink:#F1F3EE;--muted:#A2A9A4;--rule:#F1F3EE;--rule-soft:#2B332F;--accent:#86CDB2;--accent-soft:#1C3A31;--on-accent:#0E1210;--met:#7FD39B;--unmet:#F29A6B;--unk:#A2A9A4;--focus:#86CDB2;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);margin:0;font:400 18px/30px var(--f-text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font:400 14px/20px var(--f-text)}
+.muted{color:var(--muted)}
+.eyebrow{color:var(--muted);font:400 16px/24px var(--f-text);letter-spacing:0;text-transform:none}
+/* header */
+.top{border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:40px;min-height:76px}
+.logo{display:block;height:20px;width:auto;color:var(--ink)}
+.logo path{fill:currentColor}
+.nav{display:flex;gap:4px;list-style:none;flex:1}
+.nav a{display:flex;align-items:center;min-height:76px;padding:0 16px;text-decoration:none;font:500 15px/20px var(--f-text);border-bottom:3px solid transparent;margin-bottom:-1px}
+.nav a:hover{border-color:var(--rule-soft)}
+.nav a[aria-current="page"]{border-color:var(--ink)}
+.link-btn{background:none;border:0;color:var(--muted);font:500 14px/20px var(--f-text);cursor:pointer;padding:12px 0;text-decoration:underline;text-underline-offset:4px}
+.note{background:var(--ink);color:var(--bg);font:400 13px/18px var(--f-text);padding:8px 0}
+/* type */
+.d1{font:400 clamp(52px,9vw,136px)/.98 var(--f-text);letter-spacing:-.05em}
+.d2{font:400 clamp(38px,5vw,68px)/1.05 var(--f-text);letter-spacing:-.04em}
+.d3{font:500 24px/32px var(--f-text);letter-spacing:-.02em}
+.lead{font:400 21px/34px var(--f-text);max-width:32em;color:var(--muted)}
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 30px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--bg);font:500 15px/20px var(--f-text);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font:500 12px/18px var(--f-text);letter-spacing:0;text-transform:none;color:var(--muted)}
+.input,.select{background:#FBFAF5 !important;width:100%;min-height:56px;padding:0 18px;background:transparent;color:var(--ink);border:1px solid var(--rule-soft);border-radius:2px;font:400 17px/24px var(--f-text)}
+.input.big{min-height:72px;font-size:22px;border-color:var(--ink);border-radius:0;padding-left:28px}.searchline .btn{border-radius:0;min-height:72px}
+.err .input{border:2px solid var(--unmet)}
+.hint{font:500 13px/18px var(--f-text);color:var(--muted)}
+.errtxt{font:700 13px/18px var(--f-text);color:var(--unmet)}
+.check{display:flex;align-items:center;gap:12px;min-height:52px;font:400 17px/24px var(--f-text);cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--accent);border-radius:0}
+.tabs{display:flex;border-bottom:1px solid var(--rule)}
+.tabs a{padding:16px 28px 16px 0;margin-right:16px;font:500 16px/22px var(--f-text);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px;color:var(--muted)}
+.tabs a[aria-current="page"]{color:var(--ink);border-color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid currentColor;border-radius:2px;font:500 11px/16px var(--f-text);letter-spacing:.08em;text-transform:none;white-space:nowrap}
+.tag svg,.ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square;stroke-linejoin:miter}
+.tag.met{color:var(--met)}.tag.unmet{color:var(--unmet)}.tag.unk{color:var(--unk);border-style:dashed}
+.tag.off{color:var(--accent)}
+/* layout */
+main{padding-block:72px 180px}
+.stack{display:flex;flex-direction:column;gap:72px}
+.stack-s{display:flex;flex-direction:column;gap:22px}
+.rows{list-style:none;border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) 28px;gap:24px;align-items:center;padding:32px 0;border-bottom:1px solid var(--rule-soft);text-decoration:none;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;color:inherit;font:inherit}
+.row:hover{background:var(--panel)}
+.row .name{font:500 22px/30px var(--f-text);letter-spacing:-.02em}
+.row .cell small{display:block;font:500 11px/16px var(--f-text);letter-spacing:0;text-transform:none;color:var(--muted)}
+.row .cell{font:400 16px/22px var(--f-text);font-variant-numeric:tabular-nums}
+.row .go{justify-self:end}
+.row.uni{grid-template-columns:minmax(0,3fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) 28px}
+.hhead{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) 28px;gap:20px;padding:10px 0;font:700 11px/16px var(--f-text);letter-spacing:0;text-transform:none;color:var(--muted);border-bottom:1px solid var(--rule)}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+.fields{list-style:none;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.fields button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:92px;padding:0;background:none;border:0;border-bottom:1px solid var(--rule-soft);color:inherit;font:400 28px/36px var(--f-text);letter-spacing:-.03em;text-align:left;cursor:pointer}
+.fields button:hover{color:var(--accent)}
+.fields span.n{font:500 13px/18px var(--f-mono);color:var(--muted);letter-spacing:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;padding-block:32px 128px}
+.searchline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;max-width:860px}
+.searchline .input{border-right:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.facts div{padding:32px 24px 32px 0}
+.facts dt{font:500 11px/16px var(--f-text);letter-spacing:0;text-transform:none;color:var(--muted)}
+.facts dd{font:400 32px/40px var(--f-text);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:96px;align-items:start}
+.panel{border:1px solid var(--rule-soft);padding:40px;display:flex;flex-direction:column;gap:28px}
+.reqs{list-style:none;border-top:1px solid var(--rule)}
+.req{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:28px 0;border-bottom:1px solid var(--rule-soft)}
+.req b{font:500 18px/26px var(--f-text)}
+.req p{grid-column:1;color:var(--muted);font-size:15px;line-height:22px}
+.req .mono{grid-column:1/-1;color:var(--muted)}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font:400 14px/20px var(--f-text);color:var(--muted)}.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}.crumbs span[aria-hidden]{opacity:.5}
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;margin-top:0;border-top:1px solid var(--rule);padding-top:40px}
+.principles h3{font:500 20px/28px var(--f-text);letter-spacing:-.01em;margin-bottom:10px}
+.career{display:flex;flex-wrap:wrap;gap:8px}
+.career span{border:1px solid var(--rule-soft);padding:8px 18px;font:400 15px/22px var(--f-text);border-radius:2px}
+.tabbar{display:none}
+.tile-x{background:var(--panel);border-radius:0;padding:40px;display:flex;flex-direction:column;gap:14px;min-height:240px}
+.tile h3{font:500 24px/32px var(--f-text);letter-spacing:-.02em}
+.tile p{color:var(--muted)}
+.reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;border-top:1px solid var(--rule);padding-top:40px}
+.steps b{display:block;font:400 56px/56px var(--f-text);letter-spacing:-.04em;color:var(--accent);margin-bottom:16px}
+.steps h3{font:500 20px/28px var(--f-text);margin-bottom:8px}.steps p{color:var(--muted)}
+.band{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:56px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.band p{color:var(--ink)}
+.try{display:flex;flex-wrap:wrap;gap:8px 20px;font:400 15px/22px var(--f-text);color:var(--muted)}
+.try a{color:var(--ink);text-underline-offset:4px}
+@media (max-width:860px){.reasons,.band{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);gap:32px}.tile{padding:28px;min-height:0}.band{padding:32px;gap:24px}}
+@media (max-width:860px){
+ .nav{display:none}.top .wrap{justify-content:space-between}
+ main{padding-block:40px 190px}.stack{gap:56px}.hero{padding-bottom:80px}.panel{padding:24px}.fields button{min-height:76px;font-size:24px}.row{padding:26px 0}
+ .row,.row.uni,.hhead{grid-template-columns:minmax(0,1fr) 20px;gap:6px 12px}
+ .hhead{display:none}
+ .row .cell{display:inline}.row .cell small{display:inline;margin-right:6px}
+ .row .meta{display:flex;flex-wrap:wrap;gap:4px 16px;grid-column:1}
+ .filters,.cols,.principles,.fields{grid-template-columns:minmax(0,1fr)}
+ .cols{gap:48px}.principles{gap:36px}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .searchline{grid-template-columns:minmax(0,1fr)}.searchline .input{border-right:2px solid var(--ink);border-bottom:0}
+ .lead{font-size:18px;line-height:27px}
+ .tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--rule);padding:0 max(0px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px)}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;text-decoration:none;font:500 12px/16px var(--f-text);color:var(--muted);border-top:3px solid transparent;margin-top:-1px}
+ .tabbar a[aria-current="page"]{color:var(--ink);border-color:var(--accent)}
+ .tabbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2}
+}
+@media (min-width:861px){.row .meta{display:contents}.row .cell small{display:none}}
+
+.foot{border-top:1px solid var(--rule);margin-top:0;padding-block:56px 140px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:24px 56px;justify-content:space-between;align-items:flex-start}
+.foot ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px 32px}
+.foot a{text-decoration:none;font:400 15px/22px var(--f-text)}.foot a:hover{text-decoration:underline}
+details.faq{border-bottom:1px solid var(--rule-soft)}
+details.faq:first-of-type{border-top:1px solid var(--rule)}
+details.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:28px 0;font:400 22px/30px var(--f-text);letter-spacing:-.02em}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font:300 28px/28px var(--f-text);flex:none}
+details.faq[open] summary::after{content:"–"}
+details.faq p{padding:0 0 32px;max-width:40em;color:var(--muted)}
+.prose{max-width:40em;display:flex;flex-direction:column;gap:20px}
+.prose h2{font:500 22px/30px var(--f-text);letter-spacing:-.01em;margin-top:24px}
+.prose p,.prose li{color:var(--muted)}
+.prose ul{padding-left:20px}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.team div{aspect-ratio:4/5;background:var(--panel);display:flex;align-items:flex-end;padding:16px;font:400 13px/18px var(--f-mono);color:var(--muted)}
+.sticky-cta{display:none}
+.form{display:flex;flex-direction:column;gap:28px;max-width:560px}
+textarea.input{padding:16px 18px;min-height:160px;resize:vertical}
+@media (max-width:860px){
+ .team{grid-template-columns:minmax(0,1fr)}
+ .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom,0px));z-index:4;padding:12px max(16px,env(safe-area-inset-left,0px));background:var(--bg);border-top:1px solid var(--rule)}
+ .sticky-cta .btn{width:100%}
+ details.faq summary{font-size:19px;line-height:26px;padding:22px 0}
+}
+
+/* motion: restrained, all guarded by reduced-motion */
+html{scroll-behavior:smooth}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.top.hide{transform:translateY(-110%)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+#view{transition:opacity .2s ease,transform .2s ease}
+#view.out{opacity:0;transform:translateY(8px)}
+.js .rv:not(.in){opacity:0;transform:translateY(20px)}
+.rv{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.line>span{display:block;animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{transform:translateY(108%)}to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+.btn,.nav a,.tabbar a,.fields button,.tabs a{transition:background .25s,color .25s,border-color .25s}
+
+details.faq[open] p{animation:fade .4s cubic-bezier(.2,.7,.2,1)}
+.sticky-cta{transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.sticky-cta.off{transform:translateY(24px);opacity:0;pointer-events:none}
+a:not(.btn):not(.row):not(.nav a):hover{text-underline-offset:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv:not(.in){opacity:1;transform:none}}
+
+body{overflow-x:clip}
+.scene{position:relative;margin-left:calc(50% - 50vw);width:100vw;margin-top:-72px;overflow:hidden;background:#F1D7BB;isolation:isolate}
+.scene-art{position:absolute;inset:0;z-index:0}
+.ly{position:absolute;left:-3%;top:-2%;width:106%;height:104%;will-change:transform;pointer-events:none}
+.ly.birds{overflow:visible}
+.bird{animation:fly var(--d,12s) linear infinite;transform:translate(-80px,var(--y,160px))}
+@keyframes fly{from{transform:translate(-80px,var(--y,160px))}to{transform:translate(1700px,calc(var(--y,160px) - 90px))}}
+.scene-copy{position:relative;z-index:2;display:flex;flex-direction:column;gap:28px;padding-top:112px;padding-bottom:0;max-width:780px}
+.scene-ground{position:relative;z-index:1;width:100%;aspect-ratio:1600/760;margin-top:-2vw;overflow:hidden}
+.ly.gl{left:0;top:0;width:100%;height:100%}
+
+.scene-copy .lead{color:#3a3d38;max-width:30em}
+.scene .d1{font-size:clamp(48px,7vw,104px)}
+.marq{overflow:hidden;border-block:1px solid var(--rule-soft);margin-left:calc(50% - 50vw);width:100vw;padding:22px 0;background:var(--bg)}
+.marq .track{display:flex;gap:44px;width:max-content;animation:mq 60s linear infinite;font:400 34px/1.2 var(--f-text);letter-spacing:-.02em;color:var(--muted)}
+
+@keyframes mq{to{transform:translateX(-50%)}}
+.reason{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:96px;align-items:center;padding-block:56px;border-top:1px solid var(--rule-soft)}
+.reason.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.reason.rev .rv-art{order:2}
+.reason h3{font:400 clamp(30px,3.6vw,48px)/1.08 var(--f-text);letter-spacing:-.035em;margin-bottom:18px}
+.reason p{color:var(--muted);max-width:30em}
+.vig{width:100%;max-width:340px;height:auto;display:block}
+
+.rv-art{display:flex;justify-content:center}
+.journey{position:relative;margin-left:calc(50% - 50vw);width:100vw;aspect-ratio:1600/560;min-height:240px;overflow:hidden}
+.journey .ly{left:0;top:0;width:100%;height:100%}
+@media (max-width:860px){
+ .scene{margin-top:-40px}
+ .scene-copy{padding-top:56px}
+ .scene-ground{aspect-ratio:auto;height:420px;margin-top:24px}
+ .reason,.reason.rev{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:36px}.reason.rev .rv-art{order:0}
+ .rv-art{justify-content:flex-start}.vig{max-width:220px}
+ .marq .track{font-size:26px;gap:32px}
+}
+.krow{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;padding:32px 0;border-bottom:1px solid var(--rule-soft)}
+.krow:first-child{border-top:1px solid var(--rule)}
+.krow h3{font:500 22px/30px var(--f-text);letter-spacing:-.015em}.krow p{color:var(--muted);max-width:34em}
+.krow b{display:inline-block;width:2.2em;color:var(--accent);font-weight:400}
+.demo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:80px;align-items:start}
+.dres .drow{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid var(--rule-soft)}
+.dres .drow:first-child{border-top:1px solid var(--rule)}
+.dres .drow b{font:500 20px/28px var(--f-text);letter-spacing:-.01em;display:block}
+.dres .drow span.sub{color:var(--muted);font-size:15px}
+@media (max-width:860px){.krow,.demo{grid-template-columns:minmax(0,1fr);gap:12px}.demo{gap:32px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="38" result="d"/><feGaussianBlur in="d" stdDeviation="1.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="g"/><feColorMatrix in="g" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.5 1.2" result="gm"/><feComposite in="b" in2="gm" operator="in" result="sp"/><feMerge><feMergeNode in="b"/><feMergeNode in="sp"/></feMerge></filter>
+<filter id="edge" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+<filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="wave" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency="0.004 0.08" numOctaves="1" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22"/><feGaussianBlur stdDeviation="1.2"/></filter>
+</defs></svg>
+<div class="note"><div class="wrap">Prototype med eksempeldata. Universitetene finnes ikke.</div></div>
+<header class="top"><div class="wrap">
+ <a href="#start" aria-label="Frem, til forsiden"><svg class="logo" viewBox="0 0 846.6 209.0" role="img" aria-label="Frem"><path fill-rule="evenodd" d="LOGOPATH"/></svg></a>
+ <ul class="nav" id="nav"></ul>
+ <button class="link-btn" id="themeBtn" type="button" aria-label="Bytt mellom lys og mørk modus">Mørk modus</button>
+</div></header>
+<main><div class="wrap" id="view"></div></main>
+<nav class="tabbar" id="tabbar" aria-label="Hovedmeny"></nav>
+<script>
+const I={arrow:'<path d="M4 12h15M13 6l6 6-6 6"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',no:'<path d="M6 6l12 12M18 6L6 18"/>',q:'<path d="M9 9c0-1.7 1.3-3 3-3s3 1.2 3 2.8c0 2.4-3 2.4-3 5M12 18v.4"/>',s:'<path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/>',c:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',h:'<path d="M4 11l8-7 8 7v9H4z"/>'};
+const ic=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+/*ART*/
+const FIELDS=['Ingeniørfag','Økonomi og ledelse','Naturvitenskap','Helse','Samfunn og psykologi','Kunst, språk og media','Idrett og trening','Teknologi og data'];
+const U=[
+ {id:'northvale',name:'Northvale University',city:'Boston, Massachusetts',students:12400,tuition:52000,deadline:'1. jan.',src:'northvale.example',lang:'IELTS 7,0 eller TOEFL 100',type:'Privat',sport:['Svømming','Fotball']},
+ {id:'lakeshore',name:'Lakeshore College',city:'Chicago, Illinois',students:6100,tuition:38500,deadline:'15. jan.',src:'lakeshore.example',lang:'IELTS 6,5 eller TOEFL 90',type:'Privat',sport:['Basketball','Friidrett']},
+ {id:'pacificridge',name:'Pacific Ridge University',city:'Portland, Oregon',students:21800,tuition:29800,deadline:'1. des.',src:'pacificridge.example',lang:'IELTS 6,5 eller TOEFL 85',type:'Offentlig',sport:['Friidrett','Golf','Fotball']},
+ {id:'redstone',name:'Redstone State',city:'Austin, Texas',students:38200,tuition:24300,deadline:'1. des.',src:'redstone.example',lang:'IELTS 6,0 eller TOEFL 80',type:'Offentlig',sport:['Fotball','Tennis','Svømming']},
+ {id:'harborpoint',name:'Harbor Point College',city:'Charleston, South Carolina',students:3900,tuition:34100,deadline:'1. feb.',src:'harborpoint.example',lang:'IELTS 6,5 eller TOEFL 88',type:'Privat',sport:['Seiling','Tennis']},
+ {id:'aldervalley',name:'Alder Valley University',city:'Denver, Colorado',students:15600,tuition:41200,deadline:'5. jan.',src:'aldervalley.example',lang:'IELTS 7,0 eller TOEFL 95',type:'Privat',sport:['Langrenn','Alpint','Friidrett']}
+];
+const P=[
+ {id:'maskin',name:'Maskiningeniør',deg:'Bachelor',yrs:4,field:'Ingeniørfag',uni:'northvale',gpa:4.8,math:true,careers:['Produktutvikler','Prosjektingeniør','Energirådgiver'],desc:'Mekanikk, materialer og konstruksjon, med et obligatorisk praksissemester.'},
+ {id:'finans',name:'Økonomi og finans',deg:'Bachelor',yrs:4,field:'Økonomi og ledelse',uni:'northvale',gpa:4.9,math:true,careers:['Analytiker','Rådgiver','Gründer'],desc:'Investering, regnskap og markeder. Tett samarbeid med lokale selskaper.'},
+ {id:'psyk',name:'Psykologi',deg:'Bachelor',yrs:4,field:'Samfunn og psykologi',uni:'lakeshore',gpa:4.2,math:false,careers:['Rådgiver','Forsker','Personalansvarlig'],desc:'Brede grunnkurs og egne forskningsprosjekter fra andre år.'},
+ {id:'skriving',name:'Kreativ skriving',deg:'Bachelor',yrs:4,field:'Kunst, språk og media',uni:'lakeshore',gpa:4.0,math:false,careers:['Forfatter','Redaktør','Innholdsprodusent'],desc:'Små seminarer og veiledning av publiserte forfattere.'},
+ {id:'bio',name:'Biologi',deg:'Bachelor',yrs:4,field:'Naturvitenskap',uni:'pacificridge',gpa:4.0,math:true,careers:['Forsker','Naturforvalter','Laboratoriesjef'],desc:'Feltarbeid i skog og kyst, og laboratoriekurs fra første år.'},
+ {id:'miljo',name:'Miljøvitenskap',deg:'Bachelor',yrs:4,field:'Naturvitenskap',uni:'pacificridge',gpa:4.0,math:false,careers:['Miljørådgiver','Analytiker','Prosjektleder'],desc:'Klima, ressursforvaltning og politikk i samme studium.'},
+ {id:'arkitektur',name:'Arkitektur',deg:'Bachelor',yrs:5,field:'Kunst, språk og media',uni:'pacificridge',gpa:4.3,math:true,careers:['Arkitekt','Byplanlegger','Designer'],desc:'Femårig profesjonsstudium med studio hver dag og portefølje ved søknad.'},
+ {id:'sport',name:'Sportsvitenskap',deg:'Bachelor',yrs:4,field:'Idrett og trening',uni:'redstone',gpa:3.8,math:false,careers:['Trener','Fysiolog','Idrettsleder'],desc:'Treningsfysiologi og coaching. Mulig å kombinere med lagidrett.'},
+ {id:'info',name:'Informatikk',deg:'Bachelor',yrs:4,field:'Teknologi og data',uni:'redstone',gpa:3.9,math:true,careers:['Utvikler','Dataanalytiker','Produktleder'],desc:'Programmering, algoritmer og systemer, med valgfri spesialisering.'},
+ {id:'journal',name:'Journalistikk',deg:'Bachelor',yrs:4,field:'Kunst, språk og media',uni:'redstone',gpa:3.8,math:false,careers:['Journalist','Redaktør','Produsent'],desc:'Praksis i studentavisen og lokale redaksjoner fra første semester.'},
+ {id:'marin',name:'Marinbiologi',deg:'Bachelor',yrs:4,field:'Naturvitenskap',uni:'harborpoint',gpa:4.4,math:false,careers:['Marinbiolog','Havforsker','Akvakulturleder'],desc:'Feltstasjon ved kysten og tidlig forskningsdeltakelse.'},
+ {id:'bba',name:'Forretningsadministrasjon',deg:'Bachelor',yrs:4,field:'Økonomi og ledelse',uni:'harborpoint',gpa:4.4,math:false,careers:['Leder','Konsulent','Markedssjef'],desc:'Ledelse, økonomi og entreprenørskap i små klasser.'},
+ {id:'fysikk',name:'Fysikk',deg:'Bachelor',yrs:4,field:'Naturvitenskap',uni:'aldervalley',gpa:4.6,math:true,careers:['Forsker','Dataanalytiker','Ingeniør'],desc:'Teori og eksperimenter, med tilgang til fjellobservatorium.'},
+ {id:'sykepleie',name:'Sykepleie',deg:'Bachelor',yrs:4,field:'Helse',uni:'aldervalley',gpa:4.5,math:false,careers:['Sykepleier','Spesialsykepleier','Helseleder'],desc:'Klinisk praksis fra andre år og tett samarbeid med universitetssykehuset.'}
+];
+const WHY={maskin:'Du lærer å bygge ting som virker, og får praksis hos selskaper allerede mens du studerer.',finans:'Et studium der du jobber med ekte case fra første år, i en av USAs største finansbyer.',psyk:'Du får egne forskningsprosjekter tidlig, og lærere som kjenner deg ved navn.',skriving:'Små seminarer der du får tilbakemelding fra forfattere som selv er utgitt.',bio:'Feltarbeid ute og lab inne. Du jobber med ekte forskning før du er ferdig.',miljo:'Klima og ressursforvaltning på en av USAs mest miljøbevisste kyster.',arkitektur:'Studio hver dag. Du bygger opp en portefølje som åpner dører i hele verden.',sport:'Treningsfysiologi og coaching på en skole der idrett er en stor del av hverdagen.',info:'Programmering og systemer på et av landets største studiemiljøer innen data.',journal:'Du jobber i studentavisen fra første semester, og bygger et stort utvalg arbeidsprøver.',marin:'Du studerer havet med havet utenfor døren, og får være med på forskning tidlig.',bba:'Små klasser og tett kontakt med lokalt næringsliv gjør at du får bruke det du lærer.',fysikk:'Eksperimenter i fjellene og tilgang til et observatorium du neppe finner hjemme.',sykepleie:'Klinisk praksis fra andre år på et stort universitetssykehus.'};
+const uni=id=>U.find(u=>u.id===id);
+const VER='12.09.2026';
+const S={q:'',field:'',price:'',gpa:'4,6',r1:false,lang:'ingen',prog:'maskin'};
+const nf=n=>n.toLocaleString('nb-NO').replace(/ /g,' ');
+const usd=n=>nf(n)+' USD';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const g=()=>{const n=parseFloat(String(S.gpa).replace(',','.'));return isNaN(n)?null:n};
+const bad=()=>{const n=g();return n===null||n<1||n>6};
+const fmt=n=>String(n).replace('.',',');
+function reqs(p){const u=uni(p.uni),n=g(),r=[];
+ r.push(bad()?{w:'Karaktersnitt fra videregående',s:'unk',d:'Skriv inn snittet ditt mellom 1,0 og 6,0.'}:{w:'Karaktersnitt fra videregående',s:n>=p.gpa?'met':'unmet',d:`Du har ${fmt(n)}, og kravet er ${fmt(p.gpa)}.`});
+ if(p.math)r.push(S.r1?{w:'Matematikk R1 eller tilsvarende',s:'met',d:'Faget er lagt inn i profilen din.'}:{w:'Matematikk R1 eller tilsvarende',s:'unmet',d:'Faget mangler i profilen din. Legg det inn hvis du har det.'});
+ r.push({w:'Språktest ('+u.lang+')',s:'unk',d:'Dokumenteres separat hos universitetet.'});
+ return r.map(x=>({...x,src:u.src}))}
+const LBL={met:['Oppfylt','ok'],unmet:['Ikke oppfylt','no'],unk:['Kan ikke vurderes','q']};
+const reqHtml=r=>`<li class="req"><b>${esc(r.w)}</b><span class="tag ${r.s}">${ic(LBL[r.s][1])}${LBL[r.s][0]}</span><p>${esc(r.d)}</p><span class="mono">Kilde: <a href="https://${r.src}" target="_blank" rel="noopener">admissions.${r.src}</a> · kontrollert ${VER}</span></li>`;
+const progRow=p=>{const u=uni(p.uni);return `<a class="row" href="#studie/${p.id}"><div><div class="name">${esc(p.name)}</div><div class="muted" style="font-size:15px">${esc(u.name)}, ${esc(u.city.split(',')[0])}</div></div><div class="cell fieldcell"><small>Fagområde</small>${esc(p.field)}</div><div class="meta"><div class="cell"><small>Nivå</small>${p.deg}, ${p.yrs} år</div><div class="cell"><small>Skolepenger</small>${usd(u.tuition)}</div><div class="cell"><small>Frist</small>${u.deadline}</div></div></a>`};
+const uniRow=u=>{const n=P.filter(p=>p.uni===u.id).length;return `<a class="row uni" href="#universitet/${u.id}"><div><div class="name">${esc(u.name)}</div><div class="muted" style="font-size:15px">${esc(u.city)}</div></div><div class="meta"><div class="cell"><small>Type</small>${u.type}</div><div class="cell"><small>Studier</small>${n}</div><div class="cell"><small>Skolepenger</small>${usd(u.tuition)}</div><div class="cell"><small>Frist</small>${u.deadline}</div></div></a>`};
+function fp(){const q=S.q.trim().toLowerCase();return P.filter(p=>{const u=uni(p.uni);
+ if(q&&!(p.name+' '+p.field+' '+u.name+' '+u.city+' '+p.careers.join(' ')).toLowerCase().includes(q))return false;
+ if(S.field&&p.field!==S.field)return false;if(S.price==='lav'&&u.tuition>=35000)return false;return true})}
+const mapUrl=u=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(u.name+' '+u.city);
+function demoRows(){return ['maskin','bio','sport','psyk'].map(id=>{const p=P.find(x=>x.id===id),r=reqs(p).filter(x=>x.s!=='unk'),m=r.filter(x=>x.s==='met').length;const st=bad()?'unk':m===r.length?'met':'unmet';const txt=bad()?'Legg inn snittet':m===r.length?'Oppfyller kravene':`${m} av ${r.length} krav oppfylt`;return `<a class="drow" href="#studie/${p.id}" style="text-decoration:none"><span><b>${esc(p.name)}</b><span class="sub">${esc(uni(p.uni).name)}</span></span><span class="tag ${st}">${ic(st==='met'?'ok':st==='unmet'?'no':'q')}${txt}</span></a>`}).join('')}
+function related(p){const l=P.filter(x=>x.field===p.field&&x.id!==p.id);if(!l.length)return '';return `<section class="stack-s"><h2 class="d3">Flere innen ${esc(p.field.toLowerCase())}</h2><div class="rows">${l.map(progRow).join('')}</div></section>`}
+const rule='Sortert A–Å. Betalt synlighet kan aldri endre rekkefølgen.';
+function progList(){const l=fp().sort((a,b)=>a.name.localeCompare(b.name,'nb'));
+ return `<p class="mono muted" aria-live="polite" id="count">${l.length} av ${P.length} studier · ${rule}</p>`+(l.length?`<div class="hhead"><span>Studium</span><span>Fagområde</span><span>Nivå</span><span>Skolepenger</span><span>Frist</span><span></span></div><div class="rows">${l.map(progRow).join('')}</div>`:`<div class="stack-s" style="padding:48px 0;border-top:2px solid var(--rule)"><h2 class="d3">Ingen studier passer akkurat nå</h2><p class="muted" style="max-width:32em">Fjern et filter, eller søk på noe bredere, for eksempel et fagområde i stedet for et studienavn.</p><div><button class="btn alt" type="button" id="clear">Fjern filtre</button></div></div>`)}
+const V={
+ nf(){return `<div class="stack-s" style="padding-block:64px 24px"><p class="eyebrow">404</p><h1 class="d1">Her var det tomt.</h1><p class="lead">Siden du leter etter finnes ikke, eller har flyttet. Prøv å søke etter studiet i stedet.</p><div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:24px"><a class="btn" href="#utforsk">Utforsk studier</a><a class="btn alt" href="#start">Til forsiden</a></div></div>`},
+ om(){return `<div class="stack"><div class="stack-s"><p class="eyebrow">Om Frem</p><h1 class="d1" style="font-size:clamp(44px,7vw,96px)">Vi bygger det vi selv trengte.</h1><p class="lead">Frem hjelper unge å finne ut hva de kan bli, hvor de kan ta utdanningen og om de rekker det. Alt med kilde, og gratis for deg.</p></div>
+ <section class="prose"><h2>Slik finansieres Frem</h2><p>Skolene betaler, ikke du. De kan kjøpe verktøy for å følge opp interesserte og merkede plasser. Betalt synlighet kan aldri endre rekkefølgen i søk eller lister, og den er alltid merket.</p><h2>Slik holder vi opplysningene riktige</h2><p>Hver opplysning har kilde og kontrolldato. Opplysninger som er for gamle, vises ikke som bekreftet.</p></section>
+ <section class="stack-s"><h2 class="d3">Teamet</h2><div class="team"><div>Bilde av teamet settes inn her</div><div>Bilde settes inn her</div><div>Bilde settes inn her</div></div><p class="mono muted">Navn og bilder legges inn før lansering.</p></section></div>`},
+ kontakt(){return `<div class="stack"><div class="stack-s"><p class="eyebrow">Kontakt</p><h1 class="d2">Fortell oss hva du lurer på.</h1><p class="lead">Vi svarer innen to virkedager.</p></div>
+ <form class="form" id="cf" novalidate><div class="field"><label for="ce">E-post</label><input class="input" id="ce" type="email" autocomplete="email" placeholder="navn@eksempel.no"></div><div class="field"><label for="cm">Melding</label><textarea class="input" id="cm"></textarea></div><div><button class="btn" type="submit">Send melding</button></div><p class="mono muted">Prototype: meldingen sendes ikke noe sted.</p></form></div>`},
+ takk(){return `<div class="stack-s" style="padding-block:64px 24px"><p class="eyebrow">Mottatt</p><h1 class="d1" style="font-size:clamp(44px,7vw,96px)">Takk.</h1><p class="lead">Vi har fått meldingen din og svarer innen to virkedager.</p><p class="mono muted">Prototype: ingenting er sendt.</p><div style="margin-top:24px"><a class="btn" href="#utforsk">Utforsk studier</a></div></div>`},
+ vilkar(){return `<div class="stack"><div class="stack-s"><p class="eyebrow">Utkast</p><h1 class="d2">Vilkår</h1><p class="lead">Dette er et utkast til struktur. Teksten må vurderes av jurist før lansering.</p></div><section class="prose"><h2>Hva vilkårene skal dekke</h2><ul><li>Hvem som kan bruke Frem, og aldersgrenser</li><li>At karaktersjekken er veiledning og ikke et opptaksvedtak</li><li>At opplysningene kommer fra skolene, med kilde og kontrolldato</li><li>Hvordan skoler kan betale, og at betalt synlighet alltid er merket og aldri påvirker rekkefølgen</li><li>Ansvar, opphavsrett og hvordan du kontakter oss</li></ul></section></div>`},
+ personvern(){return `<div class="stack"><div class="stack-s"><p class="eyebrow">Utkast</p><h1 class="d2">Personvern</h1><p class="lead">Dette er et utkast til struktur. Teksten må vurderes av jurist før lansering.</p></div>
+ <section class="prose"><h2>Hva prototypen lagrer</h2><p>Ingenting. Karakterene du skriver inn blir i nettleseren din og forsvinner når du lukker siden.</p><h2>Det vi skal beskrive før lansering</h2><ul><li>Hvem som er behandlingsansvarlig</li><li>Hvilke opplysninger vi samler inn, og hvorfor</li><li>Behandlingsgrunnlag, og samtykke fra foresatte for de under aldersgrensen</li><li>Hvor lenge vi lagrer, og hvordan du sletter kontoen din</li><li>Hvem vi deler med. Vi selger aldri personopplysninger.</li><li>Informasjonskapsler. Vi bruker ikke sporing til reklame.</li></ul></section></div>`},
+ start(){const H=ART.hero,J=ART.journey,Vg=ART.vig;return `<section class="scene" id="scene"><div class="scene-art"><svg class="ly" data-ly="sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${H.skyInner}</svg></div>
+ <div class="wrap"><div class="scene-copy"><p class="eyebrow">For deg som vil studere utenfor Norge</p><h1 class="d1"><span class="line"><span>Studer der</span></span><span class="line"><span style="animation-delay:.1s">det skjer.</span></span></h1>
+ <p class="lead">Fra idrettsstipend i Texas til marinbiologi i Charleston. Frem viser deg hva du kan bli, hvor du kan ta det, og om karakterene dine rekker.</p>
+ <div class="stack-s"><form class="searchline" id="hs" role="search"><label for="hq" style="position:absolute;left:-9999px">Søk etter studie</label><input class="input big" id="hq" placeholder="Søk etter studie, for eksempel biologi" autocomplete="off"><button class="btn" type="submit" style="padding:0 40px">Søk</button></form>
+ <p class="try">Prøv: <a href="#utforsk" data-q="Biologi">Biologi</a> <a href="#utforsk" data-q="Informatikk">Informatikk</a> <a href="#utforsk" data-q="Sportsvitenskap">Sportsvitenskap</a> <a href="#utforsk" data-q="Arkitektur">Arkitektur</a></p></div></div></div>
+ <div class="scene-ground"><svg class="ly gl birds" data-ly="birds" viewBox="0 140 1600 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART.birds}</svg>${['far','mid','near','water','fore'].map(k=>H[k].replace('class="ly"','class="ly gl" data-ly="'+k+'"').replace('viewBox="0 0 1600 900"','viewBox="0 140 1600 760"')).join('')}</div></section>
+ <div class="marq" aria-hidden="true"><div class="track">${[...FIELDS,...FIELDS].map(f=>`<span>${f}</span>`).join('')}</div></div>
+ <section class="stack" style="gap:24px;margin-block:140px"><div class="stack-s" style="margin-bottom:32px"><p class="eyebrow">Hvorfor studere i utlandet</p><h2 class="d2" style="max-width:14em">Du kan ta et helt annet løp.</h2></div>
+ <div class="reason"><div class="rv-art">${Vg.books}</div><div><h3>Studier du ikke finner hjemme</h3><p>Mange skoler tilbyr fag og kombinasjoner som ikke finnes i Norge, fra marinbiologi til sportsvitenskap og arkitektur.</p></div></div>
+ <div class="reason rev"><div class="rv-art">${Vg.clock}</div><div><h3>Idrett og studier samtidig</h3><p>I USA kan du ta en utdanning mens du konkurrerer på høyt nivå, og noen skoler gir stipend til idrettsutøvere.</p></div></div>
+ <div class="reason"><div class="rv-art">${Vg.bag}</div><div><h3>Du vokser</h3><p>Nytt land, nye folk og et nytt språk i hverdagen. Det gjør noe med deg, og arbeidsgivere merker det.</p></div></div>
+ <div class="reason rev"><div class="rv-art">${Vg.globe}</div><div><h3>Et nettverk i hele verden</h3><p>Du blir kjent med folk fra alle verdensdeler, og kontaktene følger deg videre i livet.</p></div></div></section>
+ <section class="stack-s" style="margin-bottom:140px"><p class="eyebrow">Slik går du frem</p><div class="journey" id="journey">${['sky','land','sea'].map(k=>J[k]).join('')}${J.path}</div><div class="stack-s" style="gap:0"><div class="krow"><h3><b>1</b>Finn studiet</h3><p>Søk eller bla etter fagområde, og se hvilke skoler som tilbyr det.</p></div><div class="krow"><h3><b>2</b>Sjekk karakterene</h3><p>Legg inn snittet fra videregående og se hva som mangler, krav for krav.</p></div><div class="krow"><h3><b>3</b>Se frister og kostnader</h3><p>Alt med kilde og dato, slik at du vet at det stemmer.</p></div><div class="krow"><h3><b>4</b>Søk hos skolen</h3><p>Du søker direkte hos skolen. Frem hjelper deg å komme dit.</p></div></div></section>
+ <section class="stack-s" style="margin-bottom:140px"><p class="eyebrow">Utforsk etter fagområde</p><ul class="fields">${FIELDS.map(f=>`<li><button type="button" data-field="${esc(f)}"><span>${esc(f)}</span><span class="n">${P.filter(p=>p.field===f).length} ${P.filter(p=>p.field===f).length===1?'studium':'studier'}</span></button></li>`).join('')}</ul></section>
+ <section class="band" style="margin-bottom:140px"><div class="stack-s"><p class="eyebrow">Penger</p><h2 class="d2" style="font-size:clamp(32px,4vw,52px)">Hva koster det, og hva kan du få støtte til?</h2></div><div class="stack-s"><p>Skolepenger i USA varierer mye. I eksempeldataene våre er de fra 24 000 til 52 000 USD i året. Lånekassen kan gi støtte til hele grader i utlandet, og noen skoler gir stipend, blant annet til idrettsutøvere.</p><p>Vi viser skolens egne tall og lenker til Lånekassen, slik at du kan regne selv.</p><p><a href="https://www.lanekassen.no" target="_blank" rel="noopener" style="text-underline-offset:4px">Les om støtte hos Lånekassen</a></p></div></section>
+ <section class="demo" style="margin-bottom:140px" aria-labelledby="dh"><div class="stack-s"><h2 class="d2" id="dh" style="font-size:clamp(32px,4vw,52px)">Prøv selv.</h2><p class="muted" style="max-width:24em">Skriv inn snittet ditt og se hva som skjer med studiene under.</p>
+<div class="field" style="max-width:260px"><label for="dg">Karaktersnitt (1,0 til 6,0)</label><input class="input" id="dg" inputmode="decimal" value="${esc(S.gpa)}" autocomplete="off"></div><label class="check"><input type="checkbox" id="dr" ${S.r1?'checked':''}>Jeg har Matematikk R1</label></div><div class="dres" id="dres" aria-live="polite">${demoRows()}</div></section>
+<section class="stack-s" aria-labelledby="faqh"><div class="eyebrow" id="faqh">Vanlige spørsmål</div><div>${FAQ.map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
+ <section class="stack-s" style="margin-top:140px;gap:0"><h2 class="d3" style="margin-bottom:24px">Slik jobber vi</h2><div class="krow"><h3>Kilde på alt</h3><p>Hver opplysning viser hvor den kommer fra og når vi sist kontrollerte den.</p></div><div class="krow"><h3>Rekkefølgen er lik for alle</h3><p>Skoler som betaler får merkede plasser. De kan aldri kjøpe en høyere plass i søk eller lister.</p></div><div class="krow"><h3>Frem er gratis for deg</h3><p>Skolene betaler for tjenestene sine.</p></div></section>`},
+ utforsk(tab){const st=tab!=='universiteter';
+  return `<div class="stack"><h1 class="d2">Utforsk</h1><div class="tabs" role="tablist"><a href="#utforsk" ${st?'aria-current="page"':''}>Studier</a><a href="#utforsk/universiteter" ${!st?'aria-current="page"':''}>Universiteter</a></div>`+
+  (st?`<div class="filters"><div class="field"><label for="q">Søk</label><input class="input" id="q" type="search" value="${esc(S.q)}" placeholder="Studium, fagområde eller by" autocomplete="off"></div><div class="field"><label for="ff">Fagområde</label><select class="select" id="ff"><option value="">Alle</option>${FIELDS.map(f=>`<option ${S.field===f?'selected':''}>${f}</option>`).join('')}</select></div><div class="field"><label for="fp">Skolepenger</label><select class="select" id="fp"><option value="">Alle</option><option value="lav" ${S.price==='lav'?'selected':''}>Under 35 000 USD</option></select></div></div><div id="results" class="stack-s">${progList()}</div>`:
+  `<p class="mono muted">${U.length} universiteter · ${rule}</p><div><div class="hhead" style="grid-template-columns:minmax(0,3fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) 28px"><span>Universitet</span><span>Type</span><span>Studier</span><span>Skolepenger</span><span>Frist</span><span></span></div><div class="rows">${[...U].sort((a,b)=>a.name.localeCompare(b.name,'nb')).map(uniRow).join('')}</div></div>`)+`</div>`},
+ studie(id){const p=P.find(x=>x.id===id)||P[0],u=uni(p.uni);S.prog=p.id;
+  return `<div class="stack"><nav class="crumbs" aria-label="Brødsmulesti"><a href="#start">Frem</a><span aria-hidden="true">/</span><a href="#utforsk">Studier</a><span aria-hidden="true">/</span><span>${esc(p.name)}</span></nav>
+  <div class="stack-s"><div class="eyebrow">${esc(p.field)} · ${p.deg}, ${p.yrs} år</div><h1 class="d1" style="font-size:clamp(44px,8vw,96px)">${esc(p.name)}</h1><p class="lead">${esc(p.desc)}</p><p><a href="#universitet/${u.id}" style="font-weight:700">${esc(u.name)}</a>, ${esc(u.city)} <span class="tag off" style="margin-left:8px">${ic('ok')}Offisiell</span></p></div>
+  <dl class="facts"><div><dt>Skolepenger per år</dt><dd>${usd(u.tuition)}</dd></div><div><dt>Søknadsfrist</dt><dd>${u.deadline}</dd></div><div><dt>Varighet</dt><dd>${p.yrs} år</dd></div><div><dt>Studenter ved skolen</dt><dd>${nf(u.students)}</dd></div></dl>
+  <p class="mono muted">Kilde: <a href="https://${u.src}" target="_blank" rel="noopener">${u.src}</a> · kontrollert ${VER}</p>
+  <section class="stack-s"><h2 class="d3">Hvorfor dette studiet?</h2><p class="lead" style="color:var(--ink)">${esc(WHY[p.id]||p.desc)}</p><p class="mono muted">Beskrivelse fra Frem basert på skolens egne sider (eksempeldata).</p></section><section class="stack-s"><h2 class="d3">Hva koster det?</h2><p style="max-width:36em">Skolepengene er ${usd(u.tuition)} i året. Lånekassen kan gi støtte til hele grader i utlandet, og noen skoler gir stipend. <a href="https://www.lanekassen.no" target="_blank" rel="noopener" style="text-underline-offset:4px">Les om støtte hos Lånekassen</a>.</p></section><section class="stack-s"><h2 class="d3">Rekker karakterene dine?</h2><ul class="reqs">${reqs(p).map(reqHtml).join('')}</ul><div><a class="btn alt" href="#kalkulator">Endre karakterer</a></div></section>
+  <section class="stack-s"><h2 class="d3">Hva kan du bli?</h2><div class="career">${p.careers.map(c=>`<span>${c}</span>`).join('')}</div><p class="mono muted">Eksempler fra skolens egen statistikk over alumni.</p></section>${related(p)}<section class="stack-s"><h2 class="d3">Hvor ligger skolen?</h2><p><a href="${mapUrl(u)}" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">Vis ${esc(u.city)} på kart og få veibeskrivelse</a></p></section></div><div class="sticky-cta"><a class="btn" href="#kalkulator">Sjekk karakterene dine</a></div>`},
+ uni(id){const u=uni(id)||U[0],ps=P.filter(p=>p.uni===u.id);
+  return `<div class="stack"><nav class="crumbs" aria-label="Brødsmulesti"><a href="#start">Frem</a><span aria-hidden="true">/</span><a href="#utforsk/universiteter">Universiteter</a><span aria-hidden="true">/</span><span>${esc(u.name)}</span></nav><div class="stack-s"><div class="eyebrow">${u.type} · ${esc(u.city)}</div><h1 class="d1" style="font-size:clamp(44px,8vw,96px)">${esc(u.name)}</h1></div>
+  <dl class="facts"><div><dt>Studenter</dt><dd>${nf(u.students)}</dd></div><div><dt>Skolepenger per år</dt><dd>${usd(u.tuition)}</dd></div><div><dt>Søknadsfrist</dt><dd>${u.deadline}</dd></div><div><dt>Idrettslag</dt><dd>${u.sport.length} sporter</dd></div></dl>
+  <p class="mono muted">Kilde: <a href="https://${u.src}" target="_blank" rel="noopener">${u.src}</a> · kontrollert ${VER}</p>
+  <section class="stack-s"><h2 class="d3">Studier her</h2><div class="rows">${ps.map(progRow).join('')}</div></section>
+  <section class="stack-s"><h2 class="d3">Idrett</h2><div class="career">${u.sport.map(s=>`<span>${s}</span>`).join('')}</div><p class="mono muted">Trenerkontakt kommer i en senere versjon.</p></section></div>`},
+ kalk(){const p=P.find(x=>x.id===S.prog)||P[0],r=reqs(p),c=r.filter(x=>x.s==='met').length,t=r.filter(x=>x.s!=='unk').length;
+  return `<div class="stack"><div class="stack-s"><h1 class="d2">Sjekk karakterene dine</h1><p class="lead">Se om du oppfyller kravene til et studium, krav for krav. Sjekken er veiledning. Skolen avgjør selv hvem som får plass.</p></div>
+  <div class="cols"><form class="panel" onsubmit="return false" novalidate><h2 class="d3">Din profil</h2>
+   <div class="field ${bad()?'err':''}"><label for="gpa">Karaktersnitt (1,0 til 6,0)</label><input class="input" id="gpa" inputmode="decimal" value="${esc(S.gpa)}" autocomplete="off" ${bad()?'aria-invalid="true" aria-describedby="ge"':''}>${bad()?'<span class="errtxt" id="ge">Skriv et tall mellom 1,0 og 6,0.</span>':'<span class="hint">Snittet fra videregående, slik det står på vitnemålet.</span>'}</div>
+   <label class="check"><input type="checkbox" id="r1" ${S.r1?'checked':''}>Jeg har Matematikk R1</label>
+   <div class="field"><label for="lang">Språktest</label><select class="select" id="lang"><option value="ingen">Ikke tatt ennå</option><option value="ielts" ${S.lang==='ielts'?'selected':''}>IELTS</option><option value="toefl" ${S.lang==='toefl'?'selected':''}>TOEFL</option></select></div>
+   <div class="field"><label for="prog">Studium</label><select class="select" id="prog">${P.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)}, ${esc(uni(x.uni).name)}</option>`).join('')}</select></div></form>
+  <section class="stack-s" aria-live="polite"><h2 class="d3">${esc(p.name)}, ${esc(uni(p.uni).name)}</h2><p style="font:700 22px/30px var(--f-text)">${t&&!bad()?`Du oppfyller ${c} av ${t} krav som vi kan vurdere.`:'Legg inn snittet ditt for å se resultatet.'}</p><ul class="reqs">${r.map(reqHtml).join('')}</ul><div><a class="btn alt" href="#studie/${p.id}">Se studiet</a></div></section></div></div>`}
+};
+const FAQ=[['Koster Frem noe for meg?','Nei. Frem er gratis for deg som elev og forelder. Skolene betaler for tjenestene sine.'],['Hvordan tjener Frem penger?','Skoler kan betale for egne verktøy og for merkede plasser. Betalt synlighet kan aldri endre rekkefølgen i søk og lister, og den er alltid merket.'],['Hvor kommer opplysningene fra?','Fra skolenes egne sider. Hver opplysning viser kilden og datoen vi sist kontrollerte den. Er den gammel, sier vi det.'],['Gir karaktersjekken meg plass?','Den viser om du oppfyller kravene slik de står hos skolen. Skolen avgjør selv hvem som får plass.'],['Hva gjør dere med mine data?','Så lite som mulig. Du trenger ikke logge inn for å utforske. Vi selger aldri personopplysninger, og for deg under 18 gjelder egne regler for samtykke.']];
+const NAV=[['utforsk','Utforsk','s'],['kalkulator','Karakterer','c'],['start','Forside','h']];
+function route(){const h=(location.hash||'#start').slice(1),[n,a]=h.split('/');let k='start',html;
+ if(n==='utforsk'){k='utforsk';html=V.utforsk(a)}else if(n==='studie'){k='utforsk';html=V.studie(a)}else if(n==='universitet'){k='utforsk';html=V.uni(a)}else if(n==='kalkulator'){k='kalkulator';html=V.kalk()}else if(['om','kontakt','takk','personvern','vilkar'].includes(n)){html=V[n]();k=''}else if(n==='start'||n===''){html=V.start()}else{html=V.nf();k=''}
+ document.getElementById('view').innerHTML=html;
+ document.getElementById('nav').innerHTML=NAV.map(([x,l])=>`<li><a href="#${x}" ${x===k?'aria-current="page"':''}>${l}</a></li>`).join('');
+ document.getElementById('tabbar').innerHTML=NAV.map(([x,l,i])=>`<a href="#${x}" ${x===k?'aria-current="page"':''}>${l}</a>`).join('');
+ document.getElementById('view').insertAdjacentHTML('beforeend',FOOT);setMeta(n,a);window.scrollTo(0,0);reveal();initScene()}
+const FOOT=`<footer class="foot" style="margin-top:120px;padding-bottom:0;border-top:1px solid var(--rule)"><div class="wrap" style="padding:0;padding-top:48px"><span class="mono muted">Frem · Discover what you can become</span><ul><li><a href="#om">Om oss</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#personvern">Personvern</a></li><li><a href="#vilkar">Vilkår</a></li></ul></div></footer>`;
+const TITLES={start:'Frem | Finn studiet og se om karakterene rekker',utforsk:'Utforsk studier og universiteter | Frem',kalkulator:'Sjekk karakterene dine | Frem',om:'Om Frem og hvordan Frem finansieres',kontakt:'Kontakt Frem',takk:'Takk for meldingen | Frem',personvern:'Personvern | Frem',vilkar:'Vilkår | Frem'};
+function setMeta(n,a){let t=TITLES[n]||'Siden finnes ikke | Frem';if(n==='studie'){const p=P.find(x=>x.id===a);if(p)t=p.name+' ved '+uni(p.uni).name+' | Frem'}if(n==='universitet'){const u=uni(a);if(u)t=u.name+' | Frem'}document.title=t;let m=document.querySelector('meta[name=description]');if(!m){m=document.createElement('meta');m.name='description';document.head.appendChild(m)}m.content='Frem viser studier og universiteter i utlandet med krav, frister og kostnader, alltid med kilde. Gratis for deg som elev.'}
+function refresh(){document.getElementById('results').innerHTML=progList()}
+document.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){S.q=q.dataset.q;S.field='';}const f=e.target.closest('[data-field]');if(f){S.field=f.dataset.field;S.q='';location.hash='utforsk';return}
+ if(e.target.id==='clear'){S.q='';S.field='';S.price='';route()}});
+document.addEventListener('submit',e=>{if(e.target.id==='cf'){e.preventDefault();location.hash='takk';return}if(e.target.id==='hs'){e.preventDefault();S.q=document.getElementById('hq').value;S.field='';location.hash='utforsk'}});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='dg'||i==='dr'){if(i==='dg')S.gpa=e.target.value;else S.r1=e.target.checked;document.getElementById('dres').innerHTML=demoRows();return}
+ if(i==='q'){S.q=e.target.value;refresh()}else if(i==='ff'){S.field=e.target.value;refresh()}else if(i==='fp'){S.price=e.target.value;refresh()}
+ else if(['gpa','r1','lang','prog'].includes(i)){if(i==='gpa')S.gpa=e.target.value;else if(i==='r1')S.r1=e.target.checked;else S[i]=e.target.value;
+  const pos=e.target.selectionStart,y=scrollY;route();scrollTo(0,y);const el=document.getElementById(i);if(el){el.focus();try{if(i==='gpa')el.setSelectionRange(pos,pos)}catch(_){}}}});
+document.documentElement.classList.add('js');
+let io=null;
+function reveal(){if(io)io.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.fields li,.principles>div,.rows .row,.facts,.req,.team div,details.faq,.career,.prose>*').forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add('rv');el.style.transitionDelay=((i%5)*70)+'ms';io.observe(el)});
+ onScroll()}
+let sceneOn=null;
+function initScene(){if(sceneOn){removeEventListener('scroll',sceneOn.s);removeEventListener('mousemove',sceneOn.m);removeEventListener('resize',sceneOn.r)}sceneOn=null;
+ const sc=document.getElementById('scene');if(!sc)return;
+ const L=[...sc.querySelectorAll('[data-ly]')];const SP={sky:.35,far:.25,mid:.18,near:.1,water:.05,fore:0,birds:.3},MX={sky:4,far:8,mid:14,near:22,water:10,fore:34,birds:12};let mx=0;
+ const fit=()=>{const m=innerWidth<860;L.forEach(l=>{if(l.classList.contains('gl'))l.setAttribute('preserveAspectRatio',(m?'xMinYMax':'xMidYMax')+' slice')})};fit();
+ const run=()=>{const y=Math.min(scrollY,1200);L.forEach(l=>{const k=l.dataset.ly;l.style.transform=`translate3d(${(mx*-MX[k]).toFixed(1)}px,${(y*SP[k]).toFixed(1)}px,0)`})};
+ const m=e=>{mx=e.clientX/innerWidth-.5;run()};const s2=()=>run();
+ addEventListener('mousemove',m,{passive:true});addEventListener('scroll',s2,{passive:true});addEventListener('resize',fit);sceneOn={s:s2,m,r:fit};run();
+ initJourney()}
+function initJourney(){const j=document.getElementById('journey');if(!j)return;const p=j.querySelector('#jp'),d=j.querySelector('#jpd'),pl=j.querySelector('#plane');if(!p)return;const len=p.getTotalLength();
+ const upd=()=>{const r=j.getBoundingClientRect(),t=Math.max(0,Math.min(1,(innerHeight*0.85-r.top)/(innerHeight*0.85+r.height*0.2)));const q=matchMedia('(prefers-reduced-motion:reduce)').matches?1:t;const a=p.getPointAtLength(len*q),b=p.getPointAtLength(Math.min(len,len*q+2));d.setAttribute('stroke-dasharray',`${len*q} 9999`);pl.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI})`)};
+ upd();addEventListener('scroll',upd,{passive:true})}
+let lastY=0;const topEl=document.querySelector('.top');
+function onScroll(){const y=scrollY;topEl.classList.toggle('hide',y>160&&y>lastY+4);if(y<lastY-4||y<160)topEl.classList.remove('hide');lastY=y;
+ const c=document.querySelector('.sticky-cta');if(c)c.classList.toggle('off',y<320)}
+addEventListener('scroll',onScroll,{passive:true});
+let t=null;addEventListener('hashchange',()=>{const v=document.getElementById('view');v.classList.add('out');clearTimeout(t);t=setTimeout(()=>{route();v.classList.remove('out')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:160)});
+const tb=document.getElementById('themeBtn');
+const setT=m=>{document.documentElement.setAttribute('data-theme',m);tb.textContent=m==='dark'?'Lys modus':'Mørk modus'};
+tb.addEventListener('click',()=>{const c=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');setT(c==='dark'?'light':'dark')});
+if(matchMedia('(prefers-color-scheme:dark)').matches)tb.textContent='Lys modus';
+route();
+</script>

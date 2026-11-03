@@ -1,0 +1,402 @@
+{
+ "name": "Frem",
+ "version": 2,
+ "color": {
+  "themes": [
+   {
+    "id": "light",
+    "name": "Lys"
+   },
+   {
+    "id": "dark",
+    "name": "Mørk"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "brand-navy",
+    "value": {
+     "light": "#101c32",
+     "dark": "#101c32"
+    },
+    "usage": "Frems dype marineblå. Merkefarge for logo, store flater og omslag. I grensesnittet bruker du `ink`."
+   },
+   {
+    "name": "brand-soft-white",
+    "value": {
+     "light": "#f5f6f4",
+     "dark": "#f5f6f4"
+    },
+    "usage": "Frems myke hvite. Merkefarge for sidebakgrunn og for tekst på marineblå flater."
+   },
+   {
+    "name": "brand-blue-grey",
+    "value": {
+     "light": "#dce5eb",
+     "dark": "#dce5eb"
+    },
+    "usage": "Lys blågrå. Rolige flater og mønstre. Aldri tekstfarge."
+   },
+   {
+    "name": "brand-green",
+    "value": {
+     "light": "#557b72",
+     "dark": "#557b72"
+    },
+    "usage": "Dempet grønn fra merkevaren, uendret. 4,34:1 mot `surface` i lys modus: bruk kun til store flater og grafikk, aldri til brødtekst eller små knapper."
+   },
+   {
+    "name": "surface",
+    "value": {
+     "light": "#f5f6f4",
+     "dark": "#101c32"
+    },
+    "usage": "Sidebakgrunn."
+   },
+   {
+    "name": "surface-raised",
+    "value": {
+     "light": "#ffffff",
+     "dark": "#17263f"
+    },
+    "usage": "Kort og felt som ligger over `surface`."
+   },
+   {
+    "name": "surface-tint",
+    "value": {
+     "light": "#dce5eb",
+     "dark": "#223350"
+    },
+    "usage": "Myke fyllflater: knapper av typen sekundær, brikker, statuspiller og bildeplassholder. Tekst: `ink`, `ink-muted` eller en statusfarge."
+   },
+   {
+    "name": "accent-soft",
+    "value": {
+     "light": "#d9e7e2",
+     "dark": "#24433f"
+    },
+    "usage": "Svak grønn flate for valgt og aktiv tilstand (valgt brikke, aktiv meny, «Offisiell»-merket). Tekst: `ink`. Ledsages alltid av ikon eller kant."
+   },
+   {
+    "name": "highlight",
+    "value": {
+     "light": "#f6d9b0",
+     "dark": "#e9b97a"
+    },
+    "usage": "Varm høydepunktfarge, brukes sparsomt for å gi liv: «Ny»-merker, fremgang og enkeltresultater som fortjener oppmerksomhet. Aldri tekstfarge, aldri status. Maks ett høydepunkt per skjermbilde. Tekst på den: `on-highlight`."
+   },
+   {
+    "name": "on-highlight",
+    "value": {
+     "light": "#101c32",
+     "dark": "#101c32"
+    },
+    "usage": "Tekst og ikoner på `highlight`."
+   },
+   {
+    "name": "ink",
+    "value": {
+     "light": "#101c32",
+     "dark": "#f5f6f4"
+    },
+    "usage": "All primærtekst på `surface`, `surface-raised`, `surface-tint`, `accent-soft` og `highlight`."
+   },
+   {
+    "name": "ink-muted",
+    "value": {
+     "light": "#4b586c",
+     "dark": "#a9b5c5"
+    },
+    "usage": "Sekundærtekst, hjelpetekst og kildelinjer på `surface`, `surface-raised`, `surface-tint` og `accent-soft`. Minst 5,2:1 på alle."
+   },
+   {
+    "name": "line",
+    "value": {
+     "light": "#d5dde3",
+     "dark": "#2a3b58"
+    },
+    "usage": "Hårfine skillelinjer mellom rader. Bærer ingen mening alene."
+   },
+   {
+    "name": "border-strong",
+    "value": {
+     "light": "#7b8796",
+     "dark": "#6f7f96"
+    },
+    "usage": "Kantlinje på tekstfelt. Minst 3:1 mot `surface` og `surface-raised`."
+   },
+   {
+    "name": "accent",
+    "value": {
+     "light": "#3f6a60",
+     "dark": "#8fb7ac"
+    },
+    "usage": "Primære knapper, kant på valgt tilstand og aksenter. Tekst på den: `on-accent`."
+   },
+   {
+    "name": "accent-hover",
+    "value": {
+     "light": "#2f574e",
+     "dark": "#a9cbc2"
+    },
+    "usage": "`accent` ved hover og trykk."
+   },
+   {
+    "name": "accent-text",
+    "value": {
+     "light": "#2f574e",
+     "dark": "#9cc2b8"
+    },
+    "usage": "Lenker og aksenttekst på `surface`, `surface-raised`, `surface-tint` og `accent-soft`. Minst 5,5:1 på alle."
+   },
+   {
+    "name": "on-accent",
+    "value": {
+     "light": "#f5f6f4",
+     "dark": "#101c32"
+    },
+    "usage": "Tekst og ikoner på `accent` og `accent-hover`."
+   },
+   {
+    "name": "focus-ring",
+    "value": {
+     "light": "#1b5e73",
+     "dark": "#8ccbe0"
+    },
+    "usage": "Fokusring, 2px solid, 2px avstand. Minst 5,6:1 mot alle flater."
+   },
+   {
+    "name": "status-met",
+    "value": {
+     "light": "#1b5e73",
+     "dark": "#7cc1d6"
+    },
+    "usage": "Krav oppfylt. Alltid med ord og ikon (✓ «Oppfylt»). Blågrønn, ikke grønn, slik at den ikke forveksles med `status-unmet` ved fargesyn."
+   },
+   {
+    "name": "status-unmet",
+    "value": {
+     "light": "#a33f14",
+     "dark": "#f29a6b"
+    },
+    "usage": "Krav ikke oppfylt. Alltid med ord og ikon (✕ «Ikke oppfylt»)."
+   },
+   {
+    "name": "status-unknown",
+    "value": {
+     "light": "#4b586c",
+     "dark": "#a9b5c5"
+    },
+    "usage": "Kan ikke vurderes sikkert. Alltid med ord og ikon (? «Kan ikke vurderes»)."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [],
+  "families": {
+   "display": "\"Outfit\", \"Helvetica Neue\", Arial, sans-serif",
+   "text": "\"Figtree\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
+  },
+  "groups": [
+   {
+    "name": "Display",
+    "family": "display",
+    "styles": [
+     {
+      "name": "display-xl",
+      "fontSize": "52px",
+      "lineHeight": "56px",
+      "fontWeight": 600,
+      "letterSpacing": "-0.02em",
+      "usage": "Forsidens hovedoverskrift. Maks én per side. På mobil 36px."
+     },
+     {
+      "name": "display-lg",
+      "fontSize": "40px",
+      "lineHeight": "44px",
+      "fontWeight": 600,
+      "letterSpacing": "-0.015em",
+      "usage": "Sideoverskrift (H1)."
+     },
+     {
+      "name": "display-md",
+      "fontSize": "28px",
+      "lineHeight": "34px",
+      "fontWeight": 600,
+      "letterSpacing": "-0.01em",
+      "usage": "Seksjonsoverskrift (H2)."
+     }
+    ]
+   },
+   {
+    "name": "Text",
+    "family": "text",
+    "styles": [
+     {
+      "name": "title",
+      "fontSize": "20px",
+      "lineHeight": "28px",
+      "fontWeight": 600,
+      "usage": "Korttittel og underoverskrift (H3)."
+     },
+     {
+      "name": "body-lg",
+      "fontSize": "18px",
+      "lineHeight": "28px",
+      "fontWeight": 400,
+      "usage": "Ingress under en overskrift."
+     },
+     {
+      "name": "body",
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": 400,
+      "usage": "Brødtekst. Minste størrelse for lesetekst."
+     },
+     {
+      "name": "body-sm",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 400,
+      "usage": "Tett informasjon i kort og tabeller."
+     },
+     {
+      "name": "caption",
+      "fontSize": "13px",
+      "lineHeight": "18px",
+      "fontWeight": 500,
+      "usage": "Kildelinjer, datoer og hjelpetekst. Aldri for krav eller tall som må leses."
+     }
+    ]
+   },
+   {
+    "name": "Label",
+    "family": "text",
+    "styles": [
+     {
+      "name": "label",
+      "fontSize": "15px",
+      "lineHeight": "20px",
+      "fontWeight": 600,
+      "usage": "Knapper, felt, brikker og faner."
+     },
+     {
+      "name": "eyebrow",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 600,
+      "letterSpacing": "0.06em",
+      "usage": "Liten overskrift over en seksjon. Store bokstaver settes i CSS."
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "space-1",
+    "value": "4px",
+    "usage": "Mellom ikon og tekst."
+   },
+   {
+    "name": "space-2",
+    "value": "8px",
+    "usage": "Tett gruppe, mellom brikker."
+   },
+   {
+    "name": "space-3",
+    "value": "12px",
+    "usage": "Innvendig luft i felt og små kort."
+   },
+   {
+    "name": "space-4",
+    "value": "16px",
+    "usage": "Standard innvendig luft og sidemarg på mobil."
+   },
+   {
+    "name": "space-5",
+    "value": "24px",
+    "usage": "Mellom kort og blokker."
+   },
+   {
+    "name": "space-6",
+    "value": "32px",
+    "usage": "Mellom seksjoner på mobil."
+   },
+   {
+    "name": "space-7",
+    "value": "48px",
+    "usage": "Mellom seksjoner på desktop."
+   },
+   {
+    "name": "space-8",
+    "value": "80px",
+    "usage": "Sidens topp- og bunnluft på desktop."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-sm",
+    "value": "8px",
+    "usage": "Små merker og bildeplassholdere."
+   },
+   {
+    "name": "radius-md",
+    "value": "12px",
+    "usage": "Tekstfelt og bilder i kort."
+   },
+   {
+    "name": "radius-lg",
+    "value": "20px",
+    "usage": "Kort og paneler."
+   },
+   {
+    "name": "radius-xl",
+    "value": "28px",
+    "usage": "Store flater: omslag, heltebilde, fanelinje."
+   },
+   {
+    "name": "radius-full",
+    "value": "999px",
+    "usage": "Knapper, brikker, merker, statuspiller og menyvalg. Hele systemets standardform for noe man kan trykke på."
+   }
+  ]
+ },
+ "size": {
+  "tokens": [
+   {
+    "name": "size-tap",
+    "value": "48px",
+    "usage": "Minste høyde på alt som kan trykkes."
+   },
+   {
+    "name": "size-content",
+    "value": "1120px",
+    "usage": "Største bredde på innhold på desktop."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "shadow-card",
+    "value": {
+     "light": "0 1px 2px rgba(16,28,50,0.06), 0 8px 24px rgba(16,28,50,0.07)",
+     "dark": "0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.25)"
+    },
+    "usage": "Kort og fanelinje. Svak og bred, aldri hard kant."
+   },
+   {
+    "name": "shadow-popover",
+    "value": {
+     "light": "0 12px 32px rgba(16,28,50,0.18)",
+     "dark": "0 12px 32px rgba(0,0,0,0.5)"
+    },
+    "usage": "Meny og dialog som ligger over innholdet."
+   }
+  ]
+ }
+}
