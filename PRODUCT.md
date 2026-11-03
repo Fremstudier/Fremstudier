@@ -31,12 +31,14 @@ Search and browse by subject area, compare US programmes, read requirements with
 - Name: Frem. Interface language: Norwegian bokmål. Tone: direct, warm, concrete; convince that studying abroad is exciting without promising anything.
 - Binding (confirmed 2026-11-03): the painted, illustrated landscape with parallax and the Norway–USA flight path drawn on scroll. Illustrations are painted in warm earth tones; current SVG art is a placeholder for a real illustrator. Do not copy anyone's style or figures.
 - Released (confirmed 2026-11-03): typeface, off-white ground, the single green accent and 0–2px corners are no longer pinned; the user found the result too "AI-looking" and opened these for redesign. Never Inter, Geist or Space Grotesk.
-- Changed (confirmed 2026-11-03): blue is now wanted. The user asked for Apple-like minimalism, several shades of blue, and no yellow or red; too much information at once felt overwhelming.
+- Changed again (confirmed 2026-11-03): the blues are replaced by light greens.
+- Typeface (confirmed 2026-11-03): headings in Playfair Display (user's explicit choice, for more character); body, numbers and controls in Hanken Grotesk, thin and sharp in the spirit of Apple's website. Inter stays excluded.
+- Earlier (2026-11-03): blue was wanted. The user asked for Apple-like minimalism, several shades of blue, and no yellow or red; too much information at once felt overwhelming.
 - Banned "AI tells" (user's list): hard gradients, lucide-style icons, pure white background, rainbow colours, drop shadows, three feature cards in a row, emojis, liquid glass, em dashes, coloured left stripe, fake reviews, bento grids, terminal windows, "it's not X, it's Y" sentences, rounded corners, purple and black, glowing orbs, dot grids, sparkle icons, animated arrows, hover animations, neon, dull pastels, monospace as decoration, uppercase wide-tracked labels as decoration.
 - Respect `prefers-reduced-motion`.
 
 ## Evidence on Hand
-- No real data yet: the 6 universities and 14 programmes in `web/lib/data.ts` are fictional example data and must always be labelled as such.
+- Pilot data (checked 2026-11-03) in `web/lib/data.ts`: UiO, NTNU, UiB, UiT (3 studies each, cut-offs 2025 and codes from Samordna opptak's search API) and UCLA, UT Austin, University of Washington (Psychology, Computer Science, Economics; tuition, deadlines and English requirements from the schools' own pages). Semester fees for the Norwegian schools are not yet checked. US schools have no fixed grade cut-off; the check says so.
 - No testimonials, case studies or statistics exist. Never invent them; add only when real and consented.
 - Logo: approximate SVG tracing in `web/components/Logo.tsx`; original vector pending.
 

@@ -6,7 +6,7 @@ import { Journey } from "@/components/Journey";
 import { RevealObserver } from "@/components/RevealObserver";
 import { birds, heroGround, journey, vignettes } from "@/lib/art";
 import { LoanCalc } from "@/components/LoanCalc";
-import { FAQ, FIELDS } from "@/lib/data";
+import { ACTIVE_FIELDS, FAQ } from "@/lib/data";
 import "./home.css";
 
 const REASONS: { art: keyof typeof vignettes; title: string; text: string }[] = [
@@ -70,7 +70,7 @@ export default function Home() {
       <section className="section wrap center" aria-labelledby="fag">
         <h2 className="d2" id="fag">Hva vil du studere?</h2>
         <ul className="fields">
-          {FIELDS.map((f) => (
+          {ACTIVE_FIELDS.map((f) => (
             <li key={f}>
               <Link href={`/utforsk?fagomrade=${encodeURIComponent(f)}`}>{f}</Link>
             </li>
@@ -109,9 +109,9 @@ export default function Home() {
         <div className="wrap">
           <div className="center band-head">
             <h2 className="d2" id="karakterer">Rekker karakterene?</h2>
-            <p className="sub">Når du har funnet noe du liker: skriv inn snitt eller poeng. Eksempeldata.</p>
+            <p className="sub">Når du har funnet noe du liker: skriv inn snitt eller poeng.</p>
           </div>
-          <GradeDemo ids={["info-no", "psyk-no", "maskin", "sport"]} />
+          <GradeDemo ids={["ntnu-psykologi", "uio-informatikk", "uib-medisin", "ucla-psychology"]} />
         </div>
       </section>
 

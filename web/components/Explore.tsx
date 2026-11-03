@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { FIELDS, PROGRAMS, uniById, type Country } from "@/lib/data";
+import { ACTIVE_FIELDS, PHOTOS, PROGRAMS, uniById, type Country } from "@/lib/data";
+import { CampusThumb } from "./CampusPhoto";
 
 const COUNTRIES: (Country | "")[] = ["", "Norge", "USA"];
 
@@ -63,7 +64,7 @@ export function Explore() {
             <p className="filter-label">Fagområde</p>
             <ul className="field-filter" aria-label="Fagområde">
               <li><button type="button" aria-pressed={!field} onClick={() => set("fagomrade", "")}>Alle</button></li>
-              {FIELDS.map((f) => (
+              {ACTIVE_FIELDS.map((f) => (
                 <li key={f}><button type="button" aria-pressed={field === f} onClick={() => set("fagomrade", f)}>{f}</button></li>
               ))}
             </ul>
@@ -79,7 +80,7 @@ export function Explore() {
       )}
 
       <p className="small muted" aria-live="polite">
-        {list.length} studier · A–Å · eksempeldata
+        {list.length} studier · sortert A–Å
       </p>
 
       {list.length ? (
@@ -88,7 +89,8 @@ export function Explore() {
             const u = uniById(p.uni);
             return (
               <li key={p.id}>
-                <Link className="study-row" href={`/studie/${p.id}`}>
+                <Link className="study-row has-thumb" href={`/studie/${p.id}`}>
+                  {PHOTOS[u.id] && <CampusThumb photo={PHOTOS[u.id]} />}
                   <span className="study-main">
                     <b>{p.name}</b>
                     <span>{u.name}</span>

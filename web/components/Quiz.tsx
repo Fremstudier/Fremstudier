@@ -92,8 +92,12 @@ export function Quiz() {
           const studies = PROGRAMS.filter((p) => p.field === f).sort((a, b) => a.name.localeCompare(b.name, "nb"));
           const careers = [...new Set(studies.flatMap((p) => p.careers))].slice(0, 6);
           return (
-            <Disclosure key={f} title={f} hint={`${studies.length} studier · for eksempel ${careers.slice(0, 2).join(" og ").toLowerCase()}`}>
-              <p className="muted">Du kan bli for eksempel {careers.join(", ").toLowerCase()}.</p>
+            <Disclosure key={f} title={f} hint={studies.length ? `${studies.length} studier · for eksempel ${careers.slice(0, 2).join(" og ").toLowerCase()}` : "Ingen studier i piloten ennå"}>
+              {studies.length ? (
+                <p className="muted">Du kan bli for eksempel {careers.join(", ").toLowerCase()}.</p>
+              ) : (
+                <p className="muted">Vi har ikke lagt inn studier innen {f.toLowerCase()} ennå. De kommer når piloten utvides.</p>
+              )}
               <ul className="study-list">
                 {studies.map((p) => {
                   const u = uniById(p.uni);

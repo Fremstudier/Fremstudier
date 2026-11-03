@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { LANEKASSEN as L, UNIVERSITIES, fmtNok, fmtUsd, type Country } from "@/lib/data";
+import { LANEKASSEN as L, PROGRAMS, fmtNok, fmtUsd, tuitionOf, uniById, type Country } from "@/lib/data";
 
 const YEARS = [3, 4, 5];
 
-const range = (xs: number[]) => [Math.min(...xs), Math.max(...xs)];
-const [usdLow, usdHigh] = range(UNIVERSITIES.filter((u) => u.country === "USA").map((u) => u.tuition));
-const [feeLow, feeHigh] = range(UNIVERSITIES.filter((u) => u.country === "Norge").map((u) => u.semesterFee ?? 0));
+const usd = PROGRAMS.filter((p) => uniById(p.uni).country === "USA").map((p) => tuitionOf(p).amount).filter((n): n is number => n !== null);
+const [usdLow, usdHigh] = [Math.min(...usd), Math.max(...usd)];
 
 // Shows what Lånekassen covers and how much can become a grant, using the
 // official rates for the current study year. Nothing is stored.
@@ -60,11 +59,11 @@ export function LoanCalc({ initialCountry = "Norge", initialYears = 3 }: { initi
         <p className="loan-label">Skolepenger</p>
         {where === "Norge" ? (
           <p>
-            Offentlige universiteter i Norge tar ikke skolepenger for norske studenter. Du betaler semesteravgift, i eksemplene våre {fmtNok(feeLow)} til {fmtNok(feeHigh)}.
+            Offentlige universiteter i Norge tar ikke skolepenger for norske studenter. Du betaler bare en semesteravgift til studentsamskipnaden.
           </p>
         ) : (
           <p>
-            I eksemplene våre {fmtUsd(usdLow)} til {fmtUsd(usdHigh)} i året. Lånekassen kan gi lån og stipend til skolepenger i tillegg til basislånet, og beløpet avhenger av skolen. Ved universiteter på Lånekassens liste kan du få utvidet stipend når skolepengene er over {fmtNok(L.extendedGrantThreshold)} ({L.year}).
+            Hos skolene i piloten {fmtUsd(usdLow)} til {fmtUsd(usdHigh)} i året. Lånekassen kan gi lån og stipend til skolepenger i tillegg til basislånet, og beløpet avhenger av skolen. Ved universiteter på Lånekassens liste kan du få utvidet stipend når skolepengene er over {fmtNok(L.extendedGrantThreshold)} ({L.year}).
           </p>
         )}
       </div>
@@ -75,7 +74,7 @@ export function LoanCalc({ initialCountry = "Norge", initialYears = 3 }: { initi
       <p className="small muted">
         Satser for {L.year} fra Lånekassen (<a href={L.sources.basicLoan} target="_blank" rel="noopener">basislån</a>,{" "}
         <a href={L.sources.grant} target="_blank" rel="noopener">omgjøring til stipend</a>,{" "}
-        <a href={L.sources.abroad} target="_blank" rel="noopener">utvidet stipend</a>), kontrollert {L.checked}. Skolepenger og semesteravgift er eksempeldata.
+        <a href={L.sources.abroad} target="_blank" rel="noopener">utvidet stipend</a>), kontrollert {L.checked}. Skolepengene kommer fra skolenes egne sider, kontrollert {L.checked}.
       </p>
     </div>
   );

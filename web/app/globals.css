@@ -1,5 +1,5 @@
-/* Frem: quiet and blue. Near-white grounds, near-black type, a family of
-   blues and nothing else. One idea per screen. */
+/* Frem: quiet and green. Near-white grounds, near-black type, a family of
+   light greens and nothing else. One idea per screen. */
 :root {
   --ground: #FBFBFD;
   --ground-2: #F2F4F8;
@@ -8,20 +8,26 @@
   --muted: #6E6E73;
   --rule: #D9DCE3;
 
-  --navy: #0B2A4A;
-  --blue: #0A66D8;
-  --blue-press: #0852B0;
-  --sky: #9CC2F2;
-  --tint: #EAF2FD;
-  --on-blue: #FFFFFF;
+  /* Greens: deep for headings on tint, accent for links and text marks
+     (AA on the ground), button for the light green fill, soft and tint for fields. */
+  --deep: #14402F;
+  --accent: #1C7A4E;
+  --accent-press: #155E3C;
+  --button: #9EDDB8;
+  --button-press: #86D1A6;
+  --on-button: #0F3324;
+  --soft: #C2EBD3;
+  --tint: #E8F6EE;
+  --on-accent: #FFFFFF;
 
   /* Requirement states: told apart by icon and word, kept inside the palette */
-  --met: #0A66D8;
+  --met: #1C7A4E;
   --unmet: #1D1D1F;
   --unk: #6E6E73;
-  --focus: #0A66D8;
+  --focus: #1C7A4E;
 
-  --f-text: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
+  --f-text: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
+  --f-display: var(--font-playfair), Georgia, "Times New Roman", serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   --gutter: max(20px, env(safe-area-inset-left, 0px));
@@ -33,15 +39,15 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --ground: #0B0D10; --ground-2: #14181D; --field: #14181D; --ink: #F5F5F7; --muted: #A1A1A6; --rule: #2A2F36;
-    --navy: #DCE9FA; --blue: #4C9BFF; --blue-press: #78B4FF; --sky: #3A6DB0; --tint: #102238; --on-blue: #0B0D10;
-    --met: #4C9BFF; --unmet: #F5F5F7; --unk: #A1A1A6; --focus: #4C9BFF;
+    --deep: #D7F2E3; --accent: #6FD39F; --accent-press: #8FDFB5; --button: #6FD39F; --button-press: #8FDFB5; --on-button: #0B1F15; --soft: #2C6B4C; --tint: #12261C; --on-accent: #0B0D10;
+    --met: #6FD39F; --unmet: #F5F5F7; --unk: #A1A1A6; --focus: #6FD39F;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --ground: #0B0D10; --ground-2: #14181D; --field: #14181D; --ink: #F5F5F7; --muted: #A1A1A6; --rule: #2A2F36;
-  --navy: #DCE9FA; --blue: #4C9BFF; --blue-press: #78B4FF; --sky: #3A6DB0; --tint: #102238; --on-blue: #0B0D10;
-  --met: #4C9BFF; --unmet: #F5F5F7; --unk: #A1A1A6; --focus: #4C9BFF;
+  --deep: #D7F2E3; --accent: #6FD39F; --accent-press: #8FDFB5; --button: #6FD39F; --button-press: #8FDFB5; --on-button: #0B1F15; --soft: #2C6B4C; --tint: #12261C; --on-accent: #0B0D10;
+  --met: #6FD39F; --unmet: #F5F5F7; --unk: #A1A1A6; --focus: #6FD39F;
   color-scheme: dark;
 }
 @media (prefers-contrast: more) {
@@ -62,7 +68,11 @@ body {
 }
 h1, h2, h3, p, dl, dd, ul, ol { margin: 0; padding: 0; }
 h1, h2, h3 { text-wrap: balance; }
-a { color: var(--blue); text-decoration: none; }
+/* Headings: Playfair Display, the serif carries the character */
+h1, h2, h3, .d1, .d2, .d3, .film-title, .disc-title, .quiz-q {
+  font-family: var(--f-display);
+}
+a { color: var(--accent); text-decoration: none; }
 ::selection { background: var(--tint); color: var(--ink); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 input::placeholder { color: var(--muted); opacity: 1; }
@@ -73,9 +83,10 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .small { font: 400 0.875rem/1.45 var(--f-text); letter-spacing: .01em; }
 
 /* Type: one family; hierarchy from size and weight */
-.d1 { font: 700 clamp(3rem, 7.5vw, 6rem)/1.02 var(--f-text); letter-spacing: -0.04em; }
-.d2 { font: 700 clamp(2.25rem, 5vw, 3.75rem)/1.06 var(--f-text); letter-spacing: -0.035em; }
-.sub { font: 400 clamp(1.1875rem, 2vw, 1.5rem)/1.45 var(--f-text); color: var(--muted); letter-spacing: -0.01em; }
+.d1 { font: 500 clamp(3rem, 7.5vw, 5.75rem)/1.04 var(--f-display); letter-spacing: -0.015em; }
+.d2 { font: 500 clamp(2.25rem, 4.8vw, 3.75rem)/1.08 var(--f-display); letter-spacing: -0.01em; }
+.d3 { font: 600 1.5rem/1.2 var(--f-display); letter-spacing: -0.005em; }
+.sub { font: 400 clamp(1.1875rem, 2vw, 1.5rem)/1.45 var(--f-text); color: var(--muted); letter-spacing: -0.005em; }
 
 /* Notice strip */
 .note { background: var(--ground-2); color: var(--muted); font: 400 0.8125rem/1.4 var(--f-text); letter-spacing: .01em; padding: 8px 0; text-align: center; }
@@ -106,24 +117,24 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px;
-  background: var(--blue); color: var(--on-blue); font: 500 1.0625rem/1 var(--f-text);
+  background: var(--button); color: var(--on-button); font: 500 1.0625rem/1 var(--f-text);
   cursor: pointer;
   transition: transform 160ms var(--ease-out);
 }
-.btn:active { transform: scale(0.97); background: var(--blue-press); }
-.btn.alt { background: transparent; color: var(--blue); box-shadow: inset 0 0 0 1.5px var(--blue); }
+.btn:active { transform: scale(0.97); background: var(--button-press); }
+.btn.alt { background: transparent; color: var(--deep); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field label { font: 500 0.9375rem/1.3 var(--f-text); }
 .input {
   width: 100%; min-height: 52px; padding: 0 18px; background: var(--field); color: var(--ink);
   border: 1px solid var(--rule); border-radius: 12px; font: 400 1.125rem/1 var(--f-text);
 }
-.input:focus-visible { outline: 3px solid var(--tint); border-color: var(--blue); outline-offset: 0; }
+.input:focus-visible { outline: 3px solid var(--tint); border-color: var(--accent); outline-offset: 0; }
 .input[aria-invalid="true"] { border-color: var(--ink); border-width: 2px; }
 .hint { font: 400 0.875rem/1.4 var(--f-text); color: var(--muted); }
 .errtxt { font: 600 0.875rem/1.4 var(--f-text); color: var(--ink); }
 .check { display: flex; align-items: center; gap: 12px; min-height: 52px; font: 400 1.0625rem/1.3 var(--f-text); cursor: pointer; }
-.check input { width: 22px; height: 22px; accent-color: var(--blue); }
+.check input { width: 22px; height: 22px; accent-color: var(--accent); }
 
 /* Requirement state: icon + word, never colour alone */
 .state { display: inline-flex; align-items: center; gap: 6px; font: 500 0.9375rem/1.2 var(--f-text); white-space: nowrap; }
@@ -134,7 +145,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
 
 @media (hover: hover) and (pointer: fine) {
   .nav a:hover { opacity: 1; }
-  .btn:hover { background: var(--blue-press); }
+  .btn:hover { background: var(--button-press); }
   .btn.alt:hover { background: var(--tint); }
   a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   .btn:hover, .nav a:hover { text-decoration: none; }
@@ -165,7 +176,7 @@ main { display: block; }
     display: flex; align-items: center; justify-content: center; min-height: 56px;
     color: var(--muted); font: 500 0.8125rem/1 var(--f-text);
   }
-  .tabbar a[aria-current="page"] { color: var(--blue); }
+  .tabbar a[aria-current="page"] { color: var(--accent); }
 }
 
 /* Scroll reveal: marketing surfaces only, fires once. */

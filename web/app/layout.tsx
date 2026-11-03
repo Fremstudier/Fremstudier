@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Hanken_Grotesk, Playfair_Display } from "next/font/google";
 import Link from "next/link";
 import { SiteHeader, TabBar } from "@/components/SiteNav";
 import "./globals.css";
 import "./ui.css";
 
-// Self-hosted at build time by next/font, so visitors never hit Google.
-const schibsted = Schibsted_Grotesk({
-  variable: "--font-schibsted",
+// One typeface for everything: a thin, sharp neo-grotesk in the spirit of
+// Apple's pages. Self-hosted at build time by next/font, so visitors never hit Google.
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
+  subsets: ["latin"],
+});
+
+// Headings: a high-contrast serif with character, chosen by the user.
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
 });
 
@@ -19,9 +26,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="nb" className={schibsted.variable} data-scroll-behavior="smooth">
+    <html lang="nb" className={`${hanken.variable} ${playfair.variable}`} data-scroll-behavior="smooth">
       <body>
-        <div className="note">Prototype med eksempeldata. Universitetene finnes ikke.</div>
+        <div className="note">Pilot med ekte studier og kilder. Sjekk alltid skolens egen side før du søker.</div>
         <SiteHeader />
         <main>{children}</main>
         <footer className="foot">

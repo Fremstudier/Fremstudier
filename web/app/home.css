@@ -14,7 +14,7 @@
   background: var(--field); color: var(--ink);
   border: 1px solid var(--rule); border-radius: 999px; font: 400 1.0625rem/1 var(--f-text);
 }
-.search-input:focus-visible { outline: 3px solid var(--tint); border-color: var(--blue); outline-offset: 0; }
+.search-input:focus-visible { outline: 3px solid var(--tint); border-color: var(--accent); outline-offset: 0; }
 
 .scene { position: relative; width: 100%; aspect-ratio: 1600 / 760; margin-top: clamp(-40px, -3vw, 0px); overflow: hidden; isolation: isolate; }
 .ly { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform; pointer-events: none; }
@@ -30,17 +30,17 @@
 .reasons { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin-top: 64px; width: 100%; }
 .reasons li { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .reason-art .vig { width: 100%; max-width: 160px; height: auto; display: block; isolation: isolate; margin-bottom: 8px; }
-.reasons h3 { font: 600 1.1875rem/1.3 var(--f-text); letter-spacing: -0.01em; }
+.reasons h3 { font: 600 1.1875rem/1.3 var(--f-display); letter-spacing: -0.005em; }
 .reasons p { color: var(--muted); font-size: 1rem; max-width: 18em; }
 
-/* Journey: the one blue line */
+/* Journey: the one green line */
 .journey { position: relative; width: 100%; aspect-ratio: 1600 / 560; overflow: hidden; margin: 48px 0 40px; }
 .journey .ly { left: 0; top: 0; width: 100%; height: 100%; }
-.journey #jp, .journey #jpd { stroke: var(--blue); }
+.journey #jp, .journey #jpd { stroke: var(--accent); }
 .steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
-.steps::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 7px; height: 2px; background: var(--sky); }
+.steps::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 7px; height: 2px; background: var(--soft); }
 .steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 32px; font: 600 1.0625rem/1.3 var(--f-text); text-align: center; }
-.step-dot { position: absolute; top: 0; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--ground); border: 2px solid var(--blue); }
+.step-dot { position: absolute; top: 0; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--ground); border: 2px solid var(--accent); }
 .step-n { font: 400 0.875rem/1 var(--f-text); color: var(--muted); }
 
 /* Grade check on a grey band */
@@ -53,10 +53,10 @@
 .fields { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 48px; max-width: 760px; }
 .fields a {
   display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
-  border-radius: 999px; background: var(--tint); color: var(--navy); font: 500 1.0625rem/1 var(--f-text);
+  border-radius: 999px; background: var(--tint); color: var(--deep); font: 500 1.0625rem/1 var(--f-text);
 }
-.fields a:active { background: var(--sky); }
-@media (hover: hover) and (pointer: fine) { .fields a:hover { background: var(--sky); text-decoration: none; } }
+.fields a:active { background: var(--soft); }
+@media (hover: hover) and (pointer: fine) { .fields a:hover { background: var(--soft); text-decoration: none; } }
 
 /* Questions */
 .faqs { margin-top: 48px; }
@@ -67,17 +67,17 @@
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::before, .faq summary::after {
-  content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 2px; margin-top: -1px; background: var(--blue);
+  content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 2px; margin-top: -1px; background: var(--accent);
   transition: transform 200ms var(--ease-out);
 }
 .faq summary::after { transform: rotate(90deg); }
 .faq[open] summary::after { transform: rotate(0deg); }
 .faq p { padding: 0 0 24px; color: var(--muted); }
 
-/* Close: a calm blue band */
+/* Close: a calm green band */
 .close { background: var(--tint); padding-block: clamp(112px, 12vw, 180px); margin-top: var(--space-section); }
 .close .wrap { gap: 16px; }
-.close .d2 { color: var(--navy); }
+.close .d2 { color: var(--deep); }
 .close .search { margin-top: 20px; }
 
 @media (max-width: 860px) {

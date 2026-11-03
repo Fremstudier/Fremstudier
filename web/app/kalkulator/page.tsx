@@ -14,7 +14,7 @@ export default function KalkulatorPage() {
     <div className="wrap page">
       <header className="page-head">
         <h1 className="d2">Sjekk karakterene dine.</h1>
-        <p className="sub">Snitt eller poeng, mot alle {PROGRAMS.length} studier. Eksempeldata.</p>
+        <p className="sub">Snitt eller poeng, mot alle {PROGRAMS.length} studiene i piloten. Poenggrensene er fra 2025.</p>
       </header>
       <GradeDemo ids={ids} grouped />
     </div>

@@ -1,34 +1,40 @@
-// EKSEMPELDATA: fiktive skoler og studier fra prototypen. Byttes ut med
-// verifiserte data fra piloten (catalog-schemaet i databasen).
+// PILOT: ekte skoler og studier. Hver opplysning har kilde og kontrolldato.
+// Mangler en opplysning kilde, står den som null og vises som "ikke kontrollert".
+// Flyttes til catalog-schemaet i databasen når den kobles på.
 
 export const FIELDS = [
-  "Ingeniørfag",
-  "Økonomi og ledelse",
-  "Naturvitenskap",
   "Helse",
+  "Jus",
   "Samfunn og psykologi",
+  "Teknologi og data",
+  "Økonomi og ledelse",
+  "Ingeniørfag",
+  "Naturvitenskap",
   "Kunst, språk og media",
   "Idrett og trening",
-  "Teknologi og data",
 ] as const;
+export type Field = (typeof FIELDS)[number];
 
 export type Country = "Norge" | "USA";
+export type Photo = { src: string; width: number; height: number; alt: string; artist: string; license: string; licenseUrl: string; page: string };
+export type Source = { label: string; url: string };
 
 export type University = {
   id: string;
   name: string;
   country: Country;
   city: string;
-  students: number;
-  /** Tuition per year in USD (0 at Norwegian public universities). */
-  tuition: number;
-  /** Semester fee in NOK (Norwegian schools). */
-  semesterFee?: number;
   deadline: string;
-  src: string;
-  lang: string;
-  type: "Privat" | "Offentlig";
-  sport: string[];
+  deadlineNote?: string;
+  /** USD per year for international students; null when it varies or is unchecked. */
+  tuition: number | null;
+  tuitionNote?: string;
+  /** NOK per semester; null until checked against the school's own page. */
+  semesterFee: number | null;
+  english?: string;
+  note?: string;
+  checked: string;
+  sources: Source[];
 };
 
 export type Program = {
@@ -36,71 +42,157 @@ export type Program = {
   name: string;
   deg: string;
   yrs: number;
-  field: (typeof FIELDS)[number];
+  field: Field;
   uni: string;
-  /** US schools: minimum grade average. */
-  gpa?: number;
-  /** Norwegian schools: last year's admission points (karakterpoeng, ordinary quota). */
-  points?: number;
+  url: string;
+  /** Samordna opptak: study code and requirement code. */
+  soCode?: string;
+  reqCode?: string;
+  /** Needs Matematikk R1 (or S1 + S2). */
   math: boolean;
+  /** Subject requirements beyond R1 that the check cannot read from a grade. */
+  subjects?: string[];
+  /** Cut-off 2025, førstegangsvitnemålskvoten. 0 means every qualified applicant got an offer. */
+  points?: number;
+  /** Cut-off 2025, ordinær kvote (konkurransepoeng). */
+  pointsOrd?: number;
+  places?: number;
+  /** Overrides the university's tuition when the school charges by college. */
+  tuition?: number | null;
+  tuitionNote?: string;
   careers: string[];
   desc: string;
 };
 
+const SO_SEARCH = "https://sok.samordnaopptak.no/#/admissions/18";
+const NO_CHECKED = "03.11.2026";
+
 export const UNIVERSITIES: University[] = [
-  { id: "northvale", name: "Northvale University", country: "USA", city: "Boston, Massachusetts", students: 12400, tuition: 52000, deadline: "1. jan.", src: "northvale.example", lang: "IELTS 7,0 eller TOEFL 100", type: "Privat", sport: ["Svømming", "Fotball"] },
-  { id: "lakeshore", name: "Lakeshore College", country: "USA", city: "Chicago, Illinois", students: 6100, tuition: 38500, deadline: "15. jan.", src: "lakeshore.example", lang: "IELTS 6,5 eller TOEFL 90", type: "Privat", sport: ["Basketball", "Friidrett"] },
-  { id: "pacificridge", name: "Pacific Ridge University", country: "USA", city: "Portland, Oregon", students: 21800, tuition: 29800, deadline: "1. des.", src: "pacificridge.example", lang: "IELTS 6,5 eller TOEFL 85", type: "Offentlig", sport: ["Friidrett", "Golf", "Fotball"] },
-  { id: "redstone", name: "Redstone State", country: "USA", city: "Austin, Texas", students: 38200, tuition: 24300, deadline: "1. des.", src: "redstone.example", lang: "IELTS 6,0 eller TOEFL 80", type: "Offentlig", sport: ["Fotball", "Tennis", "Svømming"] },
-  { id: "harborpoint", name: "Harbor Point College", country: "USA", city: "Charleston, South Carolina", students: 3900, tuition: 34100, deadline: "1. feb.", src: "harborpoint.example", lang: "IELTS 6,5 eller TOEFL 88", type: "Privat", sport: ["Seiling", "Tennis"] },
-  { id: "fjordvik", name: "Fjordvik universitet", country: "Norge", city: "Bergen", students: 17800, tuition: 0, semesterFee: 740, deadline: "15. apr.", src: "fjordvik.example", lang: "", type: "Offentlig", sport: [] },
-  { id: "nordlys", name: "Nordlys universitet", country: "Norge", city: "Tromsø", students: 9200, tuition: 0, semesterFee: 690, deadline: "15. apr.", src: "nordlys.example", lang: "", type: "Offentlig", sport: [] },
-  { id: "elvebyen", name: "Elvebyen universitet", country: "Norge", city: "Trondheim", students: 24100, tuition: 0, semesterFee: 820, deadline: "15. apr.", src: "elvebyen.example", lang: "", type: "Offentlig", sport: [] },
-  { id: "aldervalley", name: "Alder Valley University", country: "USA", city: "Denver, Colorado", students: 15600, tuition: 41200, deadline: "5. jan.", src: "aldervalley.example", lang: "IELTS 7,0 eller TOEFL 95", type: "Privat", sport: ["Langrenn", "Alpint", "Friidrett"] },
+  {
+    id: "uio", name: "Universitetet i Oslo", country: "Norge", city: "Oslo", deadline: "15. april", deadlineNote: "Samordna opptak",
+    tuition: 0, semesterFee: null, checked: NO_CHECKED,
+    sources: [{ label: "Samordna opptak, studieoversikten 2026", url: SO_SEARCH }],
+  },
+  {
+    id: "ntnu", name: "NTNU", country: "Norge", city: "Trondheim", deadline: "15. april", deadlineNote: "Samordna opptak",
+    tuition: 0, semesterFee: null, checked: NO_CHECKED,
+    sources: [{ label: "Samordna opptak, studieoversikten 2026", url: SO_SEARCH }],
+  },
+  {
+    id: "uib", name: "Universitetet i Bergen", country: "Norge", city: "Bergen", deadline: "15. april", deadlineNote: "Samordna opptak",
+    tuition: 0, semesterFee: null, checked: NO_CHECKED,
+    sources: [{ label: "Samordna opptak, studieoversikten 2026", url: SO_SEARCH }],
+  },
+  {
+    id: "uit", name: "UiT Norges arktiske universitet", country: "Norge", city: "Tromsø", deadline: "15. april", deadlineNote: "Samordna opptak",
+    tuition: 0, semesterFee: null, checked: NO_CHECKED,
+    sources: [{ label: "Samordna opptak, studieoversikten 2026", url: SO_SEARCH }],
+  },
+  {
+    id: "ucla", name: "University of California, Los Angeles (UCLA)", country: "USA", city: "Los Angeles, California",
+    deadline: "30. nov.", deadlineNote: "for opptak høsten 2027",
+    tuition: 55700, tuitionNote: "Foreløpig sats for 2026–2027: skolepenger og avgifter for studenter fra utlandet.",
+    semesterFee: null,
+    english: "TOEFL 100 eller IELTS 7,5 regnes som konkurransedyktig. Det er ikke et minstekrav.",
+    note: "På Lånekassens liste over skoler som gir utvidet stipend til skolepenger i 2026–2027.",
+    checked: NO_CHECKED,
+    sources: [
+      { label: "UCLA Financial Aid, cost of attendance 2026–27", url: "https://financialaid.ucla.edu/go/coa" },
+      { label: "UCLA International Admission Guide", url: "https://admission.ucla.edu/sites/default/files/documents/UCLA-International-Admission-Guide-2026.pdf" },
+      { label: "Lånekassen, liste for utvidet stipend 2026–2027", url: "https://lanekassen.no/en-US/presse-og-samfunnskontakt/nyheter/kvalifiseringsliste-2026-2027/" },
+    ],
+  },
+  {
+    id: "utexas", name: "University of Texas at Austin", country: "USA", city: "Austin, Texas",
+    deadline: "1. des.", deadlineNote: "Early action 15. okt.",
+    tuition: null, tuitionNote: "Varierer etter fakultet: 42 554 til 51 106 USD i året for 2026–2027.",
+    semesterFee: null,
+    english: "Minst TOEFL 79, IELTS 6,5 (Academic) eller Duolingo 115.",
+    note: "På Lånekassens liste over skoler som gir utvidet stipend til skolepenger i 2026–2027.",
+    checked: NO_CHECKED,
+    sources: [
+      { label: "UT Austin, tuition tables 2026–27", url: "https://catalog.utexas.edu/general-information/registration-tuition-and-fees/tuition-and-fees/tables-tuition-for-fall-and-spring/" },
+      { label: "UT Austin, international students", url: "https://admissions.utexas.edu/info-for/international-students/" },
+      { label: "Lånekassen, liste for utvidet stipend 2026–2027", url: "https://lanekassen.no/en-US/presse-og-samfunnskontakt/nyheter/kvalifiseringsliste-2026-2027/" },
+    ],
+  },
+  {
+    id: "uw", name: "University of Washington", country: "USA", city: "Seattle, Washington",
+    deadline: "15. nov.",
+    tuition: 44580, tuitionNote: "Vedtatt skolepenger for 2026–2027 for studenter fra utlandet, Seattle.",
+    semesterFee: null,
+    english: "Minst TOEFL 4,0 (ny skala), IELTS 6,0 eller Duolingo 110.",
+    note: "UW gir ikke økonomisk støtte til internasjonale bachelorstudenter. På Lånekassens liste for utvidet stipend i 2026–2027.",
+    checked: NO_CHECKED,
+    sources: [
+      { label: "UW, estimated annual cost of attendance 2026–27", url: "https://www.washington.edu/opb/tuition-fees/estimated-annual-cost-of-attendance-for-first-year-undergraduates/" },
+      { label: "UW Admissions, English proficiency", url: "https://admit.washington.edu/apply/first-year/how-to-apply/english-proficiency/" },
+      { label: "Lånekassen, liste for utvidet stipend 2026–2027", url: "https://lanekassen.no/en-US/presse-og-samfunnskontakt/nyheter/kvalifiseringsliste-2026-2027/" },
+    ],
+  },
 ];
 
+const PSY_DESC = "Hvordan mennesker tenker, føler og handler, og hvordan man forsker på det. Bachelorgraden er også veien videre mot profesjonsstudiet hvis du vil bli psykolog.";
+const PSY_CAREERS = ["Rådgiver", "HR-medarbeider", "Psykolog etter profesjonsstudiet"];
+const INF_DESC = "Programmering, algoritmer og hvordan datasystemer bygges og fungerer.";
+const INF_CAREERS = ["Utvikler", "Dataanalytiker", "IT-konsulent"];
+const SYK_DESC = "Sykepleiefag, medisin og praksis i helsetjenesten. Gir autorisasjon som sykepleier.";
+const SYK_CAREERS = ["Sykepleier", "Helsesykepleier etter videreutdanning", "Leder i helsetjenesten"];
+const ECON_DESC = "Hvordan markeder, bedrifter og land tar valg om penger og ressurser.";
+const ECON_CAREERS = ["Økonom", "Analytiker", "Rådgiver"];
+
 export const PROGRAMS: Program[] = [
-  { id: "maskin", name: "Maskiningeniør", deg: "Bachelor", yrs: 4, field: "Ingeniørfag", uni: "northvale", gpa: 4.8, math: true, careers: ["Produktutvikler", "Prosjektingeniør", "Energirådgiver"], desc: "Mekanikk, materialer og konstruksjon, med et obligatorisk praksissemester." },
-  { id: "finans", name: "Økonomi og finans", deg: "Bachelor", yrs: 4, field: "Økonomi og ledelse", uni: "northvale", gpa: 4.9, math: true, careers: ["Analytiker", "Rådgiver", "Gründer"], desc: "Investering, regnskap og markeder. Tett samarbeid med lokale selskaper." },
-  { id: "psyk", name: "Psykologi", deg: "Bachelor", yrs: 4, field: "Samfunn og psykologi", uni: "lakeshore", gpa: 4.2, math: false, careers: ["Rådgiver", "Forsker", "Personalansvarlig"], desc: "Brede grunnkurs og egne forskningsprosjekter fra andre år." },
-  { id: "skriving", name: "Kreativ skriving", deg: "Bachelor", yrs: 4, field: "Kunst, språk og media", uni: "lakeshore", gpa: 4.0, math: false, careers: ["Forfatter", "Redaktør", "Innholdsprodusent"], desc: "Små seminarer og veiledning av publiserte forfattere." },
-  { id: "bio", name: "Biologi", deg: "Bachelor", yrs: 4, field: "Naturvitenskap", uni: "pacificridge", gpa: 4.0, math: true, careers: ["Forsker", "Naturforvalter", "Laboratoriesjef"], desc: "Feltarbeid i skog og kyst, og laboratoriekurs fra første år." },
-  { id: "miljo", name: "Miljøvitenskap", deg: "Bachelor", yrs: 4, field: "Naturvitenskap", uni: "pacificridge", gpa: 4.0, math: false, careers: ["Miljørådgiver", "Analytiker", "Prosjektleder"], desc: "Klima, ressursforvaltning og politikk i samme studium." },
-  { id: "arkitektur", name: "Arkitektur", deg: "Bachelor", yrs: 5, field: "Kunst, språk og media", uni: "pacificridge", gpa: 4.3, math: true, careers: ["Arkitekt", "Byplanlegger", "Designer"], desc: "Femårig profesjonsstudium med studio hver dag og portefølje ved søknad." },
-  { id: "sport", name: "Sportsvitenskap", deg: "Bachelor", yrs: 4, field: "Idrett og trening", uni: "redstone", gpa: 3.8, math: false, careers: ["Trener", "Fysiolog", "Idrettsleder"], desc: "Treningsfysiologi og coaching. Mulig å kombinere med lagidrett." },
-  { id: "info", name: "Informatikk", deg: "Bachelor", yrs: 4, field: "Teknologi og data", uni: "redstone", gpa: 3.9, math: true, careers: ["Utvikler", "Dataanalytiker", "Produktleder"], desc: "Programmering, algoritmer og systemer, med valgfri spesialisering." },
-  { id: "journal", name: "Journalistikk", deg: "Bachelor", yrs: 4, field: "Kunst, språk og media", uni: "redstone", gpa: 3.8, math: false, careers: ["Journalist", "Redaktør", "Produsent"], desc: "Praksis i studentavisen og lokale redaksjoner fra første semester." },
-  { id: "marin", name: "Marinbiologi", deg: "Bachelor", yrs: 4, field: "Naturvitenskap", uni: "harborpoint", gpa: 4.4, math: false, careers: ["Marinbiolog", "Havforsker", "Akvakulturleder"], desc: "Feltstasjon ved kysten og tidlig forskningsdeltakelse." },
-  { id: "bba", name: "Forretningsadministrasjon", deg: "Bachelor", yrs: 4, field: "Økonomi og ledelse", uni: "harborpoint", gpa: 4.4, math: false, careers: ["Leder", "Konsulent", "Markedssjef"], desc: "Ledelse, økonomi og entreprenørskap i små klasser." },
-  { id: "fysikk", name: "Fysikk", deg: "Bachelor", yrs: 4, field: "Naturvitenskap", uni: "aldervalley", gpa: 4.6, math: true, careers: ["Forsker", "Dataanalytiker", "Ingeniør"], desc: "Teori og eksperimenter, med tilgang til fjellobservatorium." },
-  { id: "energi", name: "Sivilingeniør, energi og miljø", deg: "Master", yrs: 5, field: "Ingeniørfag", uni: "elvebyen", points: 52.4, math: true, careers: ["Energiingeniør", "Rådgiver", "Forsker"], desc: "Femårig integrert master med fornybar energi og prosjektarbeid med industrien." },
-  { id: "info-no", name: "Informatikk", deg: "Bachelor", yrs: 3, field: "Teknologi og data", uni: "elvebyen", points: 50.1, math: true, careers: ["Utvikler", "Dataanalytiker", "IT-konsulent"], desc: "Programmering, algoritmer og systemutvikling, med mulighet for utveksling." },
-  { id: "psyk-no", name: "Psykologi", deg: "Bachelor", yrs: 3, field: "Samfunn og psykologi", uni: "fjordvik", points: 48.6, math: false, careers: ["Rådgiver", "Forsker", "HR-medarbeider"], desc: "Grunnleggende psykologi og metode, og veien videre mot profesjonsstudiet." },
-  { id: "idrett-no", name: "Idrettsvitenskap", deg: "Bachelor", yrs: 3, field: "Idrett og trening", uni: "fjordvik", points: 45.2, math: false, careers: ["Trener", "Lærer", "Idrettskonsulent"], desc: "Treningslære, fysiologi og coaching, med praksis i klubber." },
-  { id: "marin-no", name: "Marinbiologi", deg: "Bachelor", yrs: 3, field: "Naturvitenskap", uni: "nordlys", points: 41.8, math: false, careers: ["Havforsker", "Fiskeriforvalter", "Akvakulturleder"], desc: "Arktisk havbiologi med tokt og feltarbeid langs kysten." },
-  { id: "sykepleie-no", name: "Sykepleie", deg: "Bachelor", yrs: 3, field: "Helse", uni: "nordlys", points: 43.5, math: false, careers: ["Sykepleier", "Helsesykepleier", "Leder"], desc: "Klinisk praksis fra første år på sykehus og i kommunen." },
-  { id: "sykepleie", name: "Sykepleie", deg: "Bachelor", yrs: 4, field: "Helse", uni: "aldervalley", gpa: 4.5, math: false, careers: ["Sykepleier", "Spesialsykepleier", "Helseleder"], desc: "Klinisk praksis fra andre år og tett samarbeid med universitetssykehuset." },
+  { id: "uio-psykologi", name: "Psykologi", deg: "Bachelor", yrs: 3, field: "Samfunn og psykologi", uni: "uio", url: "https://www.uio.no/studier/program/psykologi/", soCode: "185876", reqCode: "GENS", math: false, points: 50, pointsOrd: 57.5, places: 174, careers: PSY_CAREERS, desc: PSY_DESC },
+  { id: "uio-informatikk", name: "Informatikk: programmering og systemarkitektur", deg: "Bachelor", yrs: 3, field: "Teknologi og data", uni: "uio", url: "https://www.uio.no/studier/program/informatikk-programmering/", soCode: "185829", reqCode: "MATRS", math: true, points: 33.1, pointsOrd: 52.5, places: 250, careers: INF_CAREERS, desc: INF_DESC },
+  { id: "uio-jus", name: "Rettsvitenskap (jus)", deg: "Master", yrs: 5, field: "Jus", uni: "uio", url: "https://www.uio.no/studier/program/jus/", soCode: "185724", reqCode: "GENS", math: false, points: 56.3, pointsOrd: 64.6, places: 230, careers: ["Advokat", "Dommer", "Jurist i offentlig sektor"], desc: "Lover, rettssystemet og hvordan juridiske spørsmål løses. Femårig master som gir tittelen master i rettsvitenskap." },
+  { id: "ntnu-psykologi", name: "Psykologi", deg: "Bachelor", yrs: 3, field: "Samfunn og psykologi", uni: "ntnu", url: "https://www.ntnu.no/studier/bpsy", soCode: "194876", reqCode: "GENS", math: false, points: 51.1, pointsOrd: 54.4, places: 170, careers: PSY_CAREERS, desc: PSY_DESC },
+  { id: "ntnu-informatikk", name: "Informatikk", deg: "Bachelor", yrs: 3, field: "Teknologi og data", uni: "ntnu", url: "https://www.ntnu.no/studier/bit", soCode: "194395", reqCode: "MATRS", math: true, points: 46.7, pointsOrd: 51.5, places: 150, careers: INF_CAREERS, desc: INF_DESC },
+  { id: "ntnu-sykepleie", name: "Sykepleie", deg: "Bachelor", yrs: 3, field: "Helse", uni: "ntnu", url: "https://www.ntnu.no/studier/bspl", soCode: "194055", reqCode: "GENS", math: false, points: 49, pointsOrd: 52.7, places: 250, careers: SYK_CAREERS, desc: SYK_DESC },
+  { id: "uib-psykologi", name: "Generell psykologi", deg: "Bachelor", yrs: 3, field: "Samfunn og psykologi", uni: "uib", url: "https://www4.uib.no/program/generell-psykologi-bachelor", soCode: "184876", reqCode: "GENS", math: false, points: 52.1, pointsOrd: 56.9, places: 60, careers: PSY_CAREERS, desc: PSY_DESC },
+  { id: "uib-ki", name: "Kunstig intelligens", deg: "Bachelor", yrs: 3, field: "Teknologi og data", uni: "uib", url: "https://www4.uib.no/program/kunstig-intelligens-bachelor", soCode: "184832", reqCode: "MATRS", math: true, points: 44.8, pointsOrd: 53.2, places: 38, careers: ["Utvikler innen kunstig intelligens", "Dataanalytiker", "Forsker"], desc: "Maskinlæring, programmering og matematikken bak kunstig intelligens." },
+  { id: "uib-medisin", name: "Medisin", deg: "Profesjonsstudium", yrs: 6, field: "Helse", uni: "uib", url: "https://www4.uib.no/program/medisin-profesjon-6-ar", soCode: "184740", reqCode: "MEROD", math: true, subjects: ["Fysikk 1", "Kjemi 1 og 2"], points: 58.4, pointsOrd: 67.2, places: 165, careers: ["Lege", "Forsker", "Spesialist etter videreutdanning"], desc: "Seksårig profesjonsstudium som gir autorisasjon som lege." },
+  { id: "uit-psykologi", name: "Psykologi", deg: "Bachelor", yrs: 3, field: "Samfunn og psykologi", uni: "uit", url: "https://uit.no/utdanning/program?p_document_id=279743", soCode: "186876", reqCode: "GENS", math: false, points: 44.3, pointsOrd: 46.8, places: 55, careers: PSY_CAREERS, desc: PSY_DESC },
+  { id: "uit-informatikk", name: "Informatikk", deg: "Bachelor", yrs: 3, field: "Teknologi og data", uni: "uit", url: "https://uit.no/utdanning/program?p_document_id=279505", soCode: "186395", reqCode: "MATRS", math: true, points: 0, pointsOrd: 0, places: 50, careers: INF_CAREERS, desc: INF_DESC },
+  { id: "uit-sykepleie", name: "Sykepleie", deg: "Bachelor", yrs: 3, field: "Helse", uni: "uit", url: "https://uit.no/utdanning/program/661259/sykepleie_-_bachelor", soCode: "186050", reqCode: "GENS", math: false, points: 48.1, pointsOrd: 53.9, places: 145, careers: SYK_CAREERS, desc: SYK_DESC },
+
+  { id: "ucla-psychology", name: "Psychology", deg: "Bachelor", yrs: 4, field: "Samfunn og psykologi", uni: "ucla", url: "https://admission.ucla.edu/", math: false, careers: PSY_CAREERS, desc: PSY_DESC.split(".")[0] + "." },
+  { id: "ucla-cs", name: "Computer Science", deg: "Bachelor", yrs: 4, field: "Teknologi og data", uni: "ucla", url: "https://admission.ucla.edu/", math: false, careers: INF_CAREERS, desc: INF_DESC },
+  { id: "ucla-economics", name: "Economics", deg: "Bachelor", yrs: 4, field: "Økonomi og ledelse", uni: "ucla", url: "https://admission.ucla.edu/", math: false, careers: ECON_CAREERS, desc: ECON_DESC },
+  { id: "utexas-psychology", name: "Psychology", deg: "Bachelor", yrs: 4, field: "Samfunn og psykologi", uni: "utexas", url: "https://admissions.utexas.edu/info-for/international-students/", math: false, tuition: 42554, tuitionNote: "College of Liberal Arts, 2026–2027.", careers: PSY_CAREERS, desc: PSY_DESC.split(".")[0] + "." },
+  { id: "utexas-cs", name: "Computer Science", deg: "Bachelor", yrs: 4, field: "Teknologi og data", uni: "utexas", url: "https://admissions.utexas.edu/info-for/international-students/", math: false, careers: INF_CAREERS, desc: INF_DESC },
+  { id: "utexas-economics", name: "Economics", deg: "Bachelor", yrs: 4, field: "Økonomi og ledelse", uni: "utexas", url: "https://admissions.utexas.edu/info-for/international-students/", math: false, tuition: 42554, tuitionNote: "College of Liberal Arts, 2026–2027.", careers: ECON_CAREERS, desc: ECON_DESC },
+  { id: "uw-psychology", name: "Psychology", deg: "Bachelor", yrs: 4, field: "Samfunn og psykologi", uni: "uw", url: "https://admit.washington.edu/", math: false, careers: PSY_CAREERS, desc: PSY_DESC.split(".")[0] + "." },
+  { id: "uw-cs", name: "Computer Science", deg: "Bachelor", yrs: 4, field: "Teknologi og data", uni: "uw", url: "https://admit.washington.edu/", math: false, careers: INF_CAREERS, desc: INF_DESC },
+  { id: "uw-economics", name: "Economics", deg: "Bachelor", yrs: 4, field: "Økonomi og ledelse", uni: "uw", url: "https://admit.washington.edu/", math: false, careers: ECON_CAREERS, desc: ECON_DESC },
 ];
 
 export const uniById = (id: string) => UNIVERSITIES.find((u) => u.id === id)!;
 export const programById = (id: string) => PROGRAMS.find((p) => p.id === id)!;
 
+/** Fields that have at least one study in the pilot. */
+export const ACTIVE_FIELDS = FIELDS.filter((f) => PROGRAMS.some((p) => p.field === f));
+
 // Karaktersjekk: veiledning, ikke opptaksvedtak. Tre tilstander per krav.
 export type ReqState = "met" | "unmet" | "unk";
-export type Requirement = { what: string; state: ReqState; detail: string; src: string };
-
-export const VERIFIED = "12.09.2026";
-
-const MONTHS = ["aug", "sep", "okt", "nov", "des", "jan", "feb", "mar", "apr", "mai", "jun", "jul"];
-// Deadlines are day + month in the application cycle, which runs from autumn.
-export function deadlineOrder(deadline: string) {
-  const [day, month] = deadline.replace(/\./g, "").split(" ");
-  return MONTHS.indexOf(month) * 100 + Number(day);
-}
+export type Requirement = { what: string; state: ReqState; detail: string };
 
 export const fmtUsd = (n: number) => n.toLocaleString("nb-NO") + " USD";
-
+export const fmtNok = (n: number) => Math.round(n).toLocaleString("nb-NO") + " kr";
 export const fmtGrade = (n: number) => String(n).replace(".", ",");
+
+/** Tuition for a study: the study's own figure wins over the school's. */
+export function tuitionOf(p: Program) {
+  const u = uniById(p.uni);
+  return p.tuition !== undefined ? { amount: p.tuition, note: p.tuitionNote } : { amount: u.tuition, note: u.tuitionNote };
+}
+
+/** Short price line for lists and facts. */
+export function priceOf(p: Program) {
+  const u = uniById(p.uni);
+  if (u.country === "Norge") return u.semesterFee === null ? "Ingen skolepenger" : `${fmtNok(u.semesterFee)} i semesteravgift`;
+  const t = tuitionOf(p);
+  return t.amount === null ? "Varierer, se skolen" : `${fmtUsd(t.amount)} i året`;
+}
 
 // What the student typed: a grade average (1–6) or Norwegian admission points.
 // Norwegian points go well above 6: skolepoeng = snitt × 10 + realfags- og
@@ -129,40 +221,40 @@ export function pointsFrom(input: GradeInput, extra: number) {
 
 export function requirements(p: Program, input: GradeInput | null, hasR1: boolean, extra = 0): Requirement[] {
   const u = uniById(p.uni);
-  const r: Omit<Requirement, "src">[] = [];
+  const r: Requirement[] = [];
   if (u.country === "Norge") {
-    const need = p.points ?? 0;
+    const need = p.points ?? null;
     if (input === null) {
       r.push({ what: "Skolepoeng", state: "unk", detail: "Skriv inn snittet ditt (1,0–6,0) eller poengene dine." });
+    } else if (need === null) {
+      r.push({ what: "Skolepoeng", state: "unk", detail: "Vi har ikke kontrollert poenggrensen ennå." });
     } else {
       const have = pointsFrom(input, extra);
       const how = input.kind === "snitt" ? ` (snitt ${fmtGrade(input.value)} × 10${extra ? ` + ${fmtGrade(extra)} realfags- og språkpoeng` : ""})` : "";
-      r.push({ what: "Skolepoeng", state: have >= need ? "met" : "unmet", detail: `Du har ${fmtGrade(have)} poeng${how}. Poenggrensen i fjor var ${fmtGrade(need)}.` });
+      r.push(
+        need === 0
+          ? { what: "Skolepoeng", state: "met", detail: `Du har ${fmtGrade(have)} poeng${how}. I 2025 fikk alle kvalifiserte søkere tilbud.` }
+          : { what: "Skolepoeng", state: have >= need ? "met" : "unmet", detail: `Du har ${fmtGrade(have)} poeng${how}. Poenggrensen i 2025 var ${fmtGrade(need)} for førstegangsvitnemål.` },
+      );
     }
     r.push({ what: "Generell studiekompetanse", state: "unk", detail: "Sjekkes av Samordna opptak når du søker." });
   } else {
-    const need = p.gpa ?? 0;
-    r.push(
-      input === null
-        ? { what: "Karaktersnitt fra videregående", state: "unk", detail: "Skriv inn snittet ditt mellom 1,0 og 6,0." }
-        : input.kind === "poeng"
-          ? { what: "Karaktersnitt fra videregående", state: "unk", detail: "Amerikanske skoler ser på snittet, ikke poeng. Skriv inn snittet (1,0–6,0)." }
-          : { what: "Karaktersnitt fra videregående", state: input.value >= need ? "met" : "unmet", detail: `Du har ${fmtGrade(input.value)}, og kravet er ${fmtGrade(need)}.` },
-    );
+    r.push({ what: "Karakterer fra videregående", state: "unk", detail: "Ingen fast snittgrense. Skolen vurderer hele søknaden: karakterer, essay og aktiviteter." });
   }
   if (p.math) {
     r.push(
       hasR1
-        ? { what: "Matematikk R1 eller tilsvarende", state: "met", detail: "Faget er lagt inn i profilen din." }
-        : { what: "Matematikk R1 eller tilsvarende", state: "unmet", detail: "Faget mangler i profilen din. Legg det inn hvis du har det." },
+        ? { what: "Matematikk R1 (eller S1 og S2)", state: "met", detail: "Faget er lagt inn i profilen din." }
+        : { what: "Matematikk R1 (eller S1 og S2)", state: "unmet", detail: "Faget mangler i profilen din. Legg det inn hvis du har det." },
     );
   }
-  if (u.country === "USA") r.push({ what: `Språktest (${u.lang})`, state: "unk", detail: "Dokumenteres separat hos universitetet." });
-  return r.map((x) => ({ ...x, src: u.src }));
+  for (const s of p.subjects ?? []) r.push({ what: s, state: "unk", detail: "Sjekk at faget står på vitnemålet ditt." });
+  if (u.english) r.push({ what: "Engelsktest", state: "unk", detail: u.english });
+  return r;
 }
 
-// LÅNEKASSEN: real rates, not example data. Each figure carries its source and
-// the date we checked it. Update every study year.
+// LÅNEKASSEN: real rates. Each figure carries its source and the date we
+// checked it. Update every study year.
 export const LANEKASSEN = {
   year: "2026–2027",
   basicLoan: 170368,
@@ -178,61 +270,46 @@ export const LANEKASSEN = {
   },
 };
 
-export const fmtNok = (n: number) => Math.round(n).toLocaleString("nb-NO") + " kr";
-
-export const FAQ: [string, string][] = [
-  ["Koster Frem noe for meg?", "Nei. Frem er gratis for deg som elev og forelder. Skolene betaler for tjenestene sine."],
-  ["Hvordan tjener Frem penger?", "Skoler kan betale for egne verktøy og for merkede plasser. Betalt synlighet kan aldri endre rekkefølgen i søk og lister, og den er alltid merket."],
-  ["Hvor kommer opplysningene fra?", "Fra skolenes egne sider. Hver opplysning viser kilden og datoen vi sist kontrollerte den. Er den gammel, sier vi det."],
-  ["Gir karaktersjekken meg plass?", "Den viser om du oppfyller kravene slik de står hos skolen. Skolen avgjør selv hvem som får plass."],
-  ["Hva gjør dere med mine data?", "Så lite som mulig. Du trenger ikke logge inn for å utforske. Vi selger aldri personopplysninger, og for deg under 18 gjelder egne regler for samtykke."],
-];
-
-// Samordna opptak: real rules, not example data.
+// Samordna opptak: real rules.
 export const OPPTAK = {
   checked: "03.11.2026",
   note: "Fra opptaket til studieåret 2028–2029 halveres realfagspoengene til maks 2, og språkpoeng fjernes.",
   sources: {
     points: "https://utdanning.no/tema/soknad_og_opptak/slik_beregner_du_poeng",
     newRules: "https://www.regjeringen.no/no/aktuelt/slik-blir-de-nye-reglene-for-opptak-til-hoyere-utdanning/id3118553/",
+    codes: "https://www.samordnaopptak.no/universitet-og-hogskole/opptakskrav/spesielle-opptakskrav/liste-over-kravkoder.html",
   },
 };
 
-// Why this study, in Frem's own words (example data, from the schools' pages).
-export const WHY: Record<string, string> = {
-  maskin: "Du lærer å bygge ting som virker, og får praksis hos selskaper mens du studerer.",
-  finans: "Ekte case fra første år, i en av USAs største finansbyer.",
-  psyk: "Egne forskningsprosjekter tidlig, og lærere som kjenner deg ved navn.",
-  skriving: "Små seminarer der du får tilbakemelding fra forfattere som selv er utgitt.",
-  bio: "Feltarbeid ute og lab inne. Du er med på ekte forskning før du er ferdig.",
-  miljo: "Klima og ressursforvaltning på en av USAs mest miljøbevisste kyster.",
-  arkitektur: "Studio hver dag, og en portefølje som åpner dører i hele verden.",
-  sport: "Treningsfysiologi og coaching på en skole der idretten fyller tribunene.",
-  info: "Programmering og systemer i et av landets største datamiljøer.",
-  journal: "Studentavisen fra første semester, og et stort utvalg arbeidsprøver når du er ferdig.",
-  marin: "Du studerer havet med havet utenfor døren.",
-  bba: "Små klasser og tett kontakt med næringslivet i byen.",
-  fysikk: "Eksperimenter i fjellet og tilgang til et eget observatorium.",
-  sykepleie: "Klinisk praksis fra andre år på et stort universitetssykehus.",
-  energi: "Du jobber med fremtidens energi sammen med industrien fra første år.",
-  "info-no": "Et av landets sterkeste miljøer for programmering, med utveksling som mulighet.",
-  "psyk-no": "Grunnmuren i psykologi, og første steg hvis du vil bli psykolog.",
-  "idrett-no": "Treningslære og coaching med praksis i klubber i hele byen.",
-  "marin-no": "Arktisk hav, tokt og feltarbeid. Klasserommet er kysten.",
-  "sykepleie-no": "Praksis fra første år, og en jobb du kan få over hele landet.",
-};
+export const FAQ: [string, string][] = [
+  ["Koster Frem noe for meg?", "Nei. Frem er gratis for deg som elev og forelder. Skolene betaler for tjenestene sine."],
+  ["Hvordan tjener Frem penger?", "Skoler kan betale for egne verktøy og for merkede plasser. Betalt synlighet kan aldri endre rekkefølgen i søk og lister, og den er alltid merket."],
+  ["Hvor kommer opplysningene fra?", "Fra Samordna opptak, Lånekassen og skolenes egne sider. Hver opplysning viser kilden og datoen vi sist kontrollerte den. Har vi ikke kontrollert noe, sier vi det."],
+  ["Gir karaktersjekken meg plass?", "Nei. Den viser om du oppfyller kravene slik de står, og hva poenggrensen var i fjor. Skolen avgjør selv hvem som får plass, og grensene endrer seg hvert år."],
+  ["Hva gjør dere med mine data?", "Så lite som mulig. Du trenger ikke logge inn for å utforske. Vi selger aldri personopplysninger, og for deg under 18 gjelder egne regler for samtykke."],
+];
 
 // Which placeholder vignette illustrates each field.
-export const FIELD_ART: Record<(typeof FIELDS)[number], "books" | "clock" | "bag" | "globe"> = {
-  "Ingeniørfag": "clock",
-  "Økonomi og ledelse": "bag",
-  "Naturvitenskap": "globe",
+export const FIELD_ART: Record<Field, "books" | "clock" | "bag" | "globe"> = {
   "Helse": "books",
+  "Jus": "books",
   "Samfunn og psykologi": "books",
+  "Teknologi og data": "globe",
+  "Økonomi og ledelse": "bag",
+  "Ingeniørfag": "clock",
+  "Naturvitenskap": "globe",
   "Kunst, språk og media": "bag",
   "Idrett og trening": "clock",
-  "Teknologi og data": "globe",
 };
 
-export const priceLine = (u: University) =>
-  u.country === "Norge" ? `${(u.semesterFee ?? 0).toLocaleString("nb-NO")} kr i semesteravgift` : `${fmtUsd(u.tuition)} i året`;
+// Campus photos, self-hosted in public/campus. Free licences from Wikimedia Commons;
+// CC BY-SA images must keep the credit and licence link next to them.
+export const PHOTOS: Record<string, Photo> = {
+  uio: { src: "/campus/uio.jpg", width: 1920, height: 1022, alt: "Frederikkeplassen på Blindern, Universitetet i Oslo", artist: "Helge Høifødt", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Universitetet_i_Oslo_Blindern_plassen_foran_Frederikke.jpg" },
+  ntnu: { src: "/campus/ntnu.jpg", width: 1920, height: 1285, alt: "Hovedbygningen på Gløshaugen, NTNU", artist: "Leonhard Lenz", license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", page: "https://commons.wikimedia.org/wiki/File:Hovedbygningen_Gl%C3%B8shaugen_Trondheim_2022-08-18_01.jpg" },
+  uib: { src: "/campus/uib.jpg", width: 1920, height: 1440, alt: "Museplass 1, Universitetet i Bergen", artist: "HMPinnsvinet", license: "Fri bruk (public domain)", licenseUrl: "", page: "https://commons.wikimedia.org/wiki/File:University_of_Bergen,_Rector_s_Office,_Museplass_1.jpg" },
+  uit: { src: "/campus/uit.jpg", width: 1920, height: 1440, alt: "Campus i Breivika, UiT i Tromsø", artist: "Edricson", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", page: "https://commons.wikimedia.org/wiki/File:University_of_Troms%C3%B8_Breivika_campus.JPG" },
+  ucla: { src: "/campus/ucla.jpg", width: 1920, height: 1152, alt: "Royce Hall, UCLA", artist: "Beyond My Ken", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:2019_UCLA_Royce_Hall_2.jpg" },
+  utexas: { src: "/campus/utexas.jpg", width: 1920, height: 1280, alt: "Main Building og tårnet, University of Texas at Austin", artist: "Daderot", license: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", page: "https://commons.wikimedia.org/wiki/File:Main_Building_(University_of_Texas_at_Austin)_-_DSC08595.jpg" },
+  uw: { src: "/campus/uw.jpg", width: 1920, height: 1440, alt: "Suzzallo Library og Red Square, University of Washington", artist: "HMPinnsvinet", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", page: "https://commons.wikimedia.org/wiki/File:UDub_Red_Square_Suzzallo_Library.jpg" },
+};
