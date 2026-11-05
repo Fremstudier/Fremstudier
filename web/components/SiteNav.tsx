@@ -9,8 +9,12 @@ const NAV = [
   { href: "/", label: "Forside" },
   { href: "/utforsk", label: "Utforsk" },
   { href: "/inspirasjon", label: "Inspirasjon" },
-  { href: "/kalkulator", label: "Karakterer" },
+  { href: "/idrett", label: "Idrett" },
+  { href: "/lagret", label: "Lagret" },
 ];
+
+// Desktop only: the phone's tab bar holds five, and these two are in the footer there.
+const NAV_WIDE = [...NAV, { href: "/forklart", label: "Forklart" }, { href: "/radgiver", label: "Rådgiver" }];
 
 function useIsCurrent() {
   const pathname = usePathname();
@@ -67,7 +71,7 @@ export function SiteHeader() {
           <Logo />
         </Link>
         <ul className="nav">
-          {NAV.map((n) => (
+          {NAV_WIDE.map((n) => (
             <li key={n.href}>
               <Link href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>
                 {n.label}

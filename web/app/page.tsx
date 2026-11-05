@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArtDefs } from "@/components/ArtDefs";
-import { GradeDemo } from "@/components/GradeDemo";
+import { GradeHome } from "@/components/GradeHome";
 import { HeroScene } from "@/components/HeroScene";
 import { Journey } from "@/components/Journey";
 import { RevealObserver } from "@/components/RevealObserver";
 import { birds, heroGround, journey, vignettes } from "@/lib/art";
 import { LoanCalc } from "@/components/LoanCalc";
-import { ACTIVE_FIELDS, FAQ } from "@/lib/data";
+import { ACTIVE_FIELDS, ACTIVE_THEMES, STUDY_ITEMS } from "@/lib/catalog";
+import { FAQ } from "@/lib/data";
 import "./home.css";
 
 const REASONS: { art: keyof typeof vignettes; title: string; text: string }[] = [
@@ -16,13 +17,13 @@ const REASONS: { art: keyof typeof vignettes; title: string; text: string }[] = 
   { art: "globe", title: "Samme hjelp, uansett hvor", text: "Lånekassen gir støtte både hjemme og ute." },
 ];
 
-const STEPS = ["Finn studiet", "Les deg opp", "Se pris og Lånekassen", "Sjekk karakterene og søk"];
+const STEPS = ["Finn studiet", "Les deg opp", "Se pris og Lånekassen", "Søk"];
 
 function Search({ id }: { id: string }) {
   return (
     <form className="search" role="search" action="/utforsk">
-      <label htmlFor={id} className="sr-only">Hva vil du studere?</label>
-      <input className="search-input" id={id} name="q" placeholder="Hva vil du studere?" autoComplete="off" />
+      <label htmlFor={id} className="sr-only">Hva vil du studere eller bli?</label>
+      <input className="search-input" id={id} name="q" placeholder="Hva vil du studere eller bli?" autoComplete="off" />
       <button className="btn" type="submit">Søk</button>
     </form>
   );
@@ -37,7 +38,7 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-copy">
           <h1 className="d1">Finn ut hva du kan bli.</h1>
-          <p className="sub">Studier i Norge og i USA. Se krav, pris og hva Lånekassen dekker. Gratis.</p>
+          <p className="sub">Alle {STUDY_ITEMS.length.toLocaleString("nb-NO")} studier i Samordna opptak, og utvalgte i USA. Se hvor du kommer inn, hva det koster og hva Lånekassen dekker.</p>
           <Search id="hero-q" />
         </div>
         <HeroScene>
@@ -61,10 +62,41 @@ export default function Home() {
         </ul>
       </section>
 
+      <section className="section wrap center" aria-labelledby="inn">
+        <h2 className="d2" id="inn">Hvor kommer du inn?</h2>
+        <p className="sub">Skriv inn snittet ditt og se hvor langt det rekker. Karakterene lagres ikke.</p>
+        <GradeHome />
+        <Link className="fields-more" href="/topp">Har du gode karakterer? Se de mest ettertraktede studiene</Link>
+      </section>
+
+      <section className="section wrap center" aria-labelledby="tema">
+        <h2 className="d2" id="tema">Visste du at du kan studere dette?</h2>
+        <ul className="fields">
+          {ACTIVE_THEMES.map((t) => (
+            <li key={t.slug}>
+              <Link href={`/utforsk?tema=${t.slug}`}>{t.title}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="section wrap center" aria-labelledby="usikker">
         <h2 className="d2" id="usikker">Vet du ikke hva du vil?</h2>
-        <p className="sub">Helt vanlig. Fire raske spørsmål viser deg hvor du kan begynne.</p>
+        <p className="sub">Helt vanlig. Fortell med egne ord hva du liker, så leter vi gjennom alle studiene.</p>
         <Link className="btn usikker-btn" href="/inspirasjon">Bli inspirert</Link>
+      </section>
+
+      <section className="section wrap center" aria-labelledby="forstaa">
+        <h2 className="d2" id="forstaa">Forstår du poengene?</h2>
+        <p className="sub">Kvoter, krav og poenggrenser, forklart så det gir mening.</p>
+        <Link className="btn alt usikker-btn" href="/forklart">Slik fungerer opptak</Link>
+        <Link className="fields-more" href="/radgiver">Er du rådgiver? Se verktøyene dine</Link>
+      </section>
+
+      <section className="section wrap center" aria-labelledby="idrett">
+        <h2 className="d2" id="idrett">Driver du med idrett?</h2>
+        <p className="sub">I USA kan du studere og konkurrere på høyt nivå samtidig. Se hvordan det fungerer.</p>
+        <Link className="btn alt usikker-btn" href="/idrett">Idrett og studier</Link>
       </section>
 
       <section className="section wrap center" aria-labelledby="fag">
@@ -76,6 +108,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <Link className="fields-more" href="/universitet">Se alle skolene</Link>
       </section>
 
       <section className="section" aria-labelledby="stopp">
@@ -105,15 +138,6 @@ export default function Home() {
         <LoanCalc />
       </section>
 
-      <section className="band" aria-labelledby="karakterer">
-        <div className="wrap">
-          <div className="center band-head">
-            <h2 className="d2" id="karakterer">Rekker karakterene?</h2>
-            <p className="sub">Når du har funnet noe du liker: skriv inn snitt eller poeng.</p>
-          </div>
-          <GradeDemo ids={["ntnu-psykologi", "uio-informatikk", "uib-medisin", "ucla-psychology"]} />
-        </div>
-      </section>
 
       <section className="section wrap narrow" aria-labelledby="sporsmal">
         <h2 className="d2 center" id="sporsmal">Spørsmål.</h2>

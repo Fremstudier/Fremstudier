@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { LANEKASSEN as L, PROGRAMS, fmtNok, fmtUsd, tuitionOf, uniById, type Country } from "@/lib/data";
+import { LANEKASSEN as L, US_PROGRAMS, fmtNok, fmtUsd, tuitionOf, usUniById, type Country } from "@/lib/data";
 
 const YEARS = [3, 4, 5];
 
-const usd = PROGRAMS.filter((p) => uniById(p.uni).country === "USA").map((p) => tuitionOf(p).amount).filter((n): n is number => n !== null);
+const usd = US_PROGRAMS.map((p) => tuitionOf(p, usUniById(p.uni)).amount).filter((n): n is number => n !== null);
 const [usdLow, usdHigh] = [Math.min(...usd), Math.max(...usd)];
 
 // Shows what Lånekassen covers and how much can become a grant, using the

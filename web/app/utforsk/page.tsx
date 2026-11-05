@@ -2,21 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Explore } from "@/components/Explore";
+import { ACTIVE_FIELDS, ACTIVE_THEMES, EDU_CATS } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Utforsk studier i Norge og USA | Frem",
-  description: "Søk og filtrer studier i Norge og USA. Sortert A–Å, alltid med kilde.",
+  description: "Alle studier i Samordna opptak, pluss utvalgte studier i USA. Søk, filtrer og se hvor du kommer inn.",
 };
 
 export default function UtforskPage() {
   return (
     <div className="wrap page">
       <header className="page-head">
-        <h1 className="d2">Utforsk studier.</h1>
-        <p className="sub">I Norge og i USA. Vet du ikke hva du vil? <Link href="/inspirasjon">Bli inspirert</Link>.</p>
+        <h1 className="d2">Hva vil du utdanne deg til?</h1>
+        <p className="sub">Velg en utdanning, så ser du hvor du kan ta den og hva karakterene rekker til. Eller se <Link href="/universitet">skolene</Link>, <Link href="/yrke">yrkene</Link>, <Link href="/topp">de mest ettertraktede</Link>, eller <Link href="/inspirasjon">bli inspirert</Link> hvis du ikke vet hva du vil.</p>
       </header>
       <Suspense fallback={<p className="muted">Laster studier …</p>}>
-        <Explore />
+        <Explore fields={ACTIVE_FIELDS} themes={ACTIVE_THEMES} cats={EDU_CATS} />
       </Suspense>
     </div>
   );

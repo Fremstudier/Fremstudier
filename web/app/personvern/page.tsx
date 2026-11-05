@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import { CONTACT_EMAIL, LEGAL_UPDATED, ORG_NAME } from "@/lib/org";
+
+export const metadata: Metadata = { title: "Personvern | Frem", description: "Hva Frem lagrer, og hva vi lar være." };
+
+export default function PrivacyPage() {
+  return (
+    <div className="wrap page narrow-page prose">
+      <header className="page-head">
+        <h1 className="d2">Personvern.</h1>
+        <p className="sub">Kort sagt: du trenger ikke konto, og vi prøver ikke å finne ut hvem du er.</p>
+      </header>
+
+      <section className="guide-section" aria-labelledby="ikke">
+        <h2 className="d3" id="ikke">Dette gjør vi ikke</h2>
+        <ul className="plain-list">
+          <li>Vi har ingen innlogging eller brukerkontoer.</li>
+          <li>Vi bruker ikke Google Analytics, reklamesporing eller annen sporing av deg.</li>
+          <li>Vi selger aldri personopplysninger.</li>
+          <li>Vi legger aldri karakterer inn i lenker.</li>
+        </ul>
+      </section>
+
+      <section className="guide-section" aria-labelledby="nettleser">
+        <h2 className="d3" id="nettleser">Dette blir i nettleseren din</h2>
+        <dl className="guide-list">
+          <div><dt>Karakterer og poeng</dt><dd>Brukes bare på siden du er på. De forsvinner når du laster siden på nytt, og sendes aldri til oss.</dd></div>
+          <div><dt>Det du skriver i inspirasjonsdelen</dt><dd>Leses i nettleseren din og sendes aldri til oss. Det forsvinner når du laster siden på nytt.</dd></div>
+          <div><dt>Lagrede studier</dt><dd>Lagres i nettleseren din på denne enheten, så listen er der neste gang. Trykk «Fjern» for å slette dem, eller tøm nettleserdataene.</dd></div>
+        </dl>
+      </section>
+
+      <section className="guide-section" aria-labelledby="tjener">
+        <h2 className="d3" id="tjener">Dette sendes til oss</h2>
+        <dl className="guide-list">
+          <div><dt>Hvilke sider du åpner</dt><dd>Som på alle nettsider må nettleseren spørre serveren vår om siden. Da sendes vanlige tekniske opplysninger, som IP-adresse. Vi bruker dem ikke til å finne ut hvem du er.</dd></div>
+          <div><dt>Søk og filtre</dt><dd>Søkeord og filtre står i lenken, så de kan deles og tilbakeknappen virker. Skriv derfor ikke personlige opplysninger i søkefeltet.</dd></div>
+          <div><dt>Lagrede studier</dt><dd>For å sammenligne studier henter vi fakta om dem. Da sendes bare studiene, ingenting om deg.</dd></div>
+          <div><dt>Samtaleark for rådgivere</dt><dd>Lenken inneholder bare studiene på listen. Ikke skriv elevens navn inn i noe på siden.</dd></div>
+        </dl>
+      </section>
+
+      <section className="guide-section" aria-labelledby="ansvar">
+        <h2 className="d3" id="ansvar">Hvem som er ansvarlig</h2>
+        <p>{ORG_NAME ? `${ORG_NAME} er behandlingsansvarlig for Frem.` : "Frem er i pilotfase. Behandlingsansvarlig settes inn her før lansering."}{" "}
+          {CONTACT_EMAIL ? <>Du når oss på <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</> : null}</p>
+        <p>Du kan klage til <a href="https://www.datatilsynet.no/" target="_blank" rel="noopener">Datatilsynet</a> hvis du mener personopplysninger behandles feil.</p>
+      </section>
+
+      <p className="small muted guide-foot">Sist oppdatert {LEGAL_UPDATED}.</p>
+    </div>
+  );
+}

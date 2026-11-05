@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import { SavedList } from "@/components/SavedList";
+
+export const metadata: Metadata = {
+  title: "Lagrede studier | Frem",
+  description: "Studiene du har lagret, side om side.",
+};
+
+export default function LagretPage() {
+  return (
+    <div className="wrap page">
+      <header className="page-head">
+        <h1 className="d2">Lagret.</h1>
+        <p className="sub">Studiene du har lagret, side om side.</p>
+      </header>
+      <SavedList />
+    </div>
+  );
+}

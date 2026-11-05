@@ -27,7 +27,8 @@
   --focus: #1C7A4E;
 
   --f-text: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
-  --f-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --f-display: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
+  --f-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   --gutter: max(20px, env(safe-area-inset-left, 0px));
@@ -68,7 +69,7 @@ body {
 }
 h1, h2, h3, p, dl, dd, ul, ol { margin: 0; padding: 0; }
 h1, h2, h3 { text-wrap: balance; }
-/* Headings: Playfair Display, the serif carries the character */
+/* Headings: same face as the text, semibold, tight tracking */
 h1, h2, h3, .d1, .d2, .d3, .film-title, .disc-title, .quiz-q {
   font-family: var(--f-display);
 }
@@ -83,9 +84,9 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .small { font: 400 0.875rem/1.45 var(--f-text); letter-spacing: .01em; }
 
 /* Type: one family; hierarchy from size and weight */
-.d1 { font: 500 clamp(3rem, 7.5vw, 5.75rem)/1.04 var(--f-display); letter-spacing: -0.015em; }
-.d2 { font: 500 clamp(2.25rem, 4.8vw, 3.75rem)/1.08 var(--f-display); letter-spacing: -0.01em; }
-.d3 { font: 600 1.5rem/1.2 var(--f-display); letter-spacing: -0.005em; }
+.d1 { font: 600 clamp(3rem, 7.5vw, 5.5rem)/1.05 var(--f-display); letter-spacing: -0.03em; }
+.d2 { font: 600 clamp(2.125rem, 4.6vw, 3.5rem)/1.08 var(--f-display); letter-spacing: -0.025em; }
+.d3 { font: 600 1.5rem/1.2 var(--f-display); letter-spacing: -0.015em; }
 .sub { font: 400 clamp(1.1875rem, 2vw, 1.5rem)/1.45 var(--f-text); color: var(--muted); letter-spacing: -0.005em; }
 
 /* Notice strip */
@@ -167,7 +168,7 @@ main { display: block; }
   .top .wrap { justify-content: space-between; }
   .foot { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
   .tabbar {
-    display: grid; grid-template-columns: repeat(4, 1fr);
+    display: grid; grid-template-columns: repeat(5, 1fr);
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
     background: var(--ground); border-top: 1px solid var(--rule);
     padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
@@ -190,3 +191,6 @@ main { display: block; }
   .rv { transition: opacity 300ms ease; }
   .rv[data-visible="false"] { transform: none; }
 }
+
+.skip { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 12px 18px; border-radius: 999px; background: var(--button); color: var(--on-button); font-weight: 600; }
+.skip:focus { top: 8px; }
