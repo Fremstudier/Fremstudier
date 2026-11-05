@@ -59,7 +59,7 @@ for h in rows:
     sem = h.get("numSemesters") or 2
     extra = (h.get("additionalInformation") or "").strip()
     s = {
-        "id": f"{slug(h['names']['NB'])}-{sid}-{h['studyProgrammeInstitutionCode']}", "name": h["names"]["NB"].strip(), "deg": "Fagskole",
+        "id": f"{slug(h['names']['NB'])}-{sid}-{h['id']}", "name": h["names"]["NB"].strip(), "deg": "Fagskole",
         "yrs": round(sem / 2, 1) if sem % 2 else sem // 2, "field": FIELD.get(h.get("kategoriNavn1"), "Annet"), "uni": sid, "loc": loc,
         "url": h.get("url") or "", "soCode": h["studyProgrammeInstitutionCode"], "reqCode": h.get("reqCode") or "", "math": False,
         "points": None, "pointsOrd": None, "places": h.get("numStudyPlaces"), "fee": bool(h.get("hasTuitionFee")), "early": bool(h.get("hasEarlyDeadline")),
@@ -71,6 +71,8 @@ for h in rows:
     if extra:
         s["note"] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", extra)).strip()
     cat["studies"].append(s)
+ids = [s["id"] for s in cat["studies"]]
+assert len(ids) == len(set(ids)), "Studie-id-ene må være unike"
 for sid, c in locs.items():
     schools[sid]["city"] = c.most_common(1)[0][0]
     schools[sid]["campuses"] = [l for l, _ in c.most_common()]
