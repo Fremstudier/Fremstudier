@@ -21,7 +21,7 @@ export function RevealObserver() {
     );
     els.forEach((el, i) => {
       el.dataset.visible = "false";
-      el.style.transitionDelay = `${(i % 4) * 60}ms`;
+      el.style.transitionDelay = `${el.dataset.delay ?? (i % 4) * 60}ms`;
       io.observe(el);
     });
     return () => io.disconnect();

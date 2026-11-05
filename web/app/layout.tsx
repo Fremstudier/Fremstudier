@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Playfair_Display } from "next/font/google";
 import Link from "next/link";
+import { Suspense } from "react";
 import { Analytics } from "@/components/Analytics";
+import { ArtDefs } from "@/components/ArtDefs";
 import { SiteHeader, TabBar } from "@/components/SiteNav";
+import { SpotLife } from "@/components/SpotLife";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import "./ui.css";
@@ -30,10 +33,19 @@ export const metadata: Metadata = {
   openGraph: { title: "Frem | Finn ut hva du kan bli", description: DESCRIPTION, siteName: "Frem", locale: "nb_NO", type: "website" },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#FBF8F1",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="nb" className={`${hanken.variable} ${playfair.variable}`} data-scroll-behavior="smooth">
       <body>
+        <ArtDefs />
+        <Suspense fallback={null}><SpotLife /></Suspense>
         <a className="skip" href="#innhold">Hopp til innholdet</a>
         <div className="note">Pilot med ekte studier og kilder. Sjekk alltid skolens egen side før du søker.</div>
         <SiteHeader />

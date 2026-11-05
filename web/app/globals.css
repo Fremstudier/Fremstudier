@@ -1,12 +1,13 @@
 /* Frem: quiet and green. Near-white grounds, near-black type, a family of
    light greens and nothing else. One idea per screen. */
 :root {
-  --ground: #FBFBFD;
-  --ground-2: #F2F4F8;
-  --field: #FFFFFF;
-  --ink: #1D1D1F;
-  --muted: #6E6E73;
-  --rule: #D9DCE3;
+  --ground: #FBF8F1;
+  --ground-2: #F3EEE2;
+  --field: #FFFDF8;
+  --ink: #23241F;
+  --muted: #68655A;
+  --rule: #DFD9CA;
+  --wash: #EAE6D3;
 
   /* Greens: deep for headings on tint, accent for links and text marks
      (AA on the ground), button for the light green fill, soft and tint for fields. */
@@ -37,26 +38,22 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ground: #0B0D10; --ground-2: #14181D; --field: #14181D; --ink: #F5F5F7; --muted: #A1A1A6; --rule: #2A2F36;
-    --deep: #D7F2E3; --accent: #6FD39F; --accent-press: #8FDFB5; --button: #6FD39F; --button-press: #8FDFB5; --on-button: #0B1F15; --soft: #2C6B4C; --tint: #12261C; --on-accent: #0B0D10;
-    --met: #6FD39F; --unmet: #F5F5F7; --unk: #A1A1A6; --focus: #6FD39F;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --ground: #0B0D10; --ground-2: #14181D; --field: #14181D; --ink: #F5F5F7; --muted: #A1A1A6; --rule: #2A2F36;
-  --deep: #D7F2E3; --accent: #6FD39F; --accent-press: #8FDFB5; --button: #6FD39F; --button-press: #8FDFB5; --on-button: #0B1F15; --soft: #2C6B4C; --tint: #12261C; --on-accent: #0B0D10;
-  --met: #6FD39F; --unmet: #F5F5F7; --unk: #A1A1A6; --focus: #6FD39F;
-  color-scheme: dark;
-}
 @media (prefers-contrast: more) {
   :root { --muted: var(--ink); --rule: var(--ink); }
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  interpolate-size: allow-keywords;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+/* Phones: instant taps, and long-press never selects a control's label */
+a, button, summary, label { touch-action: manipulation; }
+button, .btn, summary { user-select: none; -webkit-user-select: none; }
+.top { padding-top: env(safe-area-inset-top, 0px); }
 body {
   background: var(--ground);
   color: var(--ink);
@@ -68,7 +65,7 @@ body {
   transition: background-color 200ms ease, color 200ms ease;
 }
 h1, h2, h3, p, dl, dd, ul, ol { margin: 0; padding: 0; }
-h1, h2, h3 { text-wrap: balance; }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
 /* Headings: same face as the text, semibold, tight tracking */
 h1, h2, h3, .d1, .d2, .d3, .film-title, .disc-title, .quiz-q {
   font-family: var(--f-display);
@@ -109,6 +106,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
   color: var(--ink); opacity: .8; font: 400 0.875rem/1 var(--f-text);
 }
 .nav a[aria-current="page"] { opacity: 1; font-weight: 600; }
+
 .link-btn {
   background: none; border: 0; color: var(--muted); font: 400 0.875rem/1 var(--f-text);
   cursor: pointer; min-height: 48px; padding: 0;

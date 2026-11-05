@@ -43,13 +43,16 @@ const noSchools: (University & { campuses: string[]; short: string })[] = (so.sc
   };
 });
 
+// The report marks a cut-off it does not have with -1. Unknown stays unknown.
+const known = (n?: number | null) => (n === null || n === undefined || n < 0 ? undefined : n);
+
 const noStudies: Program[] = (so.studies as SoStudy[]).map((s) => ({
   id: s.id, name: s.name, deg: s.deg, yrs: s.yrs, field: (FIELDS as readonly string[]).includes(s.field) ? (s.field as Field) : "Annet",
   uni: s.uni, url: s.url, loc: s.loc, soCode: s.soCode, reqCode: s.reqCode, math: s.math,
-  points: s.points ?? undefined, pointsOrd: s.pointsOrd ?? undefined, pointsSupp: s.pointsSupp ?? undefined, places: s.places ?? undefined,
+  points: known(s.points), pointsOrd: known(s.pointsOrd), pointsSupp: known(s.pointsSupp), places: s.places ?? undefined,
   fee: s.fee, deadline: s.early ? "1. mars" : undefined, online: s.online, partTime: s.partTime,
   done: s.done, dropped: s.dropped, cohort: s.cohort,
-  hist: s.hist, tags: s.tags, apps: s.apps, women: s.women, credits: s.credits, county: s.county, start: s.start, note: s.note,
+  hist: s.hist?.map(([y, a, b]) => [y, known(a) ?? null, known(b) ?? null]), tags: s.tags, apps: s.apps, women: s.women, credits: s.credits, county: s.county, start: s.start, note: s.note,
   blended: s.blended, isNew: s.isNew, gender: s.gender, quotas: s.quotas,
 }));
 

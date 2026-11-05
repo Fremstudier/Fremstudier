@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { STUDY_ITEMS } from "@/lib/catalog";
 import { CONTACT_EMAIL } from "@/lib/org";
+import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = { title: "For skoler | Frem", description: "Slik kan skoler presentere seg på Frem, med tydelig merking og uten å påvirke rekkefølgen." };
 
@@ -18,6 +19,7 @@ export default function ForSchoolsPage() {
       <header className="page-head">
         <h1 className="d2">For skoler.</h1>
         <p className="sub">Møt elever som holder på å bestemme seg, på en måte de kan stole på.</p>
+        <Spot name="campus" />
       </header>
 
       <section aria-labelledby="hva">

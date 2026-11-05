@@ -55,6 +55,11 @@ Search and browse by subject area, compare US programmes, read requirements with
 - No testimonials, case studies or statistics exist. Never invent them; add only when real and consented.
 - Logo: approximate SVG tracing in `web/components/Logo.tsx`; original vector pending.
 
+- 3D worlds (2026-11-05): the user found the flat look too official, liked the first world, and rejected glossy 3D objects as cheap ("AI slop"). Do not bring those back. `web/components/worlds.ts` holds 17 worlds: the front page shows many kinds of study, and each education group has its own, with its own plinth shape, season and light (`worldKit.ts` is the building kit, `world3d.ts` the engine). Worlds belong at the top of the front page and on each education group's page, not on the `/utforsk` overview. Everywhere else uses the flat 2D drawings in `web/components/Spots.tsx`, which the user preferred over glossy 3D objects and dot prints; do not bring those two back. Front page colours are cream and one deep green. These replace the painted landscape at the top of the front page; hover animations stay banned.
+
+- Tour (2026-11-05): "En tur gjennom yrkene" on the front page flies through the world, stopping at nine jobs where jointed people do the work, and goes inside a large hospital ward (built in the plinth, reached through a dissolve at the door) and a lecture hall. Stops are `TOURS` in `web/components/worlds.ts`. The user chose people working over people waving, and removed the stop-motion button. Figures built in code hit a quality limit, so everyone on the tour is one Mixamo character (Ch17) with recorded motion, dressed per job (`CAST` in `web/components/worlds.ts`, `web/public/figurer/figur.glb`, loaded only when the tour starts). `web/scripts/figur/konverter.tsx.txt` shows how FBX files become that file; clips need the bone prefix `mixamorig1`.
+- Light only (2026-11-05): the user removed dark mode. The site has one warm light theme.
+
 ## Focus (2026-11-05)
 Money comes from those who want to reach students, never from students. Build for private schools, fagskoler, folkehøgskoler and advisors first.
 - Dropped: the swipe deck ("studiestokken").

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 
 const NAV = [
@@ -39,27 +39,6 @@ function useHideOnScroll() {
   return hidden;
 }
 
-const DARK_QUERY = "(prefers-color-scheme: dark)";
-const subscribeToScheme = (cb: () => void) => {
-  const mq = window.matchMedia(DARK_QUERY);
-  mq.addEventListener("change", cb);
-  return () => mq.removeEventListener("change", cb);
-};
-
-function ThemeToggle() {
-  const systemDark = useSyncExternalStore(subscribeToScheme, () => window.matchMedia(DARK_QUERY).matches, () => false);
-  const [override, setOverride] = useState<boolean | null>(null);
-  const dark = override ?? systemDark;
-  const toggle = () => {
-    document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
-    setOverride(!dark);
-  };
-  return (
-    <button className="link-btn" type="button" onClick={toggle}>
-      {dark ? "Lys modus" : "Mørk modus"}
-    </button>
-  );
-}
 
 export function SiteHeader() {
   const isCurrent = useIsCurrent();
@@ -79,7 +58,6 @@ export function SiteHeader() {
             </li>
           ))}
         </ul>
-        <ThemeToggle />
       </div>
     </header>
   );

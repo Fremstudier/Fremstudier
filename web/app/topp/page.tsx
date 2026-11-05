@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Disclosure } from "@/components/Disclosure";
 import { ACTIVE_FIELDS, SO_META, topCompletion, topSchools, topStudies, uniById } from "@/lib/catalog";
 import { DBH_SOURCE, LANEKASSEN_US_LIST, fmtGrade } from "@/lib/data";
+import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = {
   title: "De mest ettertraktede studiene | Frem",
@@ -17,6 +18,7 @@ export default function ToppPage() {
       <header className="page-head">
         <h1 className="d2">Har du gode karakterer?</h1>
         <p className="sub">Her er studiene som er vanskeligst å komme inn på, og skolene med høyest poenggrenser.</p>
+        <Spot name="summit" />
       </header>
 
       <p className="muted topp-note">
@@ -52,7 +54,7 @@ export default function ToppPage() {
               </ol>
               {topCompletion(f, 3).length > 0 && (
                 <>
-                  <h3 className="sec-h">Her fullfører flest på normert tid</h3>
+                  <h2 className="sec-h">Her fullfører flest på normert tid</h2>
                   <ol className="rank-list">
                     {topCompletion(f, 3).map((p) => (
                       <li key={p.id}>

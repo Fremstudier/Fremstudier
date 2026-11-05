@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PROGRAMS, UNIVERSITIES } from "@/lib/catalog";
 import { DBH_SOURCE } from "@/lib/data";
+import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = { title: "Om Frem", description: "Hva Frem er, hvor tallene kommer fra, og hvordan rekkefølgen holdes lik for alle." };
 
@@ -11,6 +12,7 @@ export default function AboutPage() {
       <header className="page-head">
         <h1 className="d2">Om Frem.</h1>
         <p className="sub">Frem hjelper unge å finne ut hva de kan bli, hvor de kan studere det, og hva som skal til.</p>
+        <Spot name="boat" />
       </header>
 
       <section className="guide-section" aria-labelledby="hva">

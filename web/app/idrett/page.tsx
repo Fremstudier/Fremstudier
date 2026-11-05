@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Disclosure } from "@/components/Disclosure";
 import { SportCheck } from "@/components/SportCheck";
 import { APPROVED_AGENTS, SPORT_CHECKED, SPORT_SOURCES as S } from "@/lib/sport";
+import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = {
   title: "Idrett og studier i USA | Frem",
@@ -18,6 +19,7 @@ export default function IdrettPage() {
       <header className="page-head">
         <h1 className="d2">Idrett og studier i USA.</h1>
         <p className="sub">I USA kan du konkurrere på høyt nivå mens du tar en grad. Her er hvordan det fungerer, og hvordan du kommer dit.</p>
+        <Spot name="run" />
       </header>
 
       <div className="disc-list">
@@ -81,7 +83,7 @@ export default function IdrettPage() {
           ) : (
             <p className="muted">Vi går gjennom agentene nå og legger dem ut når de er kontrollert.</p>
           )}
-          <h3 className="d3 agent-q">Spør agenten før du betaler</h3>
+          <h2 className="d3 agent-q">Spør agenten før du betaler</h2>
           <ul className="plain-list">
             <li>Hva koster det, totalt, og hva er inkludert?</li>
             <li>Hva skjer hvis jeg ikke får stipend? Får jeg pengene tilbake?</li>

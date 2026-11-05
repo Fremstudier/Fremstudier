@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CHANGES, GUIDE, RULES_2028 } from "@/lib/guide";
+import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = {
   title: "Slik fungerer opptak | Frem",
@@ -13,6 +14,7 @@ export default function GuidePage() {
       <header className="page-head">
         <h1 className="d2">Slik fungerer opptak.</h1>
         <p className="sub">Alle ordene du møter på veien, forklart enkelt.</p>
+        <Spot name="board" />
       </header>
 
       <nav className="toc" aria-label="Innhold">

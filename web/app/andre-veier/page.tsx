@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FolkList, type Folk } from "@/components/FolkList";
 import { DIRECT_SCHOOLS } from "@/lib/data";
 import folk from "@/lib/folkehogskoler.json";
+import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = {
   title: "Folkehøgskole og andre veier | Frem",
@@ -15,6 +16,7 @@ export default function OtherRoutesPage() {
       <header className="page-head">
         <h1 className="d2">Andre veier.</h1>
         <p className="sub">Ikke alt går gjennom Samordna opptak. Her er folkehøgskolene og skolene du søker direkte hos.</p>
+        <Spot name="camp" />
       </header>
 
       <section aria-labelledby="folk">

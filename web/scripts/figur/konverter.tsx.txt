@@ -1,0 +1,77 @@
+"use client";
+import { useEffect } from "react";
+import * as T from "three";
+import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
+import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+
+const PREFIX = "mixamorig1";
+const RATIO = 94.8 / 104.3;
+
+const thin = (clip: T.AnimationClip, name: string, foreign: boolean) => {
+  const tracks: T.KeyframeTrack[] = [];
+  for (const t of clip.tracks) {
+    const hipsMove = /Hips\.position$/.test(t.name);
+    if (/\.position$/.test(t.name) && !hipsMove) continue;
+    if (/\.scale$/.test(t.name)) continue;
+    const size = t.getValueSize();
+    const times: number[] = [];
+    const values: number[] = [];
+    for (let i = 0; i < t.times.length; i += 2) {
+      times.push(t.times[i]);
+      for (let k = 0; k < size; k++) values.push((hipsMove && name === "Running" && k !== 1 ? 0 : t.values[i * size + k]) * (hipsMove && foreign ? RATIO : 1));
+    }
+    tracks.push(new (t.constructor as typeof T.VectorKeyframeTrack)(t.name.replace(/^mixamorig\d*/, PREFIX), times, values));
+  }
+  return new T.AnimationClip(name, clip.duration, tracks);
+};
+
+async function small(map: T.Texture, png: boolean) {
+  for (let i = 0; i < 300 && !(map.image as HTMLImageElement | null)?.width; i++) await new Promise((r) => setTimeout(r, 100));
+  const img = map.image as HTMLImageElement;
+  const c = document.createElement("canvas");
+  c.width = c.height = 512;
+  c.getContext("2d")!.drawImage(img, 0, 0, 512, 512);
+  const tex = new T.CanvasTexture(c);
+  tex.flipY = map.flipY;
+  tex.colorSpace = T.SRGBColorSpace;
+  tex.userData.mimeType = png ? "image/png" : "image/jpeg";
+  return tex;
+}
+
+export default function P() {
+  useEffect(() => {
+    void (async () => {
+      const load = new FBXLoader();
+      const names = ["Driving", "Petting", "Rumba", "Singing", "Talking", "Inspecting", "Running", "Kneeling"];
+      const loaded = await Promise.all(names.map((n) => load.loadAsync(`/tmp-fbx/${n}.fbx`)));
+      const base = loaded[names.indexOf("Kneeling")];
+      const drop: T.Object3D[] = [];
+      const meshes: T.SkinnedMesh[] = [];
+      base.traverse((o) => { if ((o as T.SkinnedMesh).isSkinnedMesh) meshes.push(o as T.SkinnedMesh); });
+      const cache = new Map<T.Texture, T.Texture>();
+      const log: string[] = [];
+      for (const m of meshes) {
+        if (/Eyelashes/.test(m.name)) { drop.push(m); continue; }
+        const was = (Array.isArray(m.material) ? m.material[0] : m.material) as T.MeshPhongMaterial;
+        const hair = /Hair/.test(m.name);
+        let map: T.Texture | null = null;
+        if (was.map) {
+          if (!cache.has(was.map)) cache.set(was.map, await small(was.map, hair));
+          map = cache.get(was.map)!;
+        }
+        m.material = new T.MeshStandardMaterial({ name: m.name, map, roughness: 0.75, alphaTest: hair ? 0.5 : 0, side: hair ? T.DoubleSide : T.FrontSide });
+        for (const k of Object.keys(m.geometry.attributes)) if (!["position", "normal", "uv", "skinIndex", "skinWeight"].includes(k)) m.geometry.deleteAttribute(k);
+        m.geometry.clearGroups();
+        m.geometry = mergeVertices(m.geometry, 0.001);
+        log.push(`${m.name}:${m.geometry.attributes.position.count}`);
+      }
+      drop.forEach((d) => d.removeFromParent());
+      const clips = loaded.map((o, i) => thin(o.animations[0], names[i], !/^mixamorig1/.test(o.animations[0].tracks[0].name)));
+      const glb = await new GLTFExporter().parseAsync(base, { binary: true, animations: clips, onlyVisible: false });
+      const res = await fetch("/api/figurtest", { method: "POST", body: glb as ArrayBuffer });
+      document.title = "ferdig " + res.status + " " + log.join(" ");
+    })().catch((e) => (document.title = "feil " + e.message));
+  }, []);
+  return <p>Lager figur</p>;
+}

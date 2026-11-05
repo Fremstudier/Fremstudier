@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CAREERS, leadsTo } from "@/lib/careers";
 import { STUDY_ITEMS } from "@/lib/catalog";
+import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = {
   title: "Hva vil du bli? | Frem",
@@ -16,6 +17,7 @@ export default function CareersPage() {
       <header className="page-head">
         <h1 className="d2">Hva vil du bli?</h1>
         <p className="sub">Velg et yrke, så viser vi veien dit og hvilke studier som passer. Du kan også skrive yrket i <Link href="/utforsk">søket</Link>.</p>
+        <Spot name="trio" />
       </header>
       <ul className="study-list">
         {rows.map(({ c, n }) => (

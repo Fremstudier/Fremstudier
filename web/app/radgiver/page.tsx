@@ -8,6 +8,7 @@ import { PROGRAMS, SO_META } from "@/lib/catalog";
 import { DBH_SOURCE } from "@/lib/data";
 import { CHANGES, RULES_2028, YEAR_WHEEL } from "@/lib/guide";
 import { REQS, REQ_GROUPS, REQ_SOURCE, type ReqGroup } from "@/lib/requirements";
+import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = {
   title: "For rådgivere | Frem",
@@ -26,6 +27,7 @@ export default function AdvisorPage() {
       <header className="page-head no-print">
         <h1 className="d2">For rådgivere.</h1>
         <p className="sub">Regn poeng, sett opp en liste med eleven, og finn svarene på det du får spørsmål om. Ingen innlogging, og ingenting om elevene lagres.</p>
+        <Spot name="advisor" />
       </header>
 
       <nav className="toc no-print" aria-label="Innhold">

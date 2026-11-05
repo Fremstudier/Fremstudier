@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Quiz } from "@/components/Quiz";
+import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = {
   title: "Vet du ikke hva du vil studere? | Frem",
@@ -12,6 +13,7 @@ export default function InspirasjonPage() {
       <header className="page-head">
         <h1 className="d2">Vet du ikke hva du vil?</h1>
         <p className="sub">Helt vanlig. Fortell hva du liker, så leter vi gjennom alle studiene for deg. Ingenting lagres.</p>
+        <Spot name="clouds" />
       </header>
       <Quiz />
     </div>

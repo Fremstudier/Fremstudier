@@ -5,6 +5,9 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { EduCat, StudyItem } from "@/lib/catalog";
 import { findCareers, leadsTo, searchWords, totalYears } from "@/lib/careers";
+import { Hero3D } from "@/components/Hero3D";
+import { SECTION_WORLD } from "@/components/sectionWorld";
+import { Mini, SECTION_MINI } from "@/components/Spots";
 import { SECTIONS } from "@/lib/educations";
 import { setInspire } from "@/lib/inspire";
 import { OUTSIDE_SO, PHOTOS, SCHOOL_ALIASES, THEMES, fitOf, fmtGrade, inTheme, parseGrade, requirements, type Country, type Field } from "@/lib/data";
@@ -127,13 +130,25 @@ export function Explore({ fields, themes, cats }: {
       })
     : filtered;
 
+  const world = edu ? SECTION_WORLD[edu.section] : undefined;
+
   return (
     <div className="explore">
+      {edu && world && (
+        <section className="hero subject-hero">
+          <Hero3D world={world} />
+          <div className="wrap hero-copy">
+            <Link className="edu-back small" href={pathname}>Alle utdanninger</Link>
+            <h1 className="d1">{edu.title}</h1>
+            {edu.text && <p className="sub">{edu.text}</p>}
+          </div>
+        </section>
+      )}
       {edu && (
         <header className="edu-head">
-          <Link className="edu-back small" href={pathname}>Alle utdanninger</Link>
-          <h2 className="d2">{edu.title}</h2>
-          {edu.text && <p className="sub">{edu.text}</p>}
+          {!world && <Link className="edu-back small" href={pathname}>Alle utdanninger</Link>}
+          {!world && <h2 className="d2">{edu.title}</h2>}
+          {!world && edu.text && <p className="sub">{edu.text}</p>}
           <dl className="mini-facts">
             <div><dt>Studier</dt><dd>{edu.count}</dd></div>
             <div><dt>Skoler</dt><dd>{edu.schools}</dd></div>
@@ -265,7 +280,10 @@ export function Explore({ fields, themes, cats }: {
             if (!inSec.length) return null;
             return (
               <section key={sec} aria-labelledby={`sec-${sec}`}>
-                <h2 className="d3" id={`sec-${sec}`}>{sec}</h2>
+                <div className="edu-sec-head">
+                  <Mini name={SECTION_MINI[sec]} />
+                  <h2 className="d3" id={`sec-${sec}`}>{sec}</h2>
+                </div>
                 <ul className="edu-list">
                   {inSec.map((c) => (
                     <li key={c.slug}>

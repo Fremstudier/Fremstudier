@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CampusThumb } from "@/components/CampusPhoto";
 import { PROGRAMS, UNIVERSITIES } from "@/lib/catalog";
 import { PHOTOS } from "@/lib/data";
+import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = {
   title: "Universiteter og høyskoler | Frem",
@@ -23,6 +24,7 @@ export default function UniversitiesPage() {
       <header className="page-head">
         <h1 className="d2">Skolene.</h1>
         <p className="sub">{UNIVERSITIES.length} skoler i Norge og USA, sortert A–Å. Se også <Link href="/andre-veier">folkehøgskoler og skoler utenfor Samordna</Link>.</p>
+        <Spot name="campus" />
       </header>
       {groups.map((g) => (
         <section key={g.title} className="school-group" aria-labelledby={`g-${g.title}`}>
