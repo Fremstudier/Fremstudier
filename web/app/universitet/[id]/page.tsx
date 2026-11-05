@@ -90,7 +90,7 @@ export default async function UniversityPage({ params }: PageProps<"/universitet
             <dl className="mini-facts">
               {u.students ? <div><dt>Studenter høsten 2025</dt><dd>{u.students.toLocaleString("nb-NO")}</dd></div> : null}
               {nums.places ? <div><dt>Studieplasser 2026</dt><dd>{nums.places.toLocaleString("nb-NO")}</dd></div> : null}
-              <div><dt>Studier uten poenggrense i 2025</dt><dd>{nums.open}</dd></div>
+              <div><dt>Studier uten poenggrense i 2026</dt><dd>{nums.open}</dd></div>
               {nums.medianCut ? <div><dt>Poenggrense, midterste studium</dt><dd>{fmtGrade(nums.medianCut)}</dd></div> : null}
               {nums.highest ? <div><dt>Laveste og høyeste grense</dt><dd>{fmtGrade(nums.lowest!)} og {fmtGrade(nums.highest)}</dd></div> : null}
               {nums.medianDone !== undefined ? <div><dt>Fullfører på normert tid, midterste studium</dt><dd>{nums.medianDone} %</dd></div> : null}
@@ -116,7 +116,7 @@ export default async function UniversityPage({ params }: PageProps<"/universitet
                         <b>{p.name}</b>
                         <span>
                           {p.deg}, {p.yrs} år{p.loc && campuses.length > 1 ? ` · ${p.loc}` : ""}
-                          {norway && p.points !== undefined && ` · poenggrense 2025: ${p.points === 0 ? "alle kom inn" : fmtGrade(p.points)}`}
+                          {norway && p.points !== undefined && ` · poenggrense 2026: ${p.points === 0 ? "alle kom inn" : fmtGrade(p.points)}`}
                         </span>
                       </span>
                       <svg className="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>

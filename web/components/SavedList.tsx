@@ -10,7 +10,7 @@ export type CompareRow = {
 };
 
 const ROWS: [keyof CompareRow, string][] = [
-  ["degree", "Grad"], ["place", "Sted"], ["cutoff", "Poenggrense 2025, førstegang"], ["cutoffOrd", "Poenggrense 2025, ordinær"], ["trend", "Utvikling"], ["firstPer", "Førstevalg per plass 2026"], ["req", "Krav"],
+  ["degree", "Grad"], ["place", "Sted"], ["cutoff", "Poenggrense 2026, førstegang"], ["cutoffOrd", "Poenggrense 2026, ordinær"], ["trend", "Utvikling"], ["firstPer", "Førstevalg per plass 2026"], ["req", "Krav"],
   ["done", "Fullfører på normert tid"], ["deadline", "Søknadsfrist"], ["price", "Skolepenger"], ["places", "Studieplasser 2026"],
 ];
 
@@ -73,7 +73,7 @@ export function SavedList() {
   return (
     <div className="saved">
       <CompareTable rows={shown} onRemove={removeSaved} />
-      <p className="small muted">Listen er lagret i denne nettleseren. For å sammenligne henter vi fakta om studiene, men ingenting om deg. Poenggrensene er fra 2025 og endrer seg hvert år.</p>
+      <p className="small muted">Listen er lagret i denne nettleseren. For å sammenligne henter vi fakta om studiene, men ingenting om deg. Poenggrensene er fra 2026 og endrer seg hvert år.</p>
     </div>
   );
 }

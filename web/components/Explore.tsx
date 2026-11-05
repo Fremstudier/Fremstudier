@@ -138,7 +138,7 @@ export function Explore({ fields, themes, cats }: {
             <div><dt>Studier</dt><dd>{edu.count}</dd></div>
             <div><dt>Skoler</dt><dd>{edu.schools}</dd></div>
             <div><dt>Varighet</dt><dd>{edu.minYrs === edu.maxYrs ? `${edu.minYrs} år` : `${edu.minYrs}–${edu.maxYrs} år`}</dd></div>
-            {span(edu) && <div><dt>Poenggrense 2025</dt><dd>{span(edu)}</dd></div>}
+            {span(edu) && <div><dt>Poenggrense 2026</dt><dd>{span(edu)}</dd></div>}
           </dl>
           {edu.jobs.length > 0 && <p className="edu-jobs">Veien til: {edu.jobs.map((j, i) => <span key={j.slug}>{i > 0 && ", "}<Link href={`/yrke/${j.slug}`}>{j.title}</Link></span>)}</p>}
           <div className="filter-group">
@@ -221,7 +221,7 @@ export function Explore({ fields, themes, cats }: {
             <p className="filter-label">Hvor kommer jeg inn?</p>
             {!edu && <GradeFields idPrefix="explore" />}
             <label className="check"><input type="checkbox" checked={onlyFits} disabled={!grade} onChange={(e) => setGrade({ onlyFits: e.target.checked })} />Vis bare studier der karakterene holder</label>
-            <p className="small muted">Veiledning, ikke opptak. Norske studier sammenlignes med poenggrensen for førstegangsvitnemål i 2025. Skolen avgjør selv hvem som får plass.</p>
+            <p className="small muted">Veiledning, ikke opptak. Norske studier sammenlignes med poenggrensen for førstegangsvitnemål i 2026. Skolen avgjør selv hvem som får plass.</p>
           </div>
         </div>
       )}

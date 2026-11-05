@@ -14,7 +14,7 @@ import {
 type SoSchool = { id: string; short: string; name: string; url: string; city: string; campuses: string[]; email?: string; phone?: string; students?: number };
 type SoStudy = {
   id: string; name: string; deg: string; yrs: number; field: string; uni: string; loc: string; url: string;
-  soCode: string; reqCode: string; math: boolean; points: number | null; pointsOrd: number | null;
+  soCode: string; reqCode: string; math: boolean; points: number | null; pointsOrd: number | null; pointsSupp?: number | null;
   places: number | null; fee: boolean; early: boolean; online: boolean; partTime: boolean;
   done?: number; dropped?: number; cohort?: number;
   hist?: [number, number | null, number | null][]; tags?: string[]; credits?: number; apps?: Program["apps"]; women?: number; county?: string; start?: number; note?: string;
@@ -45,7 +45,7 @@ const noSchools: (University & { campuses: string[]; short: string })[] = (so.sc
 const noStudies: Program[] = (so.studies as SoStudy[]).map((s) => ({
   id: s.id, name: s.name, deg: s.deg, yrs: s.yrs, field: (FIELDS as readonly string[]).includes(s.field) ? (s.field as Field) : "Annet",
   uni: s.uni, url: s.url, loc: s.loc, soCode: s.soCode, reqCode: s.reqCode, math: s.math,
-  points: s.points ?? undefined, pointsOrd: s.pointsOrd ?? undefined, places: s.places ?? undefined,
+  points: s.points ?? undefined, pointsOrd: s.pointsOrd ?? undefined, pointsSupp: s.pointsSupp ?? undefined, places: s.places ?? undefined,
   fee: s.fee, deadline: s.early ? "1. mars" : undefined, online: s.online, partTime: s.partTime,
   done: s.done, dropped: s.dropped, cohort: s.cohort,
   hist: s.hist, tags: s.tags, apps: s.apps, women: s.women, credits: s.credits, county: s.county, start: s.start, note: s.note,
@@ -87,7 +87,7 @@ export const STUDY_ITEMS: StudyItem[] = PROGRAMS.map((p) => {
 
 export const SO_META = { admission: so.admission, cutoffYear: so.cutoffYear };
 
-/** Most sought-after studies in a field, by 2025 cut-off in the first-time quota. */
+/** Most sought-after studies in a field, by 2026 cut-off in the first-time quota. */
 export function topStudies(field: Field, n = 8) {
   return PROGRAMS.filter((p) => p.field === field && (p.points ?? 0) > 0)
     .sort((a, b) => (b.points ?? 0) - (a.points ?? 0) || a.name.localeCompare(b.name, "nb"))

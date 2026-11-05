@@ -35,7 +35,7 @@ export function GradeHome() {
         <div className="grade-result" aria-live="polite">
           <p className="grade-big"><b>{reached.length.toLocaleString("nb-NO")}</b> av {rows.length.toLocaleString("nb-NO")} studier</p>
           <p className="muted">
-            Med {fmtGrade(have)} poeng var du over grensen her i 2025, i kvoten for førstegangsvitnemål.
+            Med {fmtGrade(have)} poeng var du over grensen her i 2026, i kvoten for førstegangsvitnemål.
             {needR1 > 0 ? ` ${needR1} til krever Matematikk R1.` : ""}
             {unknown > 0 ? ` ${unknown} har ingen oppgitt grense.` : ""}
           </p>

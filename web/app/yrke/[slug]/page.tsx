@@ -41,7 +41,7 @@ export default async function CareerPage({ params }: PageProps<"/yrke/[slug]">) 
   const school = studies.length
     ? `Du trenger generell studiekompetanse.${need ? ` De fleste studiene krever også: ${need}` : " De fleste studiene krever ingen spesielle fag."}`
     : undefined;
-  const grades = cuts.length ? `Poenggrensene var fra ${fmtGrade(cuts[0])} til ${fmtGrade(cuts[cuts.length - 1])} i 2025, i kvoten for førstegangsvitnemål.` : undefined;
+  const grades = cuts.length ? `Poenggrensene var fra ${fmtGrade(cuts[0])} til ${fmtGrade(cuts[cuts.length - 1])} i 2026, i kvoten for førstegangsvitnemål.` : undefined;
 
   const scenes: Scene[] = [
     { visual: "motif", kind: "text", title: `Bli ${c.title}`, text: c.what },
@@ -69,7 +69,7 @@ export default async function CareerPage({ params }: PageProps<"/yrke/[slug]">) 
       <dl className="facts">
         {total > 0 && <div><dt>Tid fra du begynner</dt><dd>{c.steps.some((s) => !s.years) ? `Minst ${years(total)}` : years(total)}</dd></div>}
         <div><dt>Studier som passer</dt><dd>{studies.length || "Annen vei"}</dd></div>
-        {cuts.length > 0 ? <div><dt>Poenggrense 2025</dt><dd>{cuts.length > 1 ? `${fmtGrade(cuts[0])}–${fmtGrade(cuts[cuts.length - 1])}` : fmtGrade(cuts[0])}</dd></div> : open > 0 ? <div><dt>Poenggrense 2025</dt><dd>Alle kom inn</dd></div> : null}
+        {cuts.length > 0 ? <div><dt>Poenggrense 2026</dt><dd>{cuts.length > 1 ? `${fmtGrade(cuts[0])}–${fmtGrade(cuts[cuts.length - 1])}` : fmtGrade(cuts[0])}</dd></div> : open > 0 ? <div><dt>Poenggrense 2026</dt><dd>Alle kom inn</dd></div> : null}
       </dl>
 
       <section aria-labelledby="veien">

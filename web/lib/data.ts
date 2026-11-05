@@ -72,9 +72,11 @@ export type Program = {
   math: boolean;
   /** Subject requirements beyond R1 that the check cannot read from a grade. */
   subjects?: string[];
-  /** Cut-off 2025, førstegangsvitnemålskvoten. 0 means every qualified applicant got an offer. */
+  /** Cut-off 2026, førstegangsvitnemålskvoten. 0 means every qualified applicant got an offer. */
   points?: number;
-  /** Cut-off 2025, ordinær kvote (konkurransepoeng). */
+  /** Cut-off 2026 after the supplementary round, first-time quota. */
+  pointsSupp?: number;
+  /** Cut-off 2026, ordinær kvote (konkurransepoeng). */
   pointsOrd?: number;
   places?: number;
   /** DBH: share of the cohort finishing on normal time and share dropping out, in percent. */
@@ -260,8 +262,8 @@ export function requirements(p: Pick<Program, "points" | "math" | "subjects"> & 
       const how = input.kind === "snitt" ? ` (snitt ${fmtGrade(input.value)} × 10${extra ? ` + ${fmtGrade(extra)} realfags- og språkpoeng` : ""})` : "";
       r.push(
         need === 0
-          ? { what: "Skolepoeng", state: "met", detail: `Du har ${fmtGrade(have)} poeng${how}. I 2025 fikk alle kvalifiserte søkere tilbud.` }
-          : { what: "Skolepoeng", state: have >= need ? "met" : "unmet", detail: `Du har ${fmtGrade(have)} poeng${how}. Poenggrensen i 2025 var ${fmtGrade(need)} for førstegangsvitnemål.` },
+          ? { what: "Skolepoeng", state: "met", detail: `Du har ${fmtGrade(have)} poeng${how}. I 2026 fikk alle kvalifiserte søkere tilbud.` }
+          : { what: "Skolepoeng", state: have >= need ? "met" : "unmet", detail: `Du har ${fmtGrade(have)} poeng${how}. Poenggrensen i 2026 var ${fmtGrade(need)} for førstegangsvitnemål.` },
       );
     }
     r.push({ what: "Generell studiekompetanse", state: "unk", detail: "Sjekkes av Samordna opptak når du søker." });
@@ -285,11 +287,11 @@ export function requirements(p: Pick<Program, "points" | "math" | "subjects"> & 
 export function fitOf(reqs: Requirement[], country: Country, points?: number): { state: ReqState; text: string } {
   const unmet = reqs.filter((r) => r.state === "unmet");
   if (unmet.some((r) => r.what.startsWith("Matematikk"))) return { state: "unmet", text: "Krever R1" };
-  if (unmet.length) return { state: "unmet", text: "Under grensen i 2025" };
+  if (unmet.length) return { state: "unmet", text: "Under grensen i 2026" };
   if (country === "USA") return { state: "unk", text: "Ingen fast grense" };
   if (points === undefined) return { state: "unk", text: "Ingen grense oppgitt" };
-  if (points === 0) return { state: "met", text: "Alle kom inn i 2025" };
-  return { state: "met", text: "Over grensen i 2025" };
+  if (points === 0) return { state: "met", text: "Alle kom inn i 2026" };
+  return { state: "met", text: "Over grensen i 2026" };
 }
 
 // LÅNEKASSEN: real rates. Each figure carries its source and the date we

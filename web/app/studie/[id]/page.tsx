@@ -69,9 +69,9 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
     ...(text?.structure ? [{ visual: "timeline" as const, kind: "text" as const, title: "Slik er studiet bygd opp", text: text.structure }] : yrs >= 2 ? [{ visual: "timeline" as const, kind: "text" as const, title: `${p.yrs} år`, text: `${p.deg} som tar ${p.yrs} år på fulltid.` }] : []),
     ...(careers?.length ? [{ visual: "careers" as const, kind: "list" as const, title: p.careers ? "Du kan bli" : "Typiske yrker", items: careers }] : []),
     ...(p.points
-      ? [{ visual: "limit" as const, kind: "stat" as const, title: "poeng var grensen i 2025", value: p.points, unit: "poeng", decimals: 1, amount: Math.min(100, (p.points / 70) * 100), text: p.places ? `${p.places} studieplasser i 2026.` : undefined }]
+      ? [{ visual: "limit" as const, kind: "stat" as const, title: "poeng var grensen i 2026", value: p.points, unit: "poeng", decimals: 1, amount: Math.min(100, (p.points / 70) * 100), text: p.places ? `${p.places} studieplasser i 2026.` : undefined }]
       : p.points === 0
-        ? [{ visual: "people" as const, kind: "text" as const, title: "Alle kom inn i 2025", text: `Alle kvalifiserte søkere fikk tilbud.${p.places ? ` ${p.places} studieplasser i 2026.` : ""}` }]
+        ? [{ visual: "people" as const, kind: "text" as const, title: "Alle kom inn i 2026", text: `Alle kvalifiserte søkere fikk tilbud.${p.places ? ` ${p.places} studieplasser i 2026.` : ""}` }]
         : p.places
           ? [{ visual: "people" as const, kind: "stat" as const, title: "studieplasser i 2026", value: p.places, unit: "plasser" }]
           : []),
@@ -102,7 +102,7 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
 
       <dl className="facts">
         <div><dt>Grad</dt><dd>{p.deg}, {p.yrs} år</dd></div>
-        {norway ? <div><dt><Term to="poenggrense">Poenggrense 2025</Term></dt><dd>{cutoff}</dd></div> : <div><dt>Skolepenger per år</dt><dd>{priceOf(p, u)}</dd></div>}
+        {norway ? <div><dt><Term to="poenggrense">Poenggrense 2026</Term></dt><dd>{cutoff}</dd></div> : <div><dt>Skolepenger per år</dt><dd>{priceOf(p, u)}</dd></div>}
         <div><dt>Søknadsfrist</dt><dd>{deadline}</dd></div>
       </dl>
 
@@ -153,7 +153,8 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
               </tbody>
             </table>
             <p className="muted">Grensen er poengene til den siste som fikk tilbud. Den viser hvor vanskelig det var å komme inn, ikke hvor bra studiet er. Er du 21 år eller yngre og har et førstegangsvitnemål, konkurrerer du i begge kvotene.</p>
-            <p className="small muted">Kilde: <a href={CUTOFF_SOURCE.url} target="_blank" rel="noopener">{CUTOFF_SOURCE.label}</a>. Noen studier tar inn flere etter disse tallene, så endelig grense kan være lavere.</p>
+            {p.points && p.pointsSupp !== undefined && p.pointsSupp !== p.points ? <p className="muted">Grensene over er fra hovedopptaket. Etter suppleringsopptaket i 2026 var grensen {cell(p.pointsSupp)} for førstegangsvitnemål.</p> : null}
+            <p className="small muted">Kilde: <a href={CUTOFF_SOURCE.url} target="_blank" rel="noopener">{CUTOFF_SOURCE.label}</a> og poenggrenserapporten. Noen studier tar inn flere etter disse tallene, så endelig grense kan være lavere.</p>
           </Disclosure>
         ) : null}
         {apps && (
@@ -200,7 +201,7 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
             <>
               <p>Du søker gjennom Samordna opptak innen {deadline}. Studiekoden er {p.soCode}.</p>
               <p className="muted">
-                Poenggrense 2025: {cutoff} i kvoten for førstegangsvitnemål
+                Poenggrense 2026: {cutoff} i kvoten for førstegangsvitnemål
                 {p.pointsOrd ? `, ${fmtGrade(p.pointsOrd)} i ordinær kvote` : ""}. Grensene endrer seg hvert år.
               </p>
               <p className="muted">
