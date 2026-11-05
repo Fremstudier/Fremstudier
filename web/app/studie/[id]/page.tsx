@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CityFacts } from "@/components/CityFacts";
+import { ContactSchool } from "@/components/ContactSchool";
 import { Disclosure } from "@/components/Disclosure";
 import type { CityKey } from "@/components/FilmArt";
 import { GradeCheck } from "@/components/GradeCheck";
@@ -35,6 +36,7 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
   if (!p) notFound();
   const u = uniById(p.uni);
   const norway = u.country === "Norge";
+  const fagskole = p.deg === "Fagskole";
   const tuition = tuitionOf(p, u);
   const deadline = p.deadline ?? u.deadline;
   const place = p.loc && p.loc !== u.city ? p.loc : u.city;
@@ -102,7 +104,7 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
 
       <dl className="facts">
         <div><dt>Grad</dt><dd>{p.deg}, {p.yrs} år</dd></div>
-        {norway ? <div><dt><Term to="poenggrense">Poenggrense 2026</Term></dt><dd>{cutoff}</dd></div> : <div><dt>Skolepenger per år</dt><dd>{priceOf(p, u)}</dd></div>}
+        {fagskole ? <div><dt>Studieplasser</dt><dd>{p.places ?? "Ikke oppgitt"}</dd></div> : norway ? <div><dt><Term to="poenggrense">Poenggrense 2026</Term></dt><dd>{cutoff}</dd></div> : <div><dt>Skolepenger per år</dt><dd>{priceOf(p, u)}</dd></div>}
         <div><dt>Søknadsfrist</dt><dd>{deadline}</dd></div>
       </dl>
 
@@ -118,7 +120,7 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
           {!norway && <p className="muted">{US_DEGREE_NOTE}</p>}
           {norway && (
             <dl className="mini-facts">
-              {p.credits ? <div><dt><Term to="studiepoeng">Studiepoeng</Term></dt><dd>{p.credits}</dd></div> : null}
+              {p.credits ? <div><dt>{fagskole ? "Fagskolepoeng" : <Term to="studiepoeng">Studiepoeng</Term>}</dt><dd>{p.credits}</dd></div> : null}
               <div><dt>Form</dt><dd>{form}</dd></div>
               <div><dt>Oppstart</dt><dd>{p.start === 1 ? "Januar" : "August"}</dd></div>
               {p.county ? <div><dt>Fylke</dt><dd>{p.county}</dd></div> : null}
@@ -187,19 +189,22 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
           {norway ? (
             <p>{p.fee
               ? "Denne skolen tar skolepenger for studiet. Beløpet står på skolens side, og Lånekassen kan gi tilleggslån til skolepenger."
-              : "Offentlige universiteter og høyskoler i Norge tar ikke skolepenger for norske studenter. Du betaler en semesteravgift til studentsamskipnaden."}</p>
+              : fagskole
+                ? "Vi har ingen opplysning om skolepenger for dette studiet. Sjekk skolens side for pris og semesteravgift."
+                : "Offentlige universiteter og høyskoler i Norge tar ikke skolepenger for norske studenter. Du betaler en semesteravgift til studentsamskipnaden."}</p>
           ) : (
             <p>{tuition.amount === null ? tuition.note : `${priceOf(p, u)}. ${tuition.note ?? ""}`}</p>
           )}
           <LoanCalc initialCountry={u.country} initialYears={Math.min(5, Math.max(3, yrs))} />
         </Disclosure>
-        <Disclosure title="Rekker karakterene?" hint={norway ? "Sjekk deg mot kravene, krav for krav" : "Se hva skolen ser etter"}>
+        {!fagskole && <Disclosure title="Rekker karakterene?" hint={norway ? "Sjekk deg mot kravene, krav for krav" : "Se hva skolen ser etter"}>
           <GradeCheck study={{ points: p.points, math: p.math, subjects: p.subjects, reqText: p.reqCode === "MATRS" ? undefined : req }} school={{ country: u.country, english: u.english }} />
-        </Disclosure>
+        </Disclosure>}
         <Disclosure title="Slik søker du" hint={norway ? `Samordna opptak, frist ${deadline}` : `Direkte hos skolen, frist ${deadline}`}>
           {norway ? (
             <>
               <p>Du søker gjennom Samordna opptak innen {deadline}. Studiekoden er {p.soCode}.</p>
+              {fagskole ? <p className="muted">{req}</p> : <>
               <p className="muted">
                 Poenggrense 2026: {cutoff} i kvoten for førstegangsvitnemål
                 {p.pointsOrd ? `, ${fmtGrade(p.pointsOrd)} i ordinær kvote` : ""}. Grensene endrer seg hvert år.
@@ -211,6 +216,8 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
               {test && <p className="muted">Dette studiet bruker <Term to="opptaksprove">opptaksprøve eller arbeidsprøver</Term>. Sjekk fristen hos skolen tidlig.</p>}
               {p.gender && <p className="muted">Her får {p.gender.gender === "K" ? "kvinner" : "menn"} {p.gender.points} <Term to="kjonnspoeng">kjønnspoeng</Term>.</p>}
               {p.quotas?.length ? <p className="muted">Egne kvoter: {p.quotas.join(", ")}. <Term to="andre-kvoter">Hva er det?</Term></p> : null}
+              </>}
+              {u.email && <ContactSchool email={u.email} school={u.name} study={p.name} />}
             </>
           ) : (
             <>

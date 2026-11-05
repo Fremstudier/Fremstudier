@@ -55,7 +55,7 @@ export default function AdvisorPage() {
 
       <section id="krav" className="guide-section no-print" aria-labelledby="h-krav">
         <h2 className="d3" id="h-krav">Hvem krever hva</h2>
-        <p className="muted">Alle spesielle krav i {PROGRAMS.filter((p) => p.reqCode && p.reqCode !== "GENS").length} studier. Trykk på antallet for å se studiene.</p>
+        <p className="muted">Alle spesielle krav i {PROGRAMS.filter((p) => p.reqCode && REQS[p.reqCode]).length} studier. Trykk på antallet for å se studiene.</p>
         <div className="disc-list">
           {groups.map(({ group, codes }) => (
             <Disclosure key={group} title={REQ_GROUPS[group]} hint={`${codes.reduce((n, [c]) => n + count(c), 0)} studier`}>
@@ -106,6 +106,7 @@ export default function AdvisorPage() {
       <section className="guide-section no-print" aria-labelledby="h-data">
         <h2 className="d3" id="h-data">Hvor tallene kommer fra</h2>
         <ul className="plain-list">
+          <li>Fagskoler: Samordna opptak. Folkehøgskoler: <a href="https://www.folkehogskole.no/" target="_blank" rel="noopener">folkehogskole.no</a>.</li>
           <li>Studier, krav og poenggrenser: Samordna opptak, studieoversikten {SO_META.admission}. Grensene for 2026 er fra hovedopptaket i <a href="https://www.samordnaopptak.no/universitet-og-hogskole/poengberegning/poenggrenser.html" target="_blank" rel="noopener">Samordna opptaks rapport</a>.</li>
           <li>Søkere, førstevalg, plasser og tilbud 2021–2026: <a href="https://hkdir.no/sokertall-fra-samordna-opptak-til-nedlasting" target="_blank" rel="noopener">Samordna opptak og HK-dir</a>.</li>
           <li>Fullføring og frafall: <a href={DBH_SOURCE.url} target="_blank" rel="noopener">DBH</a>, for 478 studier.</li>

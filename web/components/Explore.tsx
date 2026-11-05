@@ -15,7 +15,7 @@ import { GradeFields } from "./GradeFields";
 import { StateIcon } from "./StateIcon";
 
 const COUNTRIES: (Country | "")[] = ["", "Norge", "USA"];
-const DEGREES = ["Bachelor", "Årsstudium", "Master", "Profesjonsstudium"];
+const DEGREES = ["Bachelor", "Årsstudium", "Master", "Profesjonsstudium", "Fagskole"];
 const PAGE = 30;
 
 // What tells apart studies with the same name at the same place.
@@ -256,7 +256,7 @@ export function Explore({ fields, themes, cats }: {
         </ul>
       )}
 
-      {outside && <p className="theme-text">{outside} er ikke med i Samordna opptak, så du søker direkte hos skolen. Derfor finner du ikke studiene der her ennå.</p>}
+      {outside && <p className="theme-text">{outside === "Folkehøgskoler" ? "Folkehøgskoler er ikke med i Samordna opptak." : `${outside} er ikke med i Samordna opptak, så du søker direkte hos skolen.`} <Link href="/andre-veier">Se folkehøgskoler og skoler utenfor Samordna</Link>.</p>}
 
       {browsing ? (
         <div className="edu-browse">
@@ -288,6 +288,7 @@ export function Explore({ fields, themes, cats }: {
               ))}
             </ul>
           </section>
+          <p>Vil du noe annet? <Link href="/andre-veier">Se folkehøgskoler og skoler utenfor Samordna</Link>.</p>
           <p><Link className="btn alt" href={`${pathname}?vis=alle`}>Se alle {cats.reduce((n, c) => n + c.count, 0).toLocaleString("nb-NO")} studiene</Link></p>
         </div>
       ) : (

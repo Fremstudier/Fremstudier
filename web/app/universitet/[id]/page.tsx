@@ -10,6 +10,7 @@ import type { Scene } from "@/components/StudyFilm";
 import type { CityKey } from "@/components/FilmArt";
 import { CampusPhoto } from "@/components/CampusPhoto";
 import { CityFacts } from "@/components/CityFacts";
+import { PROFILES } from "@/lib/profiles";
 import { sportSchoolOf } from "@/lib/sport";
 
 export const instant = false;
@@ -37,6 +38,7 @@ export default async function UniversityPage({ params }: PageProps<"/universitet
   const campuses = campusesOf(u.id);
   const fields = [...new Set(studies.map((s) => s.field))];
   const nums = norway ? schoolNumbers(u.id) : null;
+  const profile = PROFILES[u.id];
   const hasFee = studies.some((s) => s.fee);
   const scenes: Scene[] = [
     { visual: "city", kind: "title", title: u.name, text: `${u.city} · ${u.country}` },
@@ -49,7 +51,7 @@ export default async function UniversityPage({ params }: PageProps<"/universitet
     ...(sport ? [{ visual: "sport" as const, kind: "list" as const, title: `Idrett i ${sport.conference}`, items: sport.teams.slice(0, 8).map((t) => t.sport) }] : []),
     { visual: "plane", kind: "text", title: "Slik søker du", text: norway ? `Gjennom Samordna opptak innen ${u.deadline}.` : `Direkte hos skolen innen ${u.deadline}.` },
   ];
-  const price = norway ? (hasFee ? "Noen studier har skolepenger" : "Ingen skolepenger") : u.tuition === null ? "Varierer etter fakultet" : `${fmtUsd(u.tuition)} i året`;
+  const price = u.kind ? "Se skolens side" : norway ? (hasFee ? "Noen studier har skolepenger" : "Ingen skolepenger") : u.tuition === null ? "Varierer etter fakultet" : `${fmtUsd(u.tuition)} i året`;
 
   return (
     <article className="wrap page study">
@@ -74,6 +76,14 @@ export default async function UniversityPage({ params }: PageProps<"/universitet
       </dl>
 
       {u.note && <p className="study-lead">{u.note}</p>}
+
+      {profile && (
+        <aside className="school-profile" aria-label="Presentasjon fra skolen">
+          <p className="small muted">{profile.label ?? "Betalt presentasjon fra skolen"}</p>
+          <p>{profile.text}</p>
+          {profile.url && <a href={profile.url} target="_blank" rel="noopener sponsored">Les mer hos skolen</a>}
+        </aside>
+      )}
 
       <div className="disc-list">
         {about && (
@@ -141,9 +151,9 @@ export default async function UniversityPage({ params }: PageProps<"/universitet
           )}
         </Disclosure>
 
-        <Disclosure title="Pris og Lånekassen" hint={norway ? "Ingen skolepenger, lån og stipend" : "Skolepenger, lån og stipend"}>
+        <Disclosure title="Pris og Lånekassen" hint={norway && !u.kind ? "Ingen skolepenger, lån og stipend" : "Skolepenger, lån og stipend"}>
           {norway ? (
-            <p>Offentlige universiteter i Norge tar ikke skolepenger for norske studenter. Du betaler en semesteravgift til studentsamskipnaden. Beløpet står på skolens side.</p>
+            <p>{u.kind ? "Sjekk skolens side for pris og semesteravgift." : "Offentlige universiteter i Norge tar ikke skolepenger for norske studenter. Du betaler en semesteravgift til studentsamskipnaden. Beløpet står på skolens side."}</p>
           ) : (
             <p>{u.tuition === null ? u.tuitionNote : `${price}. ${u.tuitionNote ?? ""}`}</p>
           )}

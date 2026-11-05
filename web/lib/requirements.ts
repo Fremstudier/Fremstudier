@@ -80,5 +80,6 @@ export const REQS: Record<string, { text: string; group: ReqGroup }> = {
 /** Plain words for a code; GENS needs none, so it returns nothing. */
 export function reqText(code?: string) {
   if (!code || code === "GENS") return undefined;
+  if (code.startsWith("F-")) return "Fagskolen har egne krav, som oftest fagbrev eller relevant erfaring. Se skolens side.";
   return REQS[code]?.text ?? `Studiet har et eget krav (kode ${code}). Se Samordna opptak.`;
 }

@@ -8,7 +8,7 @@ export type Education = { slug: string; title: string; section: string; words: s
 export const SECTIONS = [
   "Helse", "Omsorg og sosialt arbeid", "Lærer og pedagogikk", "Teknologi og ingeniør", "IT og data", "Realfag",
   "Økonomi og ledelse", "Jus og politi", "Samfunn", "Språk og litteratur", "Historie, religion og filosofi",
-  "Kunst, musikk og scene", "Film, medier og design", "Idrett og friluftsliv", "Natur, landbruk og hav", "Reiseliv",
+  "Kunst, musikk og scene", "Film, medier og design", "Idrett og friluftsliv", "Natur, landbruk og hav", "Reiseliv", "Fagskole",
 ];
 
 const edu = (section: string, slug: string, title: string, words: string[], not?: string[]): Education => ({ slug, title, section, words, not });
@@ -119,9 +119,23 @@ const otherSlug = (section: string) => `andre-${section.toLowerCase().replace(/[
 
 const OTHERS: Education[] = SECTIONS.map((s) => edu(s, otherSlug(s), `Andre studier: ${s.toLowerCase().replace("it og", "IT og")}`, []));
 
-export const ALL_EDUCATIONS = [...EDUCATIONS, ...OTHERS];
+// Fagskoler are one kind of education: a shorter, practical road to a job.
+const FAGSKOLE: [string, string, Field[]][] = [
+  ["fagskole-teknologi", "Fagskole: teknologi", ["Teknologi og ingeniør"]],
+  ["fagskole-helse", "Fagskole: helse og oppvekst", ["Helse og sosial", "Pedagogikk"]],
+  ["fagskole-okonomi", "Fagskole: økonomi og ledelse", ["Økonomi og ledelse"]],
+  ["fagskole-it", "Fagskole: IT", ["IT og informatikk"]],
+  ["fagskole-natur", "Fagskole: landbruk og hav", ["Landbruk og fiskeri"]],
+  ["fagskole-mat", "Fagskole: mat og reiseliv", ["Reiseliv"]],
+  ["fagskole-kreativ", "Fagskole: kunst og medier", ["Kunst og musikk", "Media og journalistikk"]],
+];
+const FAG = FAGSKOLE.map(([slug, title]) => edu("Fagskole", slug, title, []));
+const fagFor = (field: Field) => FAG[Math.max(0, FAGSKOLE.findIndex((f) => f[2].includes(field)))];
 
-export function educationOf(name: string, field: Field): Education {
+export const ALL_EDUCATIONS = [...EDUCATIONS, ...OTHERS, ...FAG];
+
+export function educationOf(name: string, field: Field, deg?: string): Education {
+  if (deg === "Fagskole") return fagFor(field);
   const words = name.toLowerCase().split(/[^a-zæøå0-9]+/).filter(Boolean);
   const found = EDUCATIONS.find((e) => words.some((w) => e.words.some((k) => (k.length <= 3 ? w === k : w.startsWith(k)))) && !words.some((w) => e.not?.includes(w)));
   return found ?? OTHERS.find((o) => o.section === FIELD_SECTION[field])!;

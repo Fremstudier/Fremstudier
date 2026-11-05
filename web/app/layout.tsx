@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, Playfair_Display } from "next/font/google";
 import Link from "next/link";
+import { Analytics } from "@/components/Analytics";
 import { SiteHeader, TabBar } from "@/components/SiteNav";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -42,6 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <span>Frem. Finn ut hva du kan bli.</span>
             <ul>
               <li><Link href="/yrke">Yrker</Link></li>
+              <li><Link href="/andre-veier">Andre veier</Link></li>
+              <li><Link href="/for-skoler">For skoler</Link></li>
               <li><Link href="/forklart">Slik fungerer opptak</Link></li>
               <li><Link href="/radgiver">For rådgivere</Link></li>
               <li><Link href="/om">Om oss</Link></li>
@@ -52,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </footer>
         <TabBar />
+        <Analytics />
       </body>
     </html>
   );

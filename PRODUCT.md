@@ -38,7 +38,7 @@ Search and browse by subject area, compare US programmes, read requirements with
 - Respect `prefers-reduced-motion`.
 
 ## Evidence on Hand
-- Full Norwegian catalogue (2026-11-03): all 1369 active studies at 27 schools in Samordna opptak's 2026 overview, with 2025 cut-offs, requirement codes and study places, in `web/lib/so-2026.json` (built by `web/scripts/build-samordna.py`). Hand-written study texts exist for 12 studies only; the rest show facts and link to the school.
+- Full Norwegian catalogue (2026-11-03): all 1369 active university and college studies at 27 schools in Samordna opptak's 2026 overview, with 2025 cut-offs, requirement codes and study places, in `web/lib/so-2026.json` (built by `web/scripts/build-samordna.py`). Hand-written study texts exist for 12 studies only; the rest show facts and link to the school.
 - Completion (2026-11-04): share finishing on normal time and share dropping out from DBH table 707 (cohorts due 2024 and 2025), matched to 478 of 1369 studies by school, name and credits (`web/scripts/build-quality.py`, cohorts of at least 15). Rebuilding the catalogue wipes these, so rerun the script. Studiebarometeret is not in Frem: studiebarometeret.no resolved to a private address and could not be reached.
 - Grades (2026-11-04): typed grades follow the visitor between pages in memory only (`web/lib/grade.ts`) and vanish on reload. Still never stored, never in a URL, never sent.
 - Subjects (2026-11-04): `web/lib/subjects.ts` reads the subject from a study's name and gives it a drawing, a one-line description and typical jobs. These are Frem's general words about the subject, not the school's, and the page says so. About 800 of 1369 studies match; the rest use the field's drawing.
@@ -50,9 +50,16 @@ Search and browse by subject area, compare US programmes, read requirements with
 - Legal pages (2026-11-04): `/om`, `/kontakt`, `/personvern` and `/vilkar` exist. Aksel Holden runs Frem and is named on the pages. The contact address is still to be chosen; set it in `web/lib/org.ts` and the pages fill in. The public address goes in `NEXT_PUBLIC_SITE_URL`.
 - Applicants (2026-11-04): applicants, first choices, places, qualified and offers per study for 2021–2026, matched exactly on study code by `web/scripts/build-applicants.py`. Order: build-samordna, build-quality, build-details, build-applicants, build-cutoffs.
 - 2026 cut-offs (2026-11-05): from Samordna's Poenggrenserapporten, saved as `web/scripts/poenggrenser-2026.csv` and added by `web/scripts/build-cutoffs.py`. The main round is the displayed cut-off, with the supplementary round shown beside it.
+- Fagskoler and folkehøgskoler (2026-11-05): 433 fagskole studies at 23 schools from Samordna (`web/scripts/build-fagskole.py`), and 78 folkehøgskoler with their lines from folkehogskole.no (`web/scripts/build-folkehogskoler.py`). `web/scripts/oppdater.sh` runs every build step in order. Analytics is optional and off until `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set.
 - Earlier pilot data (checked 2026-11-03) in `web/lib/data.ts`: UiO, NTNU, UiB, UiT (3 studies each, cut-offs 2025 and codes from Samordna opptak's search API) and UCLA, UT Austin, University of Washington (Psychology, Computer Science, Economics; tuition, deadlines and English requirements from the schools' own pages). Semester fees for the Norwegian schools are not yet checked. US schools have no fixed grade cut-off; the check says so.
 - No testimonials, case studies or statistics exist. Never invent them; add only when real and consented.
 - Logo: approximate SVG tracing in `web/components/Logo.tsx`; original vector pending.
+
+## Focus (2026-11-05)
+Money comes from those who want to reach students, never from students. Build for private schools, fagskoler, folkehøgskoler and advisors first.
+- Dropped: the swipe deck ("studiestokken").
+- Frozen until real users ask: the mobile app, more film work, more US schools. `/topp` stays because strong students asked for it.
+- Needs a backend later: school logins for profiles, and email reminders. Until then profiles are entered in `web/lib/profiles.ts`.
 
 ## Product Principles
 1. Source on everything; if it is old, say so.

@@ -483,3 +483,9 @@
 .prose .guide-section > p + p { margin-top: 12px; }
 .prose .plain-list { margin-top: 12px; }
 .prose .guide-section > p { margin-top: 12px; }
+
+/* Other routes and school contact */
+.folk { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.folk-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.contact-school { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.school-profile { display: flex; flex-direction: column; gap: 6px; margin: 16px 0 24px; padding: 18px; border-radius: 16px; background: var(--ground-2); }

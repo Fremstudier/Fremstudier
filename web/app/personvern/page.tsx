@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ANALYTICS_ON } from "@/components/Analytics";
 import { CONTACT_EMAIL, LEGAL_UPDATED, ORG_NAME } from "@/lib/org";
 
 export const metadata: Metadata = { title: "Personvern | Frem", description: "Hva Frem lagrer, og hva vi lar være." };
@@ -15,7 +16,7 @@ export default function PrivacyPage() {
         <h2 className="d3" id="ikke">Dette gjør vi ikke</h2>
         <ul className="plain-list">
           <li>Vi har ingen innlogging eller brukerkontoer.</li>
-          <li>Vi bruker ikke Google Analytics, reklamesporing eller annen sporing av deg.</li>
+          <li>Vi bruker ikke Google Analytics, reklamesporing eller annen sporing av deg som person.</li>
           <li>Vi selger aldri personopplysninger.</li>
           <li>Vi legger aldri karakterer inn i lenker.</li>
         </ul>
@@ -34,6 +35,7 @@ export default function PrivacyPage() {
         <h2 className="d3" id="tjener">Dette sendes til oss</h2>
         <dl className="guide-list">
           <div><dt>Hvilke sider du åpner</dt><dd>Som på alle nettsider må nettleseren spørre serveren vår om siden. Da sendes vanlige tekniske opplysninger, som IP-adresse. Vi bruker dem ikke til å finne ut hvem du er.</dd></div>
+          {ANALYTICS_ON && <div><dt>Anonym telling</dt><dd>Vi teller besøk og hvor mange som bruker knapper som «Spør skolen» med Plausible, uten cookies og uten å lagre hvem du er. Tallene brukes bare samlet.</dd></div>}
           <div><dt>Søk og filtre</dt><dd>Søkeord og filtre står i lenken, så de kan deles og tilbakeknappen virker. Skriv derfor ikke personlige opplysninger i søkefeltet.</dd></div>
           <div><dt>Lagrede studier</dt><dd>For å sammenligne studier henter vi fakta om dem. Da sendes bare studiene, ingenting om deg.</dd></div>
           <div><dt>Samtaleark for rådgivere</dt><dd>Lenken inneholder bare studiene på listen. Ikke skriv elevens navn inn i noe på siden.</dd></div>

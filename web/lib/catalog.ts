@@ -11,7 +11,7 @@ import {
   type Country, type Field, type Program, type University,
 } from "./data";
 
-type SoSchool = { id: string; short: string; name: string; url: string; city: string; campuses: string[]; email?: string; phone?: string; students?: number };
+type SoSchool = { id: string; short: string; name: string; url: string; city: string; campuses: string[]; email?: string; phone?: string; students?: number; kind?: "fagskole" };
 type SoStudy = {
   id: string; name: string; deg: string; yrs: number; field: string; uni: string; loc: string; url: string;
   soCode: string; reqCode: string; math: boolean; points: number | null; pointsOrd: number | null; pointsSupp?: number | null;
@@ -34,6 +34,7 @@ const noSchools: (University & { campuses: string[]; short: string })[] = (so.sc
     ...base,
     name: pilot.get(s.id)?.name ?? s.name,
     short: s.short,
+    kind: s.kind,
     campuses: s.campuses,
     email: s.email || undefined,
     phone: s.phone || undefined,
@@ -80,7 +81,7 @@ export const STUDY_ITEMS: StudyItem[] = PROGRAMS.map((p) => {
   const u = uniById(p.uni);
   return {
     id: p.id, name: p.name, uni: u.id, uniName: u.name, uniShort: noSchools.find((s) => s.id === u.id)?.short.toLowerCase() ?? u.id, country: u.country, loc: p.loc ?? u.city.split(",")[0],
-    field: p.field, deg: p.deg, yrs: p.yrs, math: p.math, points: p.points, done: p.done, reqCode: p.reqCode, edu: educationOf(p.name, p.field).slug, county: p.county, start: p.start, blended: p.blended, firstPer: firstPerPlace(p.apps), english: u.english,
+    field: p.field, deg: p.deg, yrs: p.yrs, math: p.math, points: p.points, done: p.done, reqCode: p.reqCode, edu: educationOf(p.name, p.field, p.deg).slug, county: p.county, start: p.start, blended: p.blended, firstPer: firstPerPlace(p.apps), english: u.english,
     online: p.online || undefined, partTime: p.partTime || undefined,
   };
 }).sort((a, b) => a.name.localeCompare(b.name, "nb") || a.uniName.localeCompare(b.uniName, "nb"));
@@ -134,7 +135,7 @@ export type EduCat = {
 };
 
 export const EDU_CATS: EduCat[] = ALL_EDUCATIONS.flatMap((e) => {
-  const list = PROGRAMS.filter((p) => educationOf(p.name, p.field).slug === e.slug);
+  const list = PROGRAMS.filter((p) => educationOf(p.name, p.field, p.deg).slug === e.slug);
   if (!list.length) return [];
   const cuts = list.flatMap((p) => (p.points ? [p.points] : [])).sort((a, b) => a - b);
   const yrs = list.map((p) => p.yrs);

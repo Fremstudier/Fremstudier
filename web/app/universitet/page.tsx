@@ -10,21 +10,23 @@ export const metadata: Metadata = {
 };
 
 const count = (id: string) => PROGRAMS.filter((p) => p.uni === id).length;
-const groups = (["Norge", "USA"] as const).map((c) => ({
-  country: c,
-  schools: UNIVERSITIES.filter((u) => u.country === c).sort((a, b) => a.name.localeCompare(b.name, "nb")),
-}));
+const az = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "nb");
+const groups = [
+  { title: "Universiteter og høyskoler", schools: UNIVERSITIES.filter((u) => u.country === "Norge" && !u.kind).sort(az) },
+  { title: "Fagskoler", schools: UNIVERSITIES.filter((u) => u.kind === "fagskole").sort(az) },
+  { title: "I USA", schools: UNIVERSITIES.filter((u) => u.country === "USA").sort(az) },
+];
 
 export default function UniversitiesPage() {
   return (
     <div className="wrap page">
       <header className="page-head">
         <h1 className="d2">Skolene.</h1>
-        <p className="sub">{UNIVERSITIES.length} universiteter og høyskoler i Norge og USA. Sortert A–Å.</p>
+        <p className="sub">{UNIVERSITIES.length} skoler i Norge og USA, sortert A–Å. Se også <Link href="/andre-veier">folkehøgskoler og skoler utenfor Samordna</Link>.</p>
       </header>
       {groups.map((g) => (
-        <section key={g.country} className="school-group" aria-labelledby={`g-${g.country}`}>
-          <h2 className="d3" id={`g-${g.country}`}>{g.country === "Norge" ? "I Norge" : "I USA"}</h2>
+        <section key={g.title} className="school-group" aria-labelledby={`g-${g.title}`}>
+          <h2 className="d3" id={`g-${g.title}`}>{g.title}</h2>
           <ul className="study-list">
             {g.schools.map((u) => (
               <li key={u.id}>

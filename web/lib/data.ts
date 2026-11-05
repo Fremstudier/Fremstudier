@@ -28,6 +28,7 @@ export type Photo = { src: string; width: number; height: number; alt: string; a
 export type Source = { label: string; url: string };
 
 export type University = {
+  kind?: "fagskole";
   /** Registered students, DBH, autumn 2025. */
   students?: number;
   email?: string;
@@ -547,6 +548,7 @@ export function cutoffTrend(hist?: Program["hist"]) {
 export const OUTSIDE_SO: Record<string, string> = {
   bi: "Handelshøyskolen BI", kristiania: "Høyskolen Kristiania", westerdals: "Høyskolen Kristiania", noroff: "Noroff",
   khio: "Kunsthøgskolen i Oslo", nmh: "Norges musikkhøgskole", filmskolen: "Den norske filmskolen",
+  folkehøgskole: "Folkehøgskoler", folkehøyskole: "Folkehøgskoler",
 };
 
 // Ways people say a school's name, beyond the short name Samordna uses.
@@ -563,3 +565,13 @@ export function firstPerPlace(apps?: Program["apps"]) {
   const last = apps?.[apps.length - 1];
   return last?.[2] && last[3] ? Math.round((last[2] / last[3]) * 10) / 10 : undefined;
 }
+
+// Schools outside Samordna opptak, which people apply to directly.
+export const DIRECT_SCHOOLS: { name: string; url: string; text: string }[] = [
+  { name: "Handelshøyskolen BI", url: "https://www.bi.no/", text: "Økonomi, ledelse og markedsføring." },
+  { name: "Høyskolen Kristiania", url: "https://www.kristiania.no/", text: "Blant annet helse, kreative fag, teknologi og ledelse." },
+  { name: "Noroff", url: "https://www.noroff.no/", text: "Teknologi, spill, film og kreative fag." },
+  { name: "Kunsthøgskolen i Oslo", url: "https://khio.no/", text: "Kunst, design, teater, dans og opera." },
+  { name: "Norges musikkhøgskole", url: "https://nmh.no/", text: "Utøvende musikk og musikkfag." },
+  { name: "Bergen Arkitekthøgskole", url: "https://bas.org/", text: "Arkitektur." },
+];
