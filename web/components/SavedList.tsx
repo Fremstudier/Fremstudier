@@ -26,7 +26,7 @@ export function CompareTable({ rows, onRemove }: { rows: CompareRow[]; onRemove:
             {rows.map((r) => (
               <th key={r.id} scope="col">
                 <Link href={`/studie/${r.id}`}>{r.name}</Link>
-                <span className="muted">{r.uniName}</span>
+                <span className="muted">{r.uniName}{r.place && !r.uniName.includes(r.place) ? `, ${r.place}` : ""}</span>
                 <button type="button" className="link-btn no-print" onClick={() => onRemove(r.id)}>Fjern</button>
               </th>
             ))}

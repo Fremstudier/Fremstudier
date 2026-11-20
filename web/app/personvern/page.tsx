@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ANALYTICS_ON } from "@/components/Analytics";
-import { CONTACT_EMAIL, LEGAL_UPDATED, ORG_NAME } from "@/lib/org";
+import { CONTACT_EMAIL, CONTACT_PHONE, LEGAL_UPDATED, ORG_NAME, phoneLink } from "@/lib/org";
 
 export const metadata: Metadata = { title: "Personvern | Frem", description: "Hva Frem lagrer, og hva vi lar være." };
 
@@ -42,10 +42,15 @@ export default function PrivacyPage() {
         </dl>
       </section>
 
+      <section className="guide-section" aria-labelledby="drift">
+        <h2 className="d3" id="drift">Hvem som driver nettsiden for oss</h2>
+        <p>Frem ligger hos <a href="https://vercel.com/" target="_blank" rel="noopener">Vercel</a>, et amerikansk selskap som leverer sidene til nettleseren din. For å gjøre det behandler Vercel tekniske opplysninger, som IP-adresse, og opplysningene kan bli behandlet utenfor EU og EØS. Vi bruker dem ikke til å finne ut hvem du er.</p>
+      </section>
+
       <section className="guide-section" aria-labelledby="ansvar">
         <h2 className="d3" id="ansvar">Hvem som er ansvarlig</h2>
         <p>{ORG_NAME ? `${ORG_NAME} er behandlingsansvarlig for Frem.` : "Frem er i pilotfase. Behandlingsansvarlig settes inn her før lansering."}{" "}
-          {CONTACT_EMAIL ? <>Du når oss på <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</> : null}</p>
+          {CONTACT_EMAIL ? <>Du når oss på <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{CONTACT_PHONE ? <> eller <a href={phoneLink(CONTACT_PHONE)}>{CONTACT_PHONE}</a></> : null}.</> : null}</p>
         <p>Du kan klage til <a href="https://www.datatilsynet.no/" target="_blank" rel="noopener">Datatilsynet</a> hvis du mener personopplysninger behandles feil.</p>
       </section>
 

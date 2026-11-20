@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/yrke/[slug]">): Promise<Metadata> {
   const c = careerBySlug((await params).slug);
   if (!c) return { title: "Siden finnes ikke | Frem" };
-  return { title: `Bli ${c.title} | Frem`, description: `Veien til å bli ${c.title}: fag, studier, år og hva som kommer etterpå.` };
+  return { title: `Bli ${c.title} | Frem`, description: `Veien til å bli ${c.title}: fag, studier, år og hva som kommer etterpå.`, alternates: { canonical: `/yrke/${c.slug}` } };
 }
 
 const years = (n: number) => `${String(n).replace(".", ",")} år`;

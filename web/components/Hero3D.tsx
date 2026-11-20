@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Stop } from "./world3d";
 import type { WorldName } from "./worlds";
+import { hush, speak, useVoice } from "@/lib/voice";
 import "@/app/home.css";
 
 // Loads the 3D world after the page, so the words and the search are there at once.
@@ -16,6 +17,8 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
   const [loading, setLoading] = useState(false);
   const [stop, setStop] = useState<Stop | null>(null);
   const paused = useRef(false);
+  const hold = useRef(false);
+  const voice = useVoice();
   const control = useRef<ReturnType<typeof import("./world3d").startWorld> | null>(null);
 
   useEffect(() => {
@@ -33,6 +36,7 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
         host,
         world,
         paused,
+        hold,
         still,
         small: window.matchMedia("(max-width: 760px)").matches,
         onStop: (s, done) => {
@@ -75,6 +79,22 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
     };
   }, [flying]);
 
+  // Each job is read aloud when the camera arrives; the flight waits until it is done.
+  useEffect(() => {
+    if (!stop || !voice.on) {
+      hold.current = false;
+      return;
+    }
+    hold.current = true;
+    speak(`${stop.title}. ${stop.text}`, () => {
+      hold.current = false;
+    });
+    return () => {
+      hold.current = false;
+      hush();
+    };
+  }, [stop, voice.on]);
+
   const fly = async () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
     paused.current = false;
@@ -97,6 +117,11 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
       <p className="sr-only" aria-live="polite">{stop ? `${stop.title}. ${stop.text}` : ""}</p>
       <div className="world-controls">
         {canFly && !flying && <button className="world-btn play" type="button" disabled={loading} onClick={fly}>{loading ? "Gjør klar turen …" : "En tur gjennom yrkene"}</button>}
+        {voice.supported && (canFly || flying) && (
+          <button className="world-btn sound" type="button" aria-pressed={voice.on} onClick={() => voice.setOn(!voice.on)}>
+            {voice.on ? "Lyd på" : "Lyd av"}
+          </button>
+        )}
         {flying && <button className="world-btn" type="button" onClick={() => control.current?.leave()}>Avslutt turen</button>}
       </div>
     </>

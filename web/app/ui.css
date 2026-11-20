@@ -1,5 +1,19 @@
 /* Shared components used on several pages */
 
+/* Search field: home, 404 and the closing band */
+.search { display: flex; gap: 8px; width: 100%; max-width: 520px; }
+.search-input {
+  flex: 1; min-width: 0; min-height: 52px; padding: 0 22px;
+  background: var(--field); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 999px; font: 400 1.0625rem/1 var(--f-text);
+}
+.search-input:focus-visible { outline: 3px solid var(--tint); border-color: var(--accent); outline-offset: 0; }
+@media (max-width: 860px) {
+  .search { flex-direction: column; }
+  .search .btn { width: 100%; }
+}
+
+
 /* Grade check on a grey band */
 
 /* Lånekassen: real rates, three numbers, then the fine print */
@@ -339,6 +353,9 @@
 .save-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 .save-row .btn { min-height: 44px; padding: 0 18px; font-size: 0.9375rem; }
 .save-row .ico { width: 18px; height: 18px; stroke-width: 2; }
+.save-next { flex-basis: 100%; font-size: 0.9375rem; }
+.save-next:empty { display: none; }
+.save-next a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 /* Compare table */
 .saved { display: flex; flex-direction: column; gap: 16px; }
@@ -535,3 +552,29 @@
 /* The scene buttons in a film are thin, so the area you can tap is taller */
 .film-progress button { position: relative; }
 .film-progress button::after { content: ""; position: absolute; inset: -12px 0; }
+
+/* 404: a wrong turn still gets a way on */
+.lost { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: center; min-height: 60svh; }
+.lost-text { display: flex; flex-direction: column; gap: 20px; }
+.lost-search { margin-top: 8px; }
+.lost-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.lost-links a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+.lost .spot { max-width: 360px; justify-self: center; }
+@media (max-width: 860px) {
+  .lost { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; }
+  .lost .spot { order: -1; max-width: 220px; justify-self: start; }
+}
+
+/* Narration: opt-in, top right of the stage */
+.film-sound {
+  position: absolute; top: clamp(12px, 2.4vw, 20px); right: clamp(12px, 2.4vw, 20px); z-index: 3;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px 0 10px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 253, 248, 0.92); color: #14402F; font: 600 0.875rem/1 var(--f-text);
+  transition: transform 160ms var(--ease-out);
+}
+.film-sound:active { transform: scale(0.96); }
+.film-sound svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.film-sound svg path:first-child { fill: currentColor; }
+.film-sound[aria-pressed="true"] { background: #14402F; color: #FFFDF8; }
+@media (prefers-reduced-motion: reduce) { .film-sound { transition: none; } }

@@ -1,5 +1,8 @@
-// Who stands behind Frem. The contact address is still to be chosen: the pages say
-// so plainly and fill themselves in once it is set.
+// Who stands behind Frem. The pages fill themselves in from here.
 export const ORG_NAME: string | null = "Aksel Holden";
-export const CONTACT_EMAIL: string | null = null;
-export const LEGAL_UPDATED = "04.11.2026";
+export const CONTACT_EMAIL: string | null = "fremutd@gmail.com";
+export const CONTACT_PHONE: string | null = "918 07 441";
+export const LEGAL_UPDATED = "05.11.2026";
+
+/** A phone number as a link can dial it. */
+export const phoneLink = (n: string) => `tel:+47${n.replace(/\s/g, "")}`;

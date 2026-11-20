@@ -30,6 +30,7 @@
 .world-btn { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #FFFDF8; color: #23241F; font: 500 0.875rem/1 var(--f-text); cursor: pointer; transition: transform 160ms var(--ease-out); }
 .world-btn:active { transform: scale(0.97); }
 .world-btn.play { background: #2F574E; color: #FFFDF8; font-weight: 600; }
+.world-btn.sound[aria-pressed="true"] { background: #14402F; color: #FFFDF8; }
 
 /* The flight: the words step aside and one job at a time takes their place */
 .hero .hero-copy { transition: opacity 500ms var(--ease-out); }
@@ -60,14 +61,6 @@
 /* The one serif on the site: the main headline */
 .hero-copy h1 { font-family: var(--f-serif); font-weight: 500; letter-spacing: -0.015em; }
 
-.search { display: flex; gap: 8px; width: 100%; max-width: 520px; }
-.search-input {
-  flex: 1; min-width: 0; min-height: 52px; padding: 0 22px;
-  background: var(--field); color: var(--ink);
-  border: 1px solid var(--rule); border-radius: 999px; font: 400 1.0625rem/1 var(--f-text);
-}
-.search-input:focus-visible { outline: 3px solid var(--tint); border-color: var(--accent); outline-offset: 0; }
-
 /* Opening: the headline leads, the rest follows close behind. Runs once per load. */
 .hero-copy h1, .hero-copy .sub, .hero-copy .search { animation: hero-in 700ms var(--ease-out) both; }
 .hero-copy h1 { --rise: 20px; }
@@ -90,7 +83,6 @@
 .feature-text .fields-more { margin-top: 4px; }
 .feature-text .grade-home { margin: 8px 0 0; width: 100%; }
 
-
 /* Things you can study: cards the objects stick out of */
 .tiles { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 20px; margin-top: 48px; width: 100%; }
 .tiles a { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; color: var(--ink); transition: transform 160ms var(--ease-out); }
@@ -98,12 +90,6 @@
 .tiles b { font: 600 1.0625rem/1.3 var(--f-text); margin-top: 8px; }
 .tiles span { color: var(--muted); font-size: .9375rem; }
 @media (hover: hover) and (pointer: fine) { .tiles a:hover { text-decoration: none; } .tiles a:hover b { color: var(--accent); } }
-
-.reasons { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 56px; width: 100%; }
-.reason-art .vig { width: 100%; max-width: 160px; height: auto; display: block; isolation: isolate; margin-bottom: 8px; }
-.reasons li { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.reasons h3 { font: 700 1.25rem/1.25 var(--f-display); letter-spacing: -0.01em; }
-.reasons p { color: var(--muted); font-size: 1rem; max-width: 18em; }
 
 .journey { position: relative; width: 100%; aspect-ratio: 1600 / 560; overflow: hidden; margin: 48px 0 40px; }
 .journey .ly { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
@@ -116,15 +102,6 @@
 
 .band-head { gap: 12px; margin-bottom: 40px; }
 .usikker-btn { margin-top: 28px; }
-
-/* Fields: quiet pills */
-.fields { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 48px; max-width: 760px; }
-.fields a {
-  display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
-  border-radius: 999px; background: var(--tint); color: var(--deep); font: 600 1.0625rem/1 var(--f-text);
-}
-.fields a:active { background: var(--soft); }
-@media (hover: hover) and (pointer: fine) { .fields a:hover { background: var(--soft); text-decoration: none; } }
 
 /* Questions */
 .faqs { margin-top: 48px; }
@@ -154,13 +131,9 @@
 
 @media (max-width: 860px) {
   .hero-copy { padding-top: 32px; }
-  .search { flex-direction: column; }
-  .search .btn { width: 100%; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px; margin-top: 32px; }
   .feature { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .feature > .spot { max-width: 340px; grid-row: 1; }
-  .reasons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 40px; }
-  .reason-art .vig { max-width: 120px; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 320px; margin: 0 auto; }
   .steps::before { left: 7px; right: auto; width: 2px; top: 8px; bottom: 30px; height: auto; }
   .steps li { flex-direction: row; justify-content: flex-start; padding: 0 0 22px 36px; text-align: left; gap: 10px; }

@@ -24,7 +24,7 @@ const find = (id: string) => (UNIVERSITIES.some((u) => u.id === id) ? uniById(id
 export async function generateMetadata({ params }: PageProps<"/universitet/[id]">): Promise<Metadata> {
   const u = find((await params).id);
   if (!u) return { title: "Siden finnes ikke | Frem" };
-  return { title: `${u.name} | Frem`, description: `Studier, pris, frister og idrett ved ${u.name}.` };
+  return { title: `${u.name} | Frem`, description: `Studier, pris, frister og idrett ved ${u.name}.`, alternates: { canonical: `/universitet/${u.id}` } };
 }
 
 export default async function UniversityPage({ params }: PageProps<"/universitet/[id]">) {

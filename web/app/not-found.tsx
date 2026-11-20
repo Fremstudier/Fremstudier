@@ -1,16 +1,27 @@
 import Link from "next/link";
+import { Spot } from "@/components/Spots";
 
 export const metadata = { title: "Siden finnes ikke | Frem" };
 
+// A wrong turn still gets a way on: search right here, or one of the two usual starts.
 export default function NotFound() {
   return (
-    <div className="wrap" style={{ paddingBlock: "96px 140px", display: "flex", flexDirection: "column", gap: 24 }}>
-      <h1 className="d1">Feil spor.</h1>
-      <p className="sub">Siden du leter etter finnes ikke ennå, eller har flyttet. Prøv å søke etter studiet i stedet.</p>
-      <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-        <Link className="btn" href="/utforsk">Utforsk studier</Link>
-        <Link className="btn alt" href="/">Til forsiden</Link>
+    <div className="wrap page lost">
+      <div className="lost-text">
+        <h1 className="d1">Feil spor.</h1>
+        <p className="sub">Siden finnes ikke, eller den har flyttet. Skriv hva du leter etter, så finner vi det.</p>
+        <form className="search lost-search" role="search" action="/utforsk">
+          <label htmlFor="lost-q" className="sr-only">Hva vil du studere eller bli?</label>
+          <input className="search-input" id="lost-q" name="q" placeholder="Studium, yrke eller skole" autoComplete="off" />
+          <button className="btn" type="submit">Søk</button>
+        </form>
+        <p className="lost-links">
+          <Link href="/utforsk">Utforsk utdanninger</Link>
+          <Link href="/inspirasjon">Bli inspirert</Link>
+          <Link href="/">Til forsiden</Link>
+        </p>
       </div>
+      <Spot name="signpost" />
     </div>
   );
 }

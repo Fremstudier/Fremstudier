@@ -3,19 +3,14 @@ import { GradeHome } from "@/components/GradeHome";
 import { Hero3D } from "@/components/Hero3D";
 import { Journey } from "@/components/Journey";
 import { Mini, Spot, THEME_MINI } from "@/components/Spots";
-import { journey, vignettes } from "@/lib/art";
+import { journey } from "@/lib/art";
 import { RevealObserver } from "@/components/RevealObserver";
 import { LoanCalc } from "@/components/LoanCalc";
-import { ACTIVE_FIELDS, ACTIVE_THEMES, STUDY_ITEMS } from "@/lib/catalog";
+import { ACTIVE_THEMES, STUDY_ITEMS } from "@/lib/catalog";
 import { FAQ } from "@/lib/data";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/site";
 import "./home.css";
-
-const REASONS: { art: keyof typeof vignettes; title: string; text: string }[] = [
-  { art: "books", title: "I Norge", text: "Ingen skolepenger på offentlige universiteter, og familien i nærheten." },
-  { art: "clock", title: "Idrett og studier", text: "I USA kan du konkurrere på høyt nivå mens du tar en grad." },
-  { art: "bag", title: "Et nytt hverdagsliv", text: "Nytt land, nye venner, engelsk hele dagen." },
-  { art: "globe", title: "Samme hjelp, uansett hvor", text: "Lånekassen gir støtte både hjemme og ute." },
-];
 
 const NO_STUDIES = STUDY_ITEMS.filter((s) => s.country === "Norge").length;
 
@@ -37,6 +32,15 @@ function Search({ id }: { id: string }) {
 export default function Home() {
   return (
     <>
+      {/* Lets search engines offer a search box for Frem straight in the results. */}
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Frem",
+        url: SITE_URL,
+        inLanguage: "nb",
+        potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/utforsk?q={search_term_string}`, "query-input": "required name=search_term_string" },
+      }} />
       <RevealObserver />
 
       <section className="hero">
@@ -86,20 +90,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band wrap center" aria-labelledby="hvorfor">
-        <h2 className="d2" id="hvorfor">Hjemme eller ute?</h2>
-        <ul className="reasons">
-          {REASONS.map((r, i) => (
-            <li key={r.title} className="rv" data-delay={WAVE[i]}>
-              <div className="reason-art" dangerouslySetInnerHTML={{ __html: vignettes[r.art] }} />
-              <h3>{r.title}</h3>
-              <p>{r.text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="band tinted" aria-labelledby="idrett">
+      <section className="band" aria-labelledby="idrett">
         <div className="wrap feature">
           <div className="feature-text">
             <h2 className="d2" id="idrett">Driver du med idrett?</h2>
@@ -110,19 +101,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band wrap center" aria-labelledby="fag">
-        <h2 className="d2" id="fag">Hva vil du studere?</h2>
-        <ul className="fields">
-          {ACTIVE_FIELDS.map((f) => (
-            <li key={f}>
-              <Link href={`/utforsk?fagomrade=${encodeURIComponent(f)}`}>{f}</Link>
-            </li>
-          ))}
-        </ul>
-        <Link className="fields-more" href="/universitet">Se alle skolene</Link>
-      </section>
-
-      <section className="band" aria-labelledby="forstaa">
+      <section className="band tinted" aria-labelledby="forstaa">
         <div className="wrap feature flip">
           <Spot name="board" />
           <div className="feature-text">

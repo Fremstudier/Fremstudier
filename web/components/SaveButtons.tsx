@@ -1,12 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useSyncExternalStore } from "react";
-import { isSaved, subscribeSaved, toggleSaved, type SavedStudy } from "@/lib/saved";
+import { isSaved, savedSnapshot, subscribeSaved, toggleSaved, type SavedStudy } from "@/lib/saved";
 
 // Save a study to your list (kept in this browser only) and put its deadline
 // in your own calendar as an .ics file. Nothing is sent anywhere.
 export function SaveButtons({ study, deadline, deadlineLabel }: { study: SavedStudy; deadline: string | null; deadlineLabel: string }) {
   const saved = useSyncExternalStore(subscribeSaved, () => isSaved(study.id), () => false);
+  const count = useSyncExternalStore(subscribeSaved, () => savedSnapshot().length, () => 0);
 
   const addToCalendar = () => {
     if (!deadline) return;
@@ -38,6 +40,12 @@ export function SaveButtons({ study, deadline, deadlineLabel }: { study: SavedSt
           Frist i kalenderen
         </button>
       )}
+      {/* Saving is the way into comparing, so say so right where it happens. */}
+      <p className="save-next" aria-live="polite">
+        {saved && (count > 1
+          ? <Link href="/lagret">Sammenlign de {count} du har lagret</Link>
+          : <span className="muted">Lagre ett studium til, så kan du sammenligne dem side om side.</span>)}
+      </p>
     </div>
   );
 }

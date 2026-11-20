@@ -11,6 +11,8 @@ import { SaveButtons } from "@/components/SaveButtons";
 import { StudyFilm, type Scene } from "@/components/StudyFilm";
 import { PROGRAMS, programById, uniById } from "@/lib/catalog";
 import { Term } from "@/components/Term";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/site";
 import { APPLICANTS_SOURCE, CITIES, CUTOFF_SOURCE, DBH_SOURCE, OPPTAK, STUDY_TEXT, US_DEGREE_NOTE, cutoffTrend, firstPerPlace, fmtGrade, priceOf, tuitionOf } from "@/lib/data";
 import { careerByTitle } from "@/lib/careers";
 import { deadlineDate } from "@/lib/deadlines";
@@ -28,7 +30,18 @@ export async function generateMetadata({ params }: PageProps<"/studie/[id]">): P
   const p = programById((await params).id);
   if (!p) return { title: "Siden finnes ikke | Frem" };
   const u = uniById(p.uni);
-  return { title: `${p.name} ved ${u.name} | Frem`, description: p.desc ?? `${p.deg} i ${p.field.toLowerCase()} ved ${u.name}.` };
+  // Several studies share a name at one school; the title says which one this is.
+  const twins = PROGRAMS.filter((x) => x.id !== p.id && x.uni === p.uni && x.name === p.name);
+  const variant = [
+    twins.some((x) => x.deg !== p.deg) && p.deg.toLowerCase(),
+    p.loc && p.loc !== u.city.split(",")[0] && p.loc,
+    p.online && "nettbasert",
+    p.blended && !p.online && "samlinger",
+    p.partTime && "deltid",
+    p.start === 1 && "start i januar",
+  ].filter(Boolean);
+  const title = `${p.name} ved ${u.name}${variant.length ? ` (${variant.join(", ")})` : ""} | Frem`;
+  return { title, description: p.desc ?? `${p.deg} i ${p.field.toLowerCase()} ved ${u.name}.`, alternates: { canonical: `/studie/${p.id}` } };
 }
 
 export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
@@ -84,6 +97,17 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
 
   return (
     <article className="wrap page study">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Course",
+        name: p.name,
+        description: p.desc ?? `${p.deg} i ${p.field.toLowerCase()} ved ${u.name}.`,
+        url: `${SITE_URL}/studie/${p.id}`,
+        educationalCredentialAwarded: p.deg,
+        timeRequired: `P${p.yrs}Y`,
+        inLanguage: norway ? "nb" : "en",
+        provider: { "@type": "CollegeOrUniversity", name: u.name, ...(p.url ? { sameAs: p.url } : {}) },
+      }} />
       <nav className="crumbs small" aria-label="Brødsmulesti">
         <Link href="/utforsk">Utforsk</Link>
         <span aria-hidden="true">/</span>
@@ -242,7 +266,7 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
           </Disclosure>
         )}
         {related.length > 0 && (
-          <Disclosure title="Lignende studier" hint={sameName.length ? `${p.name} ved ${sameName.length} andre steder` : `Mer innen ${p.field.toLowerCase()} ved ${u.name}`}>
+          <Disclosure title="Lignende studier" hint={sameName.length ? `${p.name} ved ${sameName.length === 1 ? "ett annet sted" : `${sameName.length} andre steder`}` : `Mer innen ${p.field.toLowerCase()} ved ${u.name}`}>
             <ul className="study-list">
               {related.map((r) => {
                 const ru = uniById(r.uni);

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { STUDY_ITEMS } from "@/lib/catalog";
-import { CONTACT_EMAIL } from "@/lib/org";
+import { CONTACT_EMAIL, CONTACT_PHONE, phoneLink } from "@/lib/org";
 import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = { title: "For skoler | Frem", description: "Slik kan skoler presentere seg på Frem, med tydelig merking og uten å påvirke rekkefølgen." };
@@ -42,7 +42,7 @@ export default function ForSchoolsPage() {
       <section className="guide-section" aria-labelledby="hvem">
         <h2 className="d3" id="hvem">Hvem du møter</h2>
         <p>Frem samler {STUDY_ITEMS.length.toLocaleString("nb-NO")} studier i Norge og USA, veien til 50 yrker og verktøy for <Link href="/radgiver">rådgivere</Link>. Frem er i pilotfase, og de første samarbeidene formes sammen med skolene.</p>
-        <p>{CONTACT_EMAIL ? <>Ta kontakt på <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</> : "Kontaktadressen kommer før lansering."}</p>
+        <p>{CONTACT_EMAIL ? <>Ta kontakt på <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{CONTACT_PHONE ? <> eller <a href={phoneLink(CONTACT_PHONE)}>{CONTACT_PHONE}</a></> : null}.</> : "Kontaktadressen kommer før lansering."}</p>
       </section>
     </div>
   );

@@ -313,7 +313,7 @@ export function Explore({ fields, themes, cats }: {
       <>
       {!edu && !q && <p className="small"><Link href={pathname}>Tilbake til utdanningene</Link></p>}
       <p className="small muted" aria-live="polite">
-        {visible.length.toLocaleString("nb-NO")} studier
+        {items.length ? (visible.length === 1 ? "1 studium" : `${visible.length.toLocaleString("nb-NO")} studier`) : ""}
       </p>
       <div className="sort-row">
         <label htmlFor="sort">Sorter</label>
@@ -364,8 +364,18 @@ export function Explore({ fields, themes, cats }: {
         </>
       ) : (
         <div className="empty">
-          <h2 className="d3">Ingen studier passer akkurat nå.</h2>
-          <p className="muted">Fjern et filter, eller søk bredere.</p>
+          {careers.length && !careers.some((c) => c.study) && !active ? (
+            <>
+              {/* A job reached outside Samordna, like pilot or kokk: say so instead of "remove a filter". */}
+              <h2 className="d3">Veien dit går ikke gjennom et studium her.</h2>
+              <p className="muted">{careers[0].other ?? "Den finnes ikke i Samordna opptak."} <Link href={`/yrke/${careers[0].slug}`}>Les om veien til å bli {careers[0].title}</Link>.</p>
+            </>
+          ) : (
+            <>
+              <h2 className="d3">Ingen studier passer akkurat nå.</h2>
+              <p className="muted">Fjern et filter, eller søk bredere.</p>
+            </>
+          )}
           {q.trim() && <Link className="btn" href="/inspirasjon" onClick={() => setInspire({ text: q, step: 99 })}>Finn studier ut fra det du skrev</Link>}
           <button className="btn alt" type="button" onClick={() => { setGrade({ raw: "", onlyFits: false }); router.replace(pathname, { scroll: false }); }}>Fjern alle filtre</button>
         </div>

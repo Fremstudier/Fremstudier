@@ -63,7 +63,14 @@ const uniMap = new Map(UNIVERSITIES.map((u) => [u.id, u]));
 const progMap = new Map(PROGRAMS.map((p) => [p.id, p]));
 export const uniById = (id: string) => uniMap.get(id)!;
 export const programById = (id: string) => progMap.get(id);
-export const campusesOf = (id: string) => noSchools.find((s) => s.id === id)?.campuses ?? [];
+/** Each teaching place once: "Trondheim/Gjøvik" counts as both, "Caen, Frankrike" reads "Caen (Frankrike)". */
+export const campusesOf = (id: string) => [
+  ...new Set(
+    (noSchools.find((s) => s.id === id)?.campuses ?? [])
+      .flatMap((c) => c.split("/"))
+      .map((c) => c.trim().replace(/^([^,]+),\s*(.+)$/, "$1 ($2)")),
+  ),
+];
 
 /** Fields with at least one study, in list order. */
 export const ACTIVE_FIELDS = FIELDS.filter((f) => PROGRAMS.some((p) => p.field === f));

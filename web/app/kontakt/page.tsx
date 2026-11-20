@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT_EMAIL } from "@/lib/org";
+import { CONTACT_EMAIL, CONTACT_PHONE, ORG_NAME, phoneLink } from "@/lib/org";
 
 export const metadata: Metadata = { title: "Kontakt | Frem", description: "Hvem du kan spørre om studier, opptak og lån." };
 
@@ -26,7 +26,7 @@ export default function ContactPage() {
         ))}
         <div>
           <dt>Fant du en feil hos oss?</dt>
-          <dd>{CONTACT_EMAIL ? <>Skriv til <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Ikke send karakterer eller andre personlige opplysninger.</> : "Frem er i pilotfase, og kontaktadressen vår kommer før lansering."}</dd>
+          <dd>{CONTACT_EMAIL ? <>Skriv til {ORG_NAME} på <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{CONTACT_PHONE ? <> eller ring <a href={phoneLink(CONTACT_PHONE)}>{CONTACT_PHONE}</a></> : null}. Ikke send karakterer eller andre personlige opplysninger.</> : "Frem er i pilotfase, og kontaktadressen vår kommer før lansering."}</dd>
         </div>
       </dl>
     </div>
