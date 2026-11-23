@@ -11,21 +11,21 @@
 
   /* Oranges: deep for text on tint, accent for links and text marks (AA on the
      ground), button for the orange fill with white text, soft and tint for fields. */
-  --deep: #8A3707;
-  --accent: #B04606;
-  --accent-press: #96390A;
-  --button: #C3530E;
-  --button-press: #B24C0C;
+  --deep: #7A3006;
+  --accent: #9F3F06;
+  --accent-press: #863406;
+  --button: #AE460A;
+  --button-press: #9A3D08;
   --on-button: #FFFFFF;
   --soft: #F3C9A0;
   --tint: #FBE8D3;
   --on-accent: #FFFFFF;
 
   /* Requirement states: told apart by icon and word, kept inside the palette */
-  --met: #B04606;
+  --met: #9F3F06;
   --unmet: #1D1D1F;
   --unk: #6E6E73;
-  --focus: #B04606;
+  --focus: #9F3F06;
 
   --f-text: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
   --f-display: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;

@@ -10,7 +10,7 @@ export default function OpengraphImage() {
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 96, background: "#FBE8D3", color: "#1F1B17" }}>
       <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: 2 }}>FREM</div>
       <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.05, marginTop: 28 }}>Finn ut hva du kan bli.</div>
-      <div style={{ fontSize: 34, marginTop: 28, color: "#B04606" }}>Alle studier, veien til yrket, og hva Lånekassen dekker.</div>
+      <div style={{ fontSize: 34, marginTop: 28, color: "#9F3F06" }}>Alle studier, veien til yrket, og hva Lånekassen dekker.</div>
     </div>,
     size,
   );

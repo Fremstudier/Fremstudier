@@ -8,7 +8,7 @@ const F = "M144.4 94.6 L43.4 94.6 L0.5 139.1 L0.5 207.7 L39.0 207.7 L39.0 141.3 
 
 export default function AppleIcon() {
   return new ImageResponse(
-    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#B84A08" }}>
+    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#A54208" }}>
       <svg width="90" height="116" viewBox="0 0 162 209">
         <path fill="#FBF8F1" fillRule="evenodd" d={F} />
       </svg>

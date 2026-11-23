@@ -29,7 +29,7 @@
 .world-controls { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: min(calc(100svh - 150px), calc(100% - 60px)); z-index: 3; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .world-btn { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #FFFDF8; color: #23241F; font: 500 0.875rem/1 var(--f-text); cursor: pointer; transition: transform 160ms var(--ease-out); }
 .world-btn:active { transform: scale(0.97); }
-.world-btn.play { background: #C3530E; color: #FFFFFF; font-weight: 600; }
+.world-btn.play { background: #AE460A; color: #FFFFFF; font-weight: 600; }
 
 /* The flight: the words step aside and one job at a time takes their place */
 .hero .hero-copy { transition: opacity 500ms var(--ease-out); }
@@ -41,7 +41,7 @@
 .tour-card { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); top: min(calc(100svh - 280px), calc(100% - 180px)); z-index: 3; width: min(320px, calc(100% - 32px)); padding: 14px 20px 8px; border-radius: 16px; background: #FFFDF8; color: #23241F; animation: card-in 420ms var(--ease-out) both; }
 .tour-card h2 { font: 700 1.5rem/1.15 var(--f-display); letter-spacing: -0.02em; }
 .tour-card p { margin-top: 4px; font-size: 1rem; line-height: 1.35; color: #4D4A3E; }
-.tour-card a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: #B04606; }
+.tour-card a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: #9F3F06; }
 @keyframes card-in { from { opacity: 0; transform: translateY(12px); } }
 @media (max-width: 860px) {
   .world-controls { top: min(calc(100svh - 214px), calc(100% - 60px)); }
@@ -56,7 +56,7 @@
 .hero-copy .search { pointer-events: auto; }
 .hero-copy .search-input { background: #FFFDF8; color: #23241F; border-color: #D9CDB6; }
 .hero-copy .search-input::placeholder { color: #68655A; }
-.hero .btn { background: #C3530E; color: #FFFFFF; }
+.hero .btn { background: #AE460A; color: #FFFFFF; }
 /* The one serif on the site: the main headline */
 .hero-copy h1 { font-family: var(--f-serif); font-weight: 500; letter-spacing: -0.015em; }
 
@@ -70,9 +70,9 @@
 /* Bands: colour blocks instead of one quiet page, each with one big object */
 .band { padding-block: clamp(72px, 9vw, 128px); }
 .band .d2 { font-weight: 600; font-size: clamp(2.25rem, 4.6vw, 3.5rem); line-height: 1.06; letter-spacing: -0.03em; }
-.band-deep { background: #E9894A; color: #1F1B17; }
+.band-deep { background: #DD7636; color: #1F1B17; }
 .band-deep .d2 { color: inherit; }
-.band-deep .sub { color: #3A2413; }
+.band-deep .sub { color: #2B1A0E; }
 .tinted { background: var(--ground-2); }
 .band .center > .sub, .center > .sub { margin-top: 12px; }
 
