@@ -24,7 +24,7 @@
   min-height: 44px; min-width: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent;
   color: var(--ink); font: 500 1rem/1 var(--f-text); cursor: pointer;
 }
-.seg button[aria-pressed="true"] { background: var(--field); color: var(--deep); font-weight: 600; box-shadow: 0 1px 3px rgba(20, 64, 47, 0.14); }
+.seg button[aria-pressed="true"] { background: var(--field); color: var(--deep); font-weight: 600; box-shadow: 0 1px 3px rgba(138, 55, 7, 0.14); }
 .loan-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .loan-figures > div { background: var(--ground-2); border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 6px; }
 .loan-label { font: 500 0.9375rem/1.3 var(--f-text); color: var(--muted); }
@@ -107,9 +107,9 @@
 /* Animated study presentation */
 .film { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .film-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); align-items: center; padding: clamp(24px, 5vw, 64px); transition: background-color 600ms ease; }
-.film-stage.tone-0 { background: #14402F; color: #F5F5F7; }
-.film-stage.tone-1 { background: #9EDDB8; color: #0F3324; }
-.film-stage.tone-2 { background: #E8F6EE; color: #14402F; }
+.film-stage.tone-0 { background: #A84309; color: #FFFFFF; }
+.film-stage.tone-1 { background: #F0AE78; color: #1F1B17; }
+.film-stage.tone-2 { background: #FBE8D3; color: #1F1B17; }
 .film-copy { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; animation: film-rise 700ms var(--ease-out) both; }
 .film-title { font: 600 clamp(1.75rem, 4.4vw, 3.5rem)/1.05 var(--f-display); letter-spacing: -0.035em; }
 .film-text { font: 400 clamp(1rem, 1.8vw, 1.375rem)/1.45 var(--f-text); opacity: .9; max-width: 26em; }
@@ -118,7 +118,7 @@
 .film-play {
   position: absolute; left: clamp(16px, 3vw, 28px); bottom: clamp(36px, 5vw, 52px); z-index: 2;
   width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
-  background: rgba(255, 255, 255, 0.92); color: #14402F; display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.92); color: #8A3707; display: grid; place-items: center;
   transition: transform 160ms var(--ease-out);
 }
 .film-play:active { transform: scale(0.94); }
@@ -127,7 +127,7 @@
 .film-progress li { flex: 1; }
 .film-progress button { display: block; width: 100%; height: 20px; padding: 8px 0; border: 0; background: none; cursor: pointer; }
 .film-progress button span { position: relative; display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.35); overflow: hidden; }
-.tone-1 .film-progress button span, .tone-2 .film-progress button span { background: rgba(20, 64, 47, 0.2); }
+.tone-1 .film-progress button span, .tone-2 .film-progress button span { background: rgba(138, 55, 7, 0.2); }
 .film-progress button span::after { content: ""; position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
 .film-progress span.done::after, .film-progress span.now::after { transform: scaleX(1); }
 .film-progress span.now::after { transform: scaleX(0.02); }
@@ -239,7 +239,7 @@
 }
 
 /* Film with a campus photo: slow camera moves, text over a soft scrim */
-.film-stage.has-photo { background: #0F2219; color: #FFFFFF; grid-template-columns: minmax(0, 1fr); align-items: end; }
+.film-stage.has-photo { background: #21140D; color: #FFFFFF; grid-template-columns: minmax(0, 1fr); align-items: end; }
 /* The still poster shows at once; only a started film animates its cuts */
 .film-photo { position: absolute; inset: 0; overflow: hidden; }
 .film-photo img { object-fit: cover; transform-origin: 50% 50%; }
@@ -301,7 +301,7 @@
 .film-unit { font-size: 0.32em; letter-spacing: -0.01em; font-weight: 500; opacity: 0.85; }
 .film-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; max-width: 40em; }
 .film-list li { padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); backdrop-filter: none; font: 500 clamp(0.9375rem, 1.6vw, 1.0625rem)/1.2 var(--f-text); }
-.tone-1 .film-list li, .tone-2 .film-list li { background: rgba(20, 64, 47, 0.12); }
+.tone-1 .film-list li, .tone-2 .film-list li { background: rgba(138, 55, 7, 0.12); }
 .film[data-started="true"] .film-list li { animation: pop-in 520ms cubic-bezier(0.23, 1, 0.32, 1) both; animation-delay: calc(500ms + var(--i) * 90ms); }
 @keyframes pop-in { from { opacity: 0; transform: translateY(10px) scale(0.92); } }
 
@@ -310,11 +310,11 @@
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3;
   display: inline-flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 28px 0 10px;
   border: 0; border-radius: 999px; cursor: pointer;
-  background: rgba(255, 255, 255, 0.95); color: #0F3324; font: 600 1.125rem/1 var(--f-text);
+  background: rgba(255, 255, 255, 0.95); color: #1F1B17; font: 600 1.125rem/1 var(--f-text);
   transition: transform 160ms var(--ease-out);
 }
 .film-poster-play:active { transform: translate(-50%, -50%) scale(0.96); }
-.film-poster-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--button); }
+.film-poster-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--button); color: var(--on-button); }
 .film-poster-icon svg { width: 22px; height: 22px; fill: currentColor; margin-left: 3px; }
 .film[data-started="false"] .film-copy { opacity: 0.0; }
 .film[data-started="false"] .film-photo::after { background: rgba(8, 20, 14, 0.25); }
@@ -564,17 +564,3 @@
   .lost { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; }
   .lost .spot { order: -1; max-width: 220px; justify-self: start; }
 }
-
-/* Narration: opt-in, top right of the stage */
-.film-sound {
-  position: absolute; top: clamp(12px, 2.4vw, 20px); right: clamp(12px, 2.4vw, 20px); z-index: 3;
-  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px 0 10px;
-  border: 0; border-radius: 999px; cursor: pointer;
-  background: rgba(255, 253, 248, 0.92); color: #14402F; font: 600 0.875rem/1 var(--f-text);
-  transition: transform 160ms var(--ease-out);
-}
-.film-sound:active { transform: scale(0.96); }
-.film-sound svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.film-sound svg path:first-child { fill: currentColor; }
-.film-sound[aria-pressed="true"] { background: #14402F; color: #FFFDF8; }
-@media (prefers-reduced-motion: reduce) { .film-sound { transition: none; } }

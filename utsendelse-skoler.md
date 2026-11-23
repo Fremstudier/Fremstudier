@@ -1,15 +1,14 @@
 # E-post til fagskolene
 
-Send én e-post til hver skole. Før du sender, bytt ut:
+Send én e-post til hver skole, fra fremutd@gmail.com. Alt er fylt ut, og alle lenkene er sjekket 20.11.2026: de virker, og antall studier stemmer.
 
-- **[nettside]** med adressen til Frem, for eksempel `frem-xxxx.vercel.app` eller domenet ditt
-- **[din e-post]** med e-postadressen du ender opp med
-
-Sjekk at lenken til skolen virker før du sender.
+Når du har kjøpt domenet, bytt `https://frem-bay.vercel.app` med det nye før du sender. Den gamle lenken virker uansett.
 
 ---
 
 ## 1. Fagskolen Diakonova
+
+✅ **Sendt 20.11.2026.** Påminnelse 27.11 hvis ikke svar.
 
 **Til:** post@fagskolendiakonova.no
 **Emne:** Fagskolen Diakonova på Frem
@@ -18,7 +17,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Fagskolen Diakonova er allerede med: 48 av studiene deres ligger på Frem, blant annet Akutt geriatri og E-helse og velferdsteknologi, med opptakskrav, sted og lenke til søknaden. Se selv: [nettside]/universitet/fs-fd
+Fagskolen Diakonova er allerede med: 48 av studiene deres ligger på Frem, blant annet Akutt geriatri og E-helse og velferdsteknologi, med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-fd
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Fagskolen Diakonova med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -29,11 +28,13 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-[din e-post] · 918 07 441
+fremutd@gmail.com · 918 07 441
 
 ---
 
 ## 2. Norges grønne fagskole – Vea
+
+✅ **Sendt 20.11.2026.** Påminnelse 27.11 hvis ikke svar.
 
 **Til:** vea@vea-fs.no
 **Emne:** Norges grønne fagskole – Vea på Frem
@@ -42,7 +43,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Vea er allerede med: 10 av studiene deres ligger på Frem, blant annet Anleggsledelse og Grøntanleggsforvaltning, med opptakskrav, sted og lenke til søknaden. Se selv: [nettside]/universitet/fs-vea
+Vea er allerede med: 10 av studiene deres ligger på Frem, blant annet Anleggsledelse og Grøntanleggsforvaltning, med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-vea
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Vea med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -53,11 +54,13 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-[din e-post] · 918 07 441
+fremutd@gmail.com · 918 07 441
 
 ---
 
 ## 3. Eccera IT Academy
+
+✅ **Sendt 20.11.2026.** Påminnelse 27.11 hvis ikke svar.
 
 **Til:** itacademy.no@centric.eu
 **Emne:** Eccera IT Academy på Frem
@@ -66,7 +69,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Eccera IT Academy er allerede med: 8 av studiene deres ligger på Frem, blant annet Datateknologi, server- og nettverksdrift og System- og nettverksadministrator, med opptakskrav, sted og lenke til søknaden. Se selv: [nettside]/universitet/fs-eia
+Eccera IT Academy er allerede med: 8 av studiene deres ligger på Frem, blant annet Datateknologi, server- og nettverksdrift og System- og nettverksadministrator, med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-eia
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Eccera IT Academy med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -77,11 +80,13 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-[din e-post] · 918 07 441
+fremutd@gmail.com · 918 07 441
 
 ---
 
 ## 4. Fagskolen Aldring og Helse
+
+✅ **Sendt 20.11.2026.** Påminnelse 27.11 hvis ikke svar.
 
 **Til:** fagskolen@aldringoghelse.no
 **Emne:** Fagskolen Aldring og Helse på Frem
@@ -90,7 +95,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Fagskolen Aldring og Helse er allerede med: 8 av studiene deres ligger på Frem, blant annet Demens og psykisk helse hos eldre, med opptakskrav, sted og lenke til søknaden. Se selv: [nettside]/universitet/fs-fah
+Fagskolen Aldring og Helse er allerede med: 8 av studiene deres ligger på Frem, blant annet Demens og psykisk helse hos eldre, med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-fah
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Fagskolen Aldring og Helse med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -101,7 +106,7 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-[din e-post] · 918 07 441
+fremutd@gmail.com · 918 07 441
 
 ---
 
@@ -114,7 +119,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Norsk Fotofagskole er allerede med: begge studiene deres, Fotografi og film og Foto Prosjektutvikling, ligger på Frem med opptakskrav, sted og lenke til søknaden. Se selv: [nettside]/universitet/fs-nffs
+Norsk Fotofagskole er allerede med: begge studiene deres, Fotografi og film og Foto Prosjektutvikling, ligger på Frem med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-nffs
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Norsk Fotofagskole med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -125,7 +130,7 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-[din e-post] · 918 07 441
+fremutd@gmail.com · 918 07 441
 
 ---
 
@@ -138,7 +143,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Fagskolen Viken er allerede med: 75 av studiene deres ligger på Frem, blant annet Elkraft, Bygg og Maskinteknikk, med opptakskrav, sted og lenke til søknaden. Se selv: [nettside]/universitet/fs-fsv
+Fagskolen Viken er allerede med: 75 av studiene deres ligger på Frem, blant annet Elkraft, Bygg og Maskinteknikk, med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-fsv
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Fagskolen Viken med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -149,7 +154,7 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-[din e-post] · 918 07 441
+fremutd@gmail.com · 918 07 441
 
 ---
 
@@ -162,7 +167,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Fagskolen Rogaland er allerede med: 45 av studiene deres ligger på Frem, blant annet Maskinteknikk, Automatisering og Elkraft, med opptakskrav, sted og lenke til søknaden. Se selv: [nettside]/universitet/fs-fr
+Fagskolen Rogaland er allerede med: 45 av studiene deres ligger på Frem, blant annet Maskinteknikk, Automatisering og Elkraft, med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-fr
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Fagskolen Rogaland med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -173,7 +178,7 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-[din e-post] · 918 07 441
+fremutd@gmail.com · 918 07 441
 
 ---
 
@@ -186,7 +191,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Fagskolen Innlandet er allerede med: 39 av studiene deres ligger på Frem, blant annet Bygningsvern, Logistikk og Bygg, med opptakskrav, sted og lenke til søknaden. Se selv: [nettside]/universitet/fs-fi
+Fagskolen Innlandet er allerede med: 39 av studiene deres ligger på Frem, blant annet Bygningsvern, Logistikk og Bygg, med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-fi
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Fagskolen Innlandet med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -197,7 +202,7 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-[din e-post] · 918 07 441
+fremutd@gmail.com · 918 07 441
 
 ---
 
@@ -214,4 +219,15 @@ Takk for svaret. Svar dem med denne, og spør etter det du trenger til profilen:
 >
 > Og hvis dere har to minutter: Hvordan når dere elevene i dag, og hva er vanskeligst med å rekruttere?
 
-Hvis du ikke får svar etter en uke, send én kort påminnelse.
+## Påminnelse etter en uke
+
+Hvis du ikke får svar etter en uke, svar på din egen e-post (så den forrige følger med) med denne:
+
+> Hei igjen!
+>
+> Jeg vil bare følge opp e-posten under. Profilen er gratis, og dere bestemmer hva som skal stå der. Om det ikke passer nå, er det helt greit å si det også.
+>
+> Vennlig hilsen
+> Aksel Holden
+
+Send bare én påminnelse. Svarer de ikke da, la dem være.

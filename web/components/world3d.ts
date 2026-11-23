@@ -132,9 +132,9 @@ function dress(figure: T.Object3D, c: Cast) {
   if (c.tool === "clipboard") add(hand, new T.BoxGeometry(20, 26, 1.4), 0xf1ede2, [0, 12, 5], [0.5, 0, 0.2]);
 }
 
-export type WorldOptions = { canvas: HTMLCanvasElement; host: HTMLElement; world: WorldName; still: boolean; small: boolean; onReady: () => void; keep?: boolean; paused?: { current: boolean }; hold?: { current: boolean }; onStop?: (stop: Stop | null, done: boolean) => void };
+export type WorldOptions = { canvas: HTMLCanvasElement; host: HTMLElement; world: WorldName; still: boolean; small: boolean; onReady: () => void; keep?: boolean; paused?: { current: boolean }; onStop?: (stop: Stop | null, done: boolean) => void };
 
-export function startWorld({ canvas, host, world: name, still, small, onReady, keep = false, paused, hold, onStop }: WorldOptions) {
+export function startWorld({ canvas, host, world: name, still, small, onReady, keep = false, paused, onStop }: WorldOptions) {
   const { plan, build } = WORLDS[name];
   const mood = LIGHT[plan.mood ?? "kveld"];
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: keep });
@@ -403,10 +403,8 @@ export function startWorld({ canvas, host, world: name, still, small, onReady, k
     const step = Math.max(0, t - lastT);
     lastT = t;
     if (tour) {
+      tour.time += step;
       const seg = MOVE + HOLD;
-      // While a stop is being read aloud, the camera waits at it instead of flying on.
-      const at = Math.floor(tour.time / seg);
-      tour.time = hold?.current && tour.shown === at ? Math.min(tour.time + step, (at + 1) * seg - 0.001) : tour.time + step;
       const i = Math.floor(tour.time / seg);
       if (i >= stops.length) {
         leave();

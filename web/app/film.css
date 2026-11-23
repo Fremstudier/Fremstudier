@@ -62,15 +62,15 @@ line.fa-draw[stroke-dasharray] { stroke-dashoffset: 0; animation: fa-fade 900ms 
 
 /* Stage tones for drawn scenes */
 .film-stage.drawn { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); }
-.film-stage.drawn.tone-sand { background: #F6E9D7; color: #14402F; }
-.film-stage.drawn.tone-tint { background: #E8F6EE; color: #14402F; }
-.film-stage.drawn.tone-green { background: #9EDDB8; color: #0F3324; }
-.film-stage.drawn.tone-dark { background: #14402F; color: #FFFFFF; }
-.film-stage.drawn.tone-night { background: #0E1F18; color: #FFFFFF; }
+.film-stage.drawn.tone-sand { background: #F6E9D7; color: #1F1B17; }
+.film-stage.drawn.tone-tint { background: #FBE8D3; color: #1F1B17; }
+.film-stage.drawn.tone-green { background: #F0AE78; color: #1F1B17; }
+.film-stage.drawn.tone-dark { background: #A84309; color: #FFFFFF; }
+.film-stage.drawn.tone-night { background: #21140D; color: #FFFFFF; }
 .drawn .film-copy { position: relative; z-index: 1; }
-.drawn.tone-sand .film-progress button span, .drawn.tone-tint .film-progress button span, .drawn.tone-green .film-progress button span { background: rgba(20, 64, 47, 0.18); color: #14402F; }
+.drawn.tone-sand .film-progress button span, .drawn.tone-tint .film-progress button span, .drawn.tone-green .film-progress button span { background: rgba(138, 55, 7, 0.18); color: #8A3707; }
 .drawn.tone-dark .film-progress button span, .drawn.tone-night .film-progress button span { background: rgba(255, 255, 255, 0.3); color: #FFFFFF; }
-.drawn .film-list li { background: rgba(20, 64, 47, 0.1); }
+.drawn .film-list li { background: rgba(138, 55, 7, 0.1); }
 .drawn.tone-dark .film-list li, .drawn.tone-night .film-list li { background: rgba(255, 255, 255, 0.14); }
 .drawn .film-bar { background: #D9A441; }
 .film-stage.drawn { transition: background-color 500ms ease; }

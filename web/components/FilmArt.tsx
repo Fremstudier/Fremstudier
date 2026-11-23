@@ -77,7 +77,7 @@ function Aurora() {
   return (
     <g className="fa-aurora">
       <path d="M0 260 C 300 160 520 330 800 230 S 1300 140 1600 250" stroke="#6FD39F" strokeWidth="60" strokeLinecap="round" fill="none" opacity="0.55" />
-      <path d="M0 330 C 260 250 600 380 880 300 S 1340 230 1600 320" stroke="#9EDDB8" strokeWidth="36" strokeLinecap="round" fill="none" opacity="0.4" />
+      <path d="M0 330 C 260 250 600 380 880 300 S 1340 230 1600 320" stroke="#BFC894" strokeWidth="36" strokeLinecap="round" fill="none" opacity="0.4" />
     </g>
   );
 }
@@ -137,7 +137,7 @@ function Tromso() {
       <path d="M1300 420 L1360 480 L1240 480Z" fill={C.white} opacity="0.9" />
       <g className="fa-rise" style={d(3)}>
         {[0, 1, 2, 3, 4].map((i) => (
-          <polygon key={i} points={`${1040 + i * 26},780 ${1200},${520 + i * 34} ${1360 - i * 26},780`} fill={i % 2 ? "#E8F6EE" : C.white} stroke={C.deep} strokeWidth="5" strokeLinejoin="round" />
+          <polygon key={i} points={`${1040 + i * 26},780 ${1200},${520 + i * 34} ${1360 - i * 26},780`} fill={i % 2 ? "#FBE8D3" : C.white} stroke={C.deep} strokeWidth="5" strokeLinejoin="round" />
         ))}
         <line x1="1200" y1="520" x2="1200" y2="470" stroke={C.white} strokeWidth="6" />
         <line x1="1180" y1="490" x2="1220" y2="490" stroke={C.white} strokeWidth="6" />

@@ -1,31 +1,31 @@
-/* Frem: quiet and green. Near-white grounds, near-black type, a family of
-   light greens and nothing else. One idea per screen. */
+/* Frem: quiet and warm. Cream grounds, near-black type, a family of
+   oranges and nothing else. One idea per screen. */
 :root {
   --ground: #FBF8F1;
   --ground-2: #F3EEE2;
   --field: #FFFDF8;
-  --ink: #23241F;
+  --ink: #1F1B17;
   --muted: #68655A;
   --rule: #DFD9CA;
   --wash: #EAE6D3;
 
-  /* Greens: deep for headings on tint, accent for links and text marks
-     (AA on the ground), button for the light green fill, soft and tint for fields. */
-  --deep: #14402F;
-  --accent: #1C7A4E;
-  --accent-press: #155E3C;
-  --button: #9EDDB8;
-  --button-press: #86D1A6;
-  --on-button: #0F3324;
-  --soft: #C2EBD3;
-  --tint: #E8F6EE;
+  /* Oranges: deep for text on tint, accent for links and text marks (AA on the
+     ground), button for the orange fill with white text, soft and tint for fields. */
+  --deep: #8A3707;
+  --accent: #B04606;
+  --accent-press: #96390A;
+  --button: #C3530E;
+  --button-press: #B24C0C;
+  --on-button: #FFFFFF;
+  --soft: #F3C9A0;
+  --tint: #FBE8D3;
   --on-accent: #FFFFFF;
 
   /* Requirement states: told apart by icon and word, kept inside the palette */
-  --met: #1C7A4E;
+  --met: #B04606;
   --unmet: #1D1D1F;
   --unk: #6E6E73;
-  --focus: #1C7A4E;
+  --focus: #B04606;
 
   --f-text: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
   --f-display: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
