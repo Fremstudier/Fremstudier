@@ -29,7 +29,6 @@
 
   --f-text: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
   --f-display: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
-  --f-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   --gutter: max(20px, env(safe-area-inset-left, 0px));
@@ -64,6 +63,8 @@ body {
   /* Ease the light/dark switch instead of a sudden brightness jump */
   transition: background-color 200ms ease, color 200ms ease;
 }
+/* Controls and drawn labels do not inherit the face on their own */
+button, input, select, textarea, svg text { font-family: var(--f-text); }
 h1, h2, h3, p, dl, dd, ul, ol { margin: 0; padding: 0; }
 h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
 /* Headings: same face as the text, semibold, tight tracking */
@@ -98,8 +99,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .top[data-hidden="true"] { transform: translateY(-110%); }
 .top .wrap { display: flex; align-items: center; gap: 32px; min-height: 52px; }
 .brand { display: flex; align-items: center; min-height: 48px; color: var(--ink); }
-.logo { display: block; height: 15px; width: auto; color: var(--ink); }
-.logo path { fill: currentColor; }
+.logo { display: block; height: 40px; width: auto; }
 .nav { display: flex; justify-content: center; gap: 8px; list-style: none; flex: 1; }
 .nav a {
   display: flex; align-items: center; min-height: 52px; padding: 0 12px;

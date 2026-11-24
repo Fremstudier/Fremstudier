@@ -95,7 +95,9 @@ export function terrain(plan: Plan, h: (x: number, z: number) => number, small: 
       for (const tri of [[q[0], q[2], q[1]], [q[0], q[3], q[2]]]) {
         const [cx, cy, cz] = [0, 1, 2].map((i) => (tri[0][i] + tri[1][i] + tri[2][i]) / 3);
         colourAt(cy, Math.max(...tri.map((p) => p[1])) - Math.min(...tri.map((p) => p[1])), cx, cz, plan, c);
-        if (a === rings - 1) c.setHex(cy > -0.2 ? 0x54463a : 0x24444c);
+        // The cut side: earth under land, water under water. Both halves of a piece get the
+        // same colour, or the rim turns into a row of triangles.
+        if (a === rings - 1) c.setHex((q[0][1] + q[3][1]) / 2 > 0.03 ? 0x54463a : 0x24444c);
         for (const p of tri) {
           pos.push(...p);
           col.push(c.r, c.g, c.b);

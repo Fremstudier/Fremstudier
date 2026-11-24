@@ -57,8 +57,6 @@
 .hero-copy .search-input { background: #FFFDF8; color: #23241F; border-color: #D9CDB6; }
 .hero-copy .search-input::placeholder { color: #68655A; }
 .hero .btn { background: #AE460A; color: #FFFFFF; }
-/* The one serif on the site: the main headline */
-.hero-copy h1 { font-family: var(--f-serif); font-weight: 500; letter-spacing: -0.015em; }
 
 /* Opening: the headline leads, the rest follows close behind. Runs once per load. */
 .hero-copy h1, .hero-copy .sub, .hero-copy .search { animation: hero-in 700ms var(--ease-out) both; }
