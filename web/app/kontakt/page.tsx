@@ -4,7 +4,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE, ORG_NAME, phoneLink } from "@/lib/org";
 export const metadata: Metadata = { title: "Kontakt | Frem", description: "Hvem du kan spørre om studier, opptak og lån." };
 
 const HELP: [string, string, string, string][] = [
-  ["Hva skal jeg velge?", "Rådgiveren på skolen din kjenner deg best. Du kan også snakke med en karriereveileder gratis.", "Karriereveiledning.no", "https://karriereveiledning.no/"],
+  ["Hva skal jeg velge?", "Rådgiveren på skolen din kjenner deg best. Du kan også snakke med en karriereveileder gratis.", "Flere som kan hjelpe", "/hjelp"],
   ["Spørsmål om søknad og opptak", "Samordna opptak svarer på alt om søknad, poeng og dokumentasjon.", "Samordna opptak", "https://www.samordnaopptak.no/"],
   ["Spørsmål om lån og stipend", "Lånekassen svarer på hva akkurat du har rett til.", "Lånekassen", "https://lanekassen.no/"],
   ["Spørsmål om et studium", "Skolen vet mest. Hver skoleside hos oss har kontaktinformasjonen til opptakskontoret.", "Se skolene", "/universitet"],

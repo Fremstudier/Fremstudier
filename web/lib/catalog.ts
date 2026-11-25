@@ -48,7 +48,7 @@ const known = (n?: number | null) => (n === null || n === undefined || n < 0 ? u
 
 const noStudies: Program[] = (so.studies as SoStudy[]).map((s) => ({
   id: s.id, name: s.name, deg: s.deg, yrs: s.yrs, field: (FIELDS as readonly string[]).includes(s.field) ? (s.field as Field) : "Annet",
-  uni: s.uni, url: s.url, loc: s.loc, soCode: s.soCode, reqCode: s.reqCode, math: s.math,
+  uni: s.uni, url: s.url.trim(), loc: s.loc, soCode: s.soCode, reqCode: s.reqCode, math: s.math,
   points: known(s.points), pointsOrd: known(s.pointsOrd), pointsSupp: known(s.pointsSupp), places: s.places ?? undefined,
   fee: s.fee, deadline: s.early ? "1. mars" : undefined, online: s.online, partTime: s.partTime,
   done: s.done, dropped: s.dropped, cohort: s.cohort,

@@ -1,0 +1,499 @@
+{
+ "year": 2025,
+ "updated": "2026-08-28",
+ "all": 55800,
+ "groups": {
+  "2112": {
+   "name": "Meteorologer",
+   "median": 66690,
+   "low": 60570,
+   "high": 72910
+  },
+  "2114": {
+   "name": "Geologer og geofysikere",
+   "median": 93990,
+   "low": 71880,
+   "high": 126250
+  },
+  "2131": {
+   "name": "Biologer, botanikere, zoologer mv.",
+   "median": 68640,
+   "low": 59800,
+   "high": 79450
+  },
+  "2132": {
+   "name": "Sivilagronomer mv.",
+   "median": 61830,
+   "low": 53430,
+   "high": 69660
+  },
+  "2133": {
+   "name": "Miljøvernrådgivere",
+   "median": 66430,
+   "low": 57140,
+   "high": 81880
+  },
+  "2142": {
+   "name": "Sivilingeniører (bygg og anlegg)",
+   "median": 75990,
+   "low": 64320,
+   "high": 92690
+  },
+  "2144": {
+   "name": "Sivilingeniører (maskin- og marin-teknikk)",
+   "median": 87200,
+   "low": 71870,
+   "high": 105820
+  },
+  "2151": {
+   "name": "Sivilingeniører (elkraftteknikk)",
+   "median": 84580,
+   "low": 71630,
+   "high": 101070
+  },
+  "2161": {
+   "name": "Sivilarkitekter",
+   "median": 75010,
+   "low": 63650,
+   "high": 87500
+  },
+  "2163": {
+   "name": "Produkt- og klesdesignere",
+   "median": 62670,
+   "low": 53120,
+   "high": 75710
+  },
+  "2166": {
+   "name": "Grafiske- og multimediadesignere",
+   "median": 60520,
+   "low": 50830,
+   "high": 72860
+  },
+  "2211": {
+   "name": "Allmennpraktiserende leger",
+   "median": 83080,
+   "low": 65420,
+   "high": 112020
+  },
+  "2212": {
+   "name": "Legespesialister",
+   "median": 107160,
+   "low": 87560,
+   "high": 128950
+  },
+  "2221": {
+   "name": "Spesialsykepleiere",
+   "median": 63810,
+   "low": 58180,
+   "high": 70030
+  },
+  "2222": {
+   "name": "Jordmødre",
+   "median": 69660,
+   "low": 62900,
+   "high": 77300
+  },
+  "2223": {
+   "name": "Sykepleiere",
+   "median": 57830,
+   "low": 52030,
+   "high": 63040
+  },
+  "2224": {
+   "name": "Vernepleiere",
+   "median": 57190,
+   "low": 51830,
+   "high": 61950
+  },
+  "2250": {
+   "name": "Veterinærer",
+   "median": 66270,
+   "low": 54000,
+   "high": 78350
+  },
+  "2261": {
+   "name": "Tannleger",
+   "median": 75000,
+   "low": 62470,
+   "high": 89240
+  },
+  "2262": {
+   "name": "Farmasøyter",
+   "median": 62840,
+   "low": 56970,
+   "high": 71420
+  },
+  "2264": {
+   "name": "Fysioterapeuter",
+   "median": 54350,
+   "low": 48190,
+   "high": 59640
+  },
+  "2267": {
+   "name": "Ergoterapeuter",
+   "median": 52780,
+   "low": 47680,
+   "high": 57700
+  },
+  "2330": {
+   "name": "Lektorer mv. (videregående skole)",
+   "median": 61930,
+   "low": 57220,
+   "high": 68000
+  },
+  "2341": {
+   "name": "Grunnskolelærere",
+   "median": 58750,
+   "low": 54710,
+   "high": 62930
+  },
+  "2342": {
+   "name": "Førskole-/barnehagelærere",
+   "median": 53550,
+   "low": 48210,
+   "high": 55780
+  },
+  "2411": {
+   "name": "Revisorer, regnskapsrådgivere",
+   "median": 72300,
+   "low": 59390,
+   "high": 88570
+  },
+  "2412": {
+   "name": "Finans- og investeringsrådgivere",
+   "median": 74680,
+   "low": 62120,
+   "high": 94830
+  },
+  "2413": {
+   "name": "Finansanalytikere",
+   "median": 75360,
+   "low": 62010,
+   "high": 95300
+  },
+  "2512": {
+   "name": "Programvareutviklere",
+   "median": 77420,
+   "low": 63330,
+   "high": 93820
+  },
+  "2513": {
+   "name": "Nett- og multimediautviklere",
+   "median": 62500,
+   "low": 50830,
+   "high": 78130
+  },
+  "2514": {
+   "name": "Applikasjonsprogrammerere",
+   "median": 70700,
+   "low": 61170,
+   "high": 83920
+  },
+  "2611": {
+   "name": "Jurister og advokater",
+   "median": 80830,
+   "low": 64950,
+   "high": 106060
+  },
+  "2612": {
+   "name": "Dommere",
+   "median": 118470,
+   "low": 84760,
+   "high": 124370
+  },
+  "2622": {
+   "name": "Bibliotekarer og andre informasjonsarbeidere",
+   "median": 53360,
+   "low": 50130,
+   "high": 57560
+  },
+  "2632": {
+   "name": "Rådgivere/forskere, samfunnsvitenskap",
+   "median": 68360,
+   "low": 60590,
+   "high": 80750
+  },
+  "2634": {
+   "name": "Psykologer",
+   "median": 66270,
+   "low": 58940,
+   "high": 81540
+  },
+  "2635": {
+   "name": "Rådgivere innen sosiale fagfelt",
+   "median": 56000,
+   "low": 51500,
+   "high": 60530
+  },
+  "2642": {
+   "name": "Journalister",
+   "median": 64630,
+   "low": 57930,
+   "high": 74110
+  },
+  "2652": {
+   "name": "Dirigenter, komponister, musikere og sangere",
+   "median": 61710,
+   "low": 52520,
+   "high": 67360
+  },
+  "2654": {
+   "name": "Regissører",
+   "median": 62500,
+   "low": 52000,
+   "high": 75000
+  },
+  "2655": {
+   "name": "Skuespillere",
+   "median": 53840,
+   "low": 49370,
+   "high": 58520
+  },
+  "3112": {
+   "name": "Bygningsingeniører",
+   "median": 66720,
+   "low": 57160,
+   "high": 79940
+  },
+  "3113": {
+   "name": "Elkraftingeniører",
+   "median": 72390,
+   "low": 63700,
+   "high": 83630
+  },
+  "3115": {
+   "name": "Maskiningeniører",
+   "median": 65440,
+   "low": 56610,
+   "high": 77260
+  },
+  "3152": {
+   "name": "Dekksoffiserer og loser",
+   "median": 80000,
+   "low": 67570,
+   "high": 93210
+  },
+  "3153": {
+   "name": "Flygere",
+   "median": 118440,
+   "low": 73230,
+   "high": 155350
+  },
+  "3211": {
+   "name": "Radiografer mv.",
+   "median": 58080,
+   "low": 51750,
+   "high": 61950
+  },
+  "3212": {
+   "name": "Bioingeniører",
+   "median": 56270,
+   "low": 51130,
+   "high": 61660
+  },
+  "3240": {
+   "name": "Dyrepleiere",
+   "median": 42290,
+   "low": 37380,
+   "high": 47830
+  },
+  "3254": {
+   "name": "Optikere",
+   "median": 55940,
+   "low": 50000,
+   "high": 63770
+  },
+  "3258": {
+   "name": "Ambulansepersonell",
+   "median": 59260,
+   "low": 52430,
+   "high": 64510
+  },
+  "3355": {
+   "name": "Politibetjenter mv.",
+   "median": 63920,
+   "low": 56140,
+   "high": 71550
+  },
+  "3422": {
+   "name": "Trenere og idrettsdommere",
+   "median": 47000,
+   "low": 38100,
+   "high": 57720
+  },
+  "5120": {
+   "name": "Kokker",
+   "median": 41610,
+   "low": 37410,
+   "high": 47640
+  },
+  "5411": {
+   "name": "Brannkonstabler",
+   "median": 60510,
+   "low": 55610,
+   "high": 65950
+  }
+ },
+ "jobs": {
+  "lege": [
+   "2211",
+   "2212"
+  ],
+  "psykiater": [
+   "2212"
+  ],
+  "psykolog": [
+   "2634"
+  ],
+  "sykepleier": [
+   "2223",
+   "2221"
+  ],
+  "jordmor": [
+   "2222"
+  ],
+  "tannlege": [
+   "2261"
+  ],
+  "veterinaer": [
+   "2250"
+  ],
+  "dyrepleier": [
+   "3240"
+  ],
+  "farmasoyt": [
+   "2262"
+  ],
+  "fysioterapeut": [
+   "2264"
+  ],
+  "ergoterapeut": [
+   "2267"
+  ],
+  "bioingenior": [
+   "3212"
+  ],
+  "radiograf": [
+   "3211"
+  ],
+  "paramedisiner": [
+   "3258"
+  ],
+  "vernepleier": [
+   "2224"
+  ],
+  "sosionom": [
+   "2635"
+  ],
+  "barnevernspedagog": [
+   "2635"
+  ],
+  "laerer": [
+   "2341"
+  ],
+  "lektor": [
+   "2330"
+  ],
+  "barnehagelaerer": [
+   "2342"
+  ],
+  "politi": [
+   "3355"
+  ],
+  "advokat": [
+   "2611"
+  ],
+  "dommer": [
+   "2612"
+  ],
+  "okonom": [
+   "2413",
+   "2412"
+  ],
+  "sivilokonom": [
+   "2413",
+   "2412"
+  ],
+  "revisor": [
+   "2411"
+  ],
+  "ingenior": [
+   "3112",
+   "3113",
+   "3115"
+  ],
+  "sivilingenior": [
+   "2142",
+   "2144",
+   "2151"
+  ],
+  "arkitekt": [
+   "2161"
+  ],
+  "utvikler": [
+   "2512",
+   "2514"
+  ],
+  "spillutvikler": [
+   "2513"
+  ],
+  "animator": [
+   "2166"
+  ],
+  "regissor": [
+   "2654"
+  ],
+  "skuespiller": [
+   "2655"
+  ],
+  "musiker": [
+   "2652"
+  ],
+  "journalist": [
+   "2642"
+  ],
+  "designer": [
+   "2166",
+   "2163"
+  ],
+  "kriminolog": [
+   "2632"
+  ],
+  "geolog": [
+   "2114"
+  ],
+  "biolog": [
+   "2131"
+  ],
+  "meteorolog": [
+   "2112"
+  ],
+  "naturforvalter": [
+   "2133"
+  ],
+  "agronom": [
+   "2132"
+  ],
+  "trener": [
+   "3422"
+  ],
+  "optiker": [
+   "3254"
+  ],
+  "bibliotekar": [
+   "2622"
+  ],
+  "kaptein": [
+   "3152"
+  ],
+  "pilot": [
+   "3153"
+  ],
+  "brannkonstabel": [
+   "5411"
+  ],
+  "kokk": [
+   "5120"
+  ]
+ }
+}

@@ -92,6 +92,9 @@
 /* Study page */
 .study-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px; }
 .study-head .d1 { font-size: clamp(2.75rem, 6vw, 4.5rem); }
+.study-site { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; align-self: flex-start; min-height: 44px; font-weight: 600; overflow-wrap: anywhere; }
+.study-host { color: var(--muted); font-weight: 400; }
+.study-site .ico { width: 18px; height: 18px; stroke-width: 2; }
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 40px 0 12px; }
 .facts > div { background: var(--ground-2); border-radius: 18px; padding: 20px; }
 .facts dt { font-size: 0.875rem; color: var(--muted); margin-bottom: 4px; }
@@ -564,3 +567,15 @@
   .lost { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; }
   .lost .spot { order: -1; max-width: 220px; justify-self: start; }
 }
+
+/* Pay and people to talk to */
+.pay { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.pay-range { display: block; color: var(--muted); font-weight: 400; font-size: 0.9375rem; }
+.talk-row { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 18px 12px; }
+.talk-hint { margin-top: 32px; }
+.talk-hint a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.centres { list-style: none; margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 32px; }
+.centres a { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 64px; padding-block: 8px; border-top: 1px solid var(--rule); color: var(--ink); }
+.centres span { color: var(--muted); font-size: 0.9375rem; }
+@media (hover: hover) and (pointer: fine) { .centres a:hover b { color: var(--accent); } }
+.talk h2 + p { margin-top: 8px; }

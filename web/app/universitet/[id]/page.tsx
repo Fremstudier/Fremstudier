@@ -10,6 +10,8 @@ import type { Scene } from "@/components/StudyFilm";
 import type { CityKey } from "@/components/FilmArt";
 import { CampusPhoto } from "@/components/CampusPhoto";
 import { CityFacts } from "@/components/CityFacts";
+import { RentInfo } from "@/components/RentInfo";
+import { rentHint, rentOf } from "@/lib/rent";
 import { PROFILES } from "@/lib/profiles";
 import { sportSchoolOf } from "@/lib/sport";
 
@@ -36,6 +38,7 @@ export default async function UniversityPage({ params }: PageProps<"/universitet
   const about = SCHOOL_FACTS[u.id];
   const city = CITIES[u.id];
   const campuses = campusesOf(u.id);
+  const { rents, missing } = norway ? rentOf(u.city, campuses) : { rents: [], missing: [] };
   const fields = [...new Set(studies.map((s) => s.field))];
   const nums = norway ? schoolNumbers(u.id) : null;
   const profile = PROFILES[u.id];
@@ -112,6 +115,11 @@ export default async function UniversityPage({ params }: PageProps<"/universitet
         {city && (
           <Disclosure title={`Byen: ${city.name}`} hint={city.where}>
             <CityFacts city={city} />
+          </Disclosure>
+        )}
+        {rents.length > 0 && (
+          <Disclosure title="Hva koster det å bo?" hint={rentHint(rents[0])}>
+            <RentInfo school={u.id} rents={rents} missing={missing} />
           </Disclosure>
         )}
         {fields.map((f) => {

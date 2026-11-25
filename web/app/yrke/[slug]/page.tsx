@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CareerStudies } from "@/components/CareerStudies";
+import { PayInfo } from "@/components/PayInfo";
 import { StudyFilm, type Scene } from "@/components/StudyFilm";
 import { CAREERS, careerBySlug, leadsTo, totalYears } from "@/lib/careers";
 import { PROGRAMS, STUDY_ITEMS, uniById } from "@/lib/catalog";
 import { fmtGrade } from "@/lib/data";
 import { reqText } from "@/lib/requirements";
+import { fmtPayRange, payOf } from "@/lib/salary";
 
 export const instant = false;
 
@@ -35,6 +37,8 @@ export default async function CareerPage({ params }: PageProps<"/yrke/[slug]">) 
   const mainReq = [...reqs.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
   const need = reqText(mainReq);
   const total = totalYears(c);
+  const pay = payOf([c.slug]);
+  const medians = pay.map((r) => r.median);
   const related = CAREERS.filter((x) => x.slug !== c.slug && x.art === c.art && c.art).slice(0, 4);
   const firstSchool = studies[0] && uniById(studies[0].uni);
 
@@ -70,6 +74,7 @@ export default async function CareerPage({ params }: PageProps<"/yrke/[slug]">) 
         {total > 0 && <div><dt>Tid fra du begynner</dt><dd>{c.steps.some((s) => !s.years) ? `Minst ${years(total)}` : years(total)}</dd></div>}
         <div><dt>Studier som passer</dt><dd>{studies.length || "Annen vei"}</dd></div>
         {cuts.length > 0 ? <div><dt>Poenggrense 2026</dt><dd>{cuts.length > 1 ? `${fmtGrade(cuts[0])}–${fmtGrade(cuts[cuts.length - 1])}` : fmtGrade(cuts[0])}</dd></div> : open > 0 ? <div><dt>Poenggrense 2026</dt><dd>Alle kom inn</dd></div> : null}
+        {pay.length > 0 && <div><dt>Typisk månedslønn</dt><dd>{fmtPayRange(Math.min(...medians), Math.max(...medians))}</dd></div>}
       </dl>
 
       <section aria-labelledby="veien">
@@ -81,6 +86,13 @@ export default async function CareerPage({ params }: PageProps<"/yrke/[slug]">) 
         </ol>
         {c.other && <p className="muted route-other">{c.other}</p>}
       </section>
+
+      {pay.length > 0 && (
+        <section className="guide-section" aria-labelledby="lonn">
+          <h2 className="d3" id="lonn">Hva tjener du?</h2>
+          <PayInfo rows={pay} spread />
+        </section>
+      )}
 
       {items.length > 0 && (
         <section className="guide-section" aria-labelledby="studiene">

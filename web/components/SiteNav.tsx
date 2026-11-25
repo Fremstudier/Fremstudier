@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
+import { SiteMenu } from "./SiteMenu";
 
 const NAV = [
   { href: "/", label: "Forside" },
@@ -13,7 +14,7 @@ const NAV = [
   { href: "/lagret", label: "Lagret" },
 ];
 
-// Desktop only: the phone's tab bar holds five, and these two are in the footer there.
+// Desktop only: the phone's tab bar holds five, and these two are in the menu there.
 const NAV_WIDE = [...NAV, { href: "/forklart", label: "Forklart" }, { href: "/radgiver", label: "Rådgiver" }];
 
 function useIsCurrent() {
@@ -58,6 +59,7 @@ export function SiteHeader() {
             </li>
           ))}
         </ul>
+        <SiteMenu />
       </div>
     </header>
   );

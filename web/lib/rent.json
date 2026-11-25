@@ -1,0 +1,349 @@
+{
+ "year": 2025,
+ "updated": "2025-12-22",
+ "sizes": 2026,
+ "places": {
+  "Alta": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Asker": {
+   "low": 8000,
+   "high": 9700
+  },
+  "Bergen": {
+   "low": 8500,
+   "high": 9400
+  },
+  "Bodø": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Bø": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Drammen": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Elverum": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Fredrikstad": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Førde": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Geilo": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Gjøvik": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Gran": {
+   "low": 5600,
+   "high": 5600,
+   "like": "200 til 1 999"
+  },
+  "Grimstad": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Halden": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Hamar": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Hammerfest": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Harstad": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Haugesund": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Honningsvåg": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Horten": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Hønefoss": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Jessheim": {
+   "low": 8000,
+   "high": 9700
+  },
+  "Kautokeino": {
+   "low": 5600,
+   "high": 5600,
+   "like": "200 til 1 999"
+  },
+  "Kirkenes": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Kjeller": {
+   "low": 8000,
+   "high": 9700
+  },
+  "Kongsberg": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Kongsvinger": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Kristiansand": {
+   "low": 7700,
+   "high": 7700
+  },
+  "Kristiansund": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Leknes": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Levanger": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Lillehammer": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Lillestrøm": {
+   "low": 8000,
+   "high": 9700
+  },
+  "Melbu": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Mo i Rana": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Moelv": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Molde": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Mosjøen": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Måløy": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Namsos": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Narvik": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Nesna": {
+   "low": 5600,
+   "high": 5600,
+   "like": "200 til 1 999"
+  },
+  "Notodden": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Oppdal": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Orkanger": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Oslo": {
+   "low": 10300,
+   "high": 11900
+  },
+  "Porsgrunn": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Rena": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Røros": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Rørvik": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Sandvika": {
+   "low": 8000,
+   "high": 9700
+  },
+  "Skien": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Skjervøy": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Skjetten": {
+   "low": 8000,
+   "high": 9700
+  },
+  "Sogndal": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Stange": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Stavanger": {
+   "low": 8700,
+   "high": 8700
+  },
+  "Stavern": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Steinkjer": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Stjørdal": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Stokmarknes": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Støren": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Svolvær": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Tromsø": {
+   "low": 9500,
+   "high": 9500
+  },
+  "Trondheim": {
+   "low": 8700,
+   "high": 9300
+  },
+  "Tynset": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Tønsberg": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Volda": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Voss": {
+   "low": 6500,
+   "high": 6500,
+   "like": "2 000 til 19 999"
+  },
+  "Ålesund": {
+   "low": 7500,
+   "high": 7500,
+   "like": "20 000 eller flere"
+  },
+  "Ås": {
+   "low": 8000,
+   "high": 9700
+  }
+ }
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Quiz } from "@/components/Quiz";
 import { Spot } from "@/components/Spots";
 
@@ -16,6 +17,7 @@ export default function InspirasjonPage() {
         <Spot name="clouds" />
       </header>
       <Quiz />
+      <p className="talk-hint">Vil du snakke med en veileder også? <Link href="/hjelp">Se flere som kan hjelpe</Link></p>
     </div>
   );
 }

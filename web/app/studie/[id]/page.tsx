@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CityFacts } from "@/components/CityFacts";
+import { PayInfo } from "@/components/PayInfo";
+import { RentInfo } from "@/components/RentInfo";
+import { rentHint, rentOf } from "@/lib/rent";
+import { payOfStudy } from "@/lib/salary";
 import { ContactSchool } from "@/components/ContactSchool";
 import { Disclosure } from "@/components/Disclosure";
 import type { CityKey } from "@/components/FilmArt";
@@ -66,6 +70,9 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
   const learn = text?.learn ?? p.desc ?? subject?.hook;
   const general = !text?.learn && !p.desc && !!subject;
   const careers = p.careers ?? subject?.jobs;
+  // Norwegian pay says little about a degree from the USA, so it is shown for Norway only.
+  // Only jobs this very study leads to, not every job in the field.
+  const pay = norway ? payOfStudy(p) : [];
   const trend = cutoffTrend(p.hist);
   const req = reqText(p.reqCode);
   const test = p.reqCode && REQS[p.reqCode]?.group === "prove";
@@ -76,6 +83,8 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
   const cell = (n: number | null) => (n === null ? "Ikke oppgitt" : n === 0 ? "Alle kom inn" : fmtGrade(n));
   const lead = learn ?? `${p.deg} i ${p.field.toLowerCase()} ved ${u.name}, ${place}.`;
   const city = CITIES[u.id];
+  // Only where you have to live near the school: not for online studies or short gatherings.
+  const { rents, missing } = norway && p.loc && !p.online && !p.blended ? rentOf("", p.loc.split("/")) : { rents: [], missing: [] };
   const yrs = Math.round(p.yrs);
 
   const scenes: Scene[] = [
@@ -94,6 +103,12 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
     ...(city ? [{ visual: "weather" as const, kind: "stat" as const, title: `bor i ${city.name}`, value: city.population, unit: "innbyggere", text: city.facts[0] }] : []),
     { visual: "plane", kind: "text", title: "Slik søker du", text: norway ? `Gjennom Samordna opptak innen ${deadline}.` : `Direkte hos skolen innen ${deadline}.` },
   ];
+
+  // The school's own page, named for what it really is: some schools have one page
+  // for several studies, and some only a front page.
+  const site = p.url ? new URL(p.url) : null;
+  const siteLabel = !site ? "" : !norway || (site.pathname === "/" && !site.search) ? "Skolens nettside"
+    : PROGRAMS.some((x) => x.url === p.url && x.name !== p.name) ? "Skolens studiesider" : "Skolens side om studiet";
 
   return (
     <article className="wrap page study">
@@ -116,6 +131,13 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
 
       <header className="study-head">
         <h1 className="d1">{p.name}</h1>
+        {site && (
+          <a className="study-site" href={p.url} target="_blank" rel="noopener">
+            {siteLabel} <span className="study-host">{site.hostname.replace(/^www\d*\./, "")}</span>
+            <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16.5 7.5M9 7h8v8" /></svg>
+            <span className="sr-only">(åpnes i ny fane)</span>
+          </a>
+        )}
         <p className="sub"><Link href={`/universitet/${u.id}`}>{u.name}</Link>, {place} · {u.country}</p>
         <SaveButtons
           study={{ id: p.id, name: p.name, uniName: u.name }}
@@ -165,6 +187,7 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
               const job = careerByTitle(c);
               return <li key={c}>{job ? <Link href={`/yrke/${job.slug}`}>{c}</Link> : c}</li>;
             })}</ul>
+            {pay.length > 0 && (<><h3 className="sec-h">Hva tjener man?</h3><PayInfo rows={pay} /></>)}
             {!p.careers && <p className="small muted">Typiske yrker innen faget, skrevet av Frem. Noen krever mer utdanning enn dette studiet gir.</p>}
           </Disclosure>
         ) : null}
@@ -221,6 +244,11 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
           )}
           <LoanCalc initialCountry={u.country} initialYears={Math.min(5, Math.max(3, yrs))} />
         </Disclosure>
+        {rents.length > 0 && (
+          <Disclosure title="Hva koster det å bo?" hint={rentHint(rents[0])}>
+            <RentInfo school={u.id} rents={rents} missing={missing} />
+          </Disclosure>
+        )}
         {!fagskole && <Disclosure title="Rekker karakterene?" hint={norway ? "Sjekk deg mot kravene, krav for krav" : "Se hva skolen ser etter"}>
           <GradeCheck study={{ points: p.points, math: p.math, subjects: p.subjects, reqText: p.reqCode === "MATRS" ? undefined : req }} school={{ country: u.country, english: u.english }} />
         </Disclosure>}
