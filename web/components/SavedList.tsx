@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import posthog from "posthog-js";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { removeSaved, savedSnapshot, subscribeSaved } from "@/lib/saved";
 
@@ -27,7 +28,10 @@ export function CompareTable({ rows, onRemove }: { rows: CompareRow[]; onRemove:
               <th key={r.id} scope="col">
                 <Link href={`/studie/${r.id}`}>{r.name}</Link>
                 <span className="muted">{r.uniName}{r.place && !r.uniName.includes(r.place) ? `, ${r.place}` : ""}</span>
-                <button type="button" className="link-btn no-print" onClick={() => onRemove(r.id)}>Fjern</button>
+                <button type="button" className="link-btn no-print" onClick={() => {
+                  posthog.capture("study_comparison_removed", { study_id: r.id });
+                  onRemove(r.id);
+                }}>Fjern</button>
               </th>
             ))}
           </tr>

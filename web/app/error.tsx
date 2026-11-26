@@ -1,8 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import posthog from "posthog-js";
+import { useEffect } from "react";
 
-export default function ErrorPage({ reset }: { reset: () => void }) {
+export default function ErrorPage({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    posthog.captureException(error);
+  }, [error]);
   return (
     <div className="wrap" style={{ paddingBlock: "96px 140px", display: "flex", flexDirection: "column", gap: 24 }}>
       <h1 className="d1">Her gikk noe galt.</h1>
