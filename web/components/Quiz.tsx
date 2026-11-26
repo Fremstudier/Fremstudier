@@ -82,7 +82,6 @@ const QUESTIONS: Question[] = [
       { label: "Østlandet ellers", place: ["Østlandet", ["Østfold", "Buskerud", "Innlandet", "Vestfold", "Telemark"]] },
       { label: "Sørlandet", place: ["Sørlandet", ["Agder"]] }, { label: "Vestlandet", place: ["Vestlandet", ["Rogaland", "Vestland", "Møre og Romsdal"]] },
       { label: "Trøndelag", place: ["Trøndelag", ["Trøndelag"]] }, { label: "Nord-Norge", place: ["Nord-Norge", ["Nordland", "Troms", "Finnmark"]] },
-      { label: "USA", rule: ["abroad", "USA"] },
     ],
   },
 ];

@@ -17,7 +17,7 @@ export default function AboutPage() {
 
       <section className="guide-section" aria-labelledby="hva">
         <h2 className="d3" id="hva">Hva du finner her</h2>
-        <p>{PROGRAMS.length.toLocaleString("nb-NO")} studier ved {UNIVERSITIES.length} skoler i Norge og USA, med krav, poenggrenser og frister. Vi forklarer også veien til yrkene, hva Lånekassen dekker, og hvordan opptak fungerer. Frem er i pilotfase, så noe mangler fortsatt.</p>
+        <p>{PROGRAMS.length.toLocaleString("nb-NO")} studier ved {UNIVERSITIES.length} skoler i Norge, med krav, poenggrenser og frister. Vi forklarer også veien til yrkene, hva Lånekassen dekker, og hvordan opptak fungerer. Frem er i pilotfase, så noe mangler fortsatt.</p>
       </section>
 
       <section className="guide-section" aria-labelledby="regler">
@@ -38,7 +38,6 @@ export default function AboutPage() {
           <li>Fullføring, frafall og studenttall: <a href={DBH_SOURCE.url} target="_blank" rel="noopener">DBH</a>, under norsk lisens for offentlige data.</li>
           <li>Lån og stipend: <a href="https://lanekassen.no/" target="_blank" rel="noopener">Lånekassen</a>.</li>
           <li>Veien til yrkene: oppsummert fra <a href="https://utdanning.no/" target="_blank" rel="noopener">utdanning.no</a>.</li>
-          <li>USA: skolenes egne sider.</li>
         </ul>
         <p className="muted">Filmene og beskrivelsene av fag er laget av Frem. Der teksten er vår egen, står det på siden.</p>
       </section>

@@ -47,7 +47,7 @@ export default function Home() {
         <Hero3D />
         <div className="wrap hero-copy">
           <h1 className="d1">Finn ut hva du kan bli.</h1>
-          <p className="sub">Se hva du kan studere, hvor du kommer inn og hva det koster. Alle {NO_STUDIES.toLocaleString("nb-NO")} studiene i Samordna opptak, pluss noen i USA.</p>
+          <p className="sub">Se hva du kan studere, hvor du kommer inn og hva det koster. Alle {NO_STUDIES.toLocaleString("nb-NO")} studiene i Samordna opptak.</p>
           <Search id="hero-q" />
         </div>
       </section>

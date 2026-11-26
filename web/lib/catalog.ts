@@ -7,7 +7,7 @@ import { CAREERS, leadsTo } from "./careers";
 import { ALL_EDUCATIONS, educationOf } from "./educations";
 import { subjectOf } from "./subjects";
 import {
-  FIELDS, NO_CHECKED, NO_PILOT_SCHOOLS, SO_SEARCH, THEMES, US_PROGRAMS, US_UNIVERSITIES, firstPerPlace, inTheme,
+  FIELDS, NO_CHECKED, NO_PILOT_SCHOOLS, SO_SEARCH, THEMES, firstPerPlace, inTheme,
   type Country, type Field, type Program, type University,
 } from "./data";
 
@@ -56,8 +56,9 @@ const noStudies: Program[] = (so.studies as SoStudy[]).map((s) => ({
   blended: s.blended, isNew: s.isNew, gender: s.gender, quotas: s.quotas,
 }));
 
-export const UNIVERSITIES: University[] = [...noSchools, ...US_UNIVERSITIES];
-export const PROGRAMS: Program[] = [...noStudies, ...US_PROGRAMS];
+// Norway only. Studying in the USA has its own guide (/usa), with no school pages.
+export const UNIVERSITIES: University[] = noSchools;
+export const PROGRAMS: Program[] = noStudies;
 
 const uniMap = new Map(UNIVERSITIES.map((u) => [u.id, u]));
 const progMap = new Map(PROGRAMS.map((p) => [p.id, p]));

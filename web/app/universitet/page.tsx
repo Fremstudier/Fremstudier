@@ -7,7 +7,7 @@ import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = {
   title: "Universiteter og høyskoler | Frem",
-  description: "Alle universiteter og høyskoler i Samordna opptak, og utvalgte skoler i USA.",
+  description: "Alle universiteter, høyskoler og fagskoler i Samordna opptak.",
 };
 
 const count = (id: string) => PROGRAMS.filter((p) => p.uni === id).length;
@@ -15,7 +15,6 @@ const az = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.
 const groups = [
   { title: "Universiteter og høyskoler", schools: UNIVERSITIES.filter((u) => u.country === "Norge" && !u.kind).sort(az) },
   { title: "Fagskoler", schools: UNIVERSITIES.filter((u) => u.kind === "fagskole").sort(az) },
-  { title: "I USA", schools: UNIVERSITIES.filter((u) => u.country === "USA").sort(az) },
 ];
 
 export default function UniversitiesPage() {
@@ -23,7 +22,7 @@ export default function UniversitiesPage() {
     <div className="wrap page">
       <header className="page-head">
         <h1 className="d2">Skolene.</h1>
-        <p className="sub">{UNIVERSITIES.length} skoler i Norge og USA, sortert A–Å. Se også <Link href="/andre-veier">folkehøgskoler og skoler utenfor Samordna</Link>.</p>
+        <p className="sub">{UNIVERSITIES.length} skoler i Norge, sortert A–Å. Se også <Link href="/andre-veier">folkehøgskoler og skoler utenfor Samordna</Link>.</p>
         <Spot name="campus" />
       </header>
       {groups.map((g) => (

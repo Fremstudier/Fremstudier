@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-// Draws the flight path from Norway to the USA as the section scrolls into view.
+// Draws a flight path over the sea as the section scrolls into view.
 export function Journey({ svg }: { svg: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -16,7 +16,7 @@ export function Journey({ svg }: { svg: string }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
-    // Phones crop to the span between the two shores so both Norge and USA stay in view.
+    // Phones crop to the span between the two shores so both shores stay in view.
     const narrow = window.matchMedia("(max-width: 860px)");
     const svgs = [...box.querySelectorAll<SVGSVGElement>("svg")];
     const fit = () => {

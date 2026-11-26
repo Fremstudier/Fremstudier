@@ -17,7 +17,6 @@ import { CampusThumb } from "./CampusPhoto";
 import { GradeFields } from "./GradeFields";
 import { StateIcon } from "./StateIcon";
 
-const COUNTRIES: (Country | "")[] = ["", "Norge", "USA"];
 const DEGREES = ["Bachelor", "Årsstudium", "Master", "Profesjonsstudium", "Fagskole"];
 const PAGE = 30;
 
@@ -193,14 +192,6 @@ export function Explore({ fields, themes, cats }: {
       {showFilters && (
         <div className="filter-panel" id="filter-panel">
           <div className="filter-group">
-            <p className="filter-label">Land</p>
-            <div className="seg" role="group" aria-label="Land">
-              {COUNTRIES.map((c) => (
-                <button key={c || "alle"} type="button" aria-pressed={country === c} onClick={() => set("land", c)}>{c || "Alle"}</button>
-              ))}
-            </div>
-          </div>
-          <div className="filter-group">
             <label className="filter-label" htmlFor="place">Sted</label>
             <select className="input select" id="place" value={place} onChange={(e) => set("sted", e.target.value)}>
               <option value="">Hele landet</option>
@@ -250,7 +241,6 @@ export function Explore({ fields, themes, cats }: {
           {named && <li><button type="button" onClick={() => set("navn", "")}>{named} <span aria-hidden="true">×</span><span className="sr-only">, fjern</span></button></li>}
           {krav && <li><button type="button" onClick={() => set("krav", "")}>Krav {krav} <span aria-hidden="true">×</span><span className="sr-only">, fjern</span></button></li>}
           {theme && <li><button type="button" onClick={() => set("tema", "")}>{theme.title} <span aria-hidden="true">×</span><span className="sr-only">, fjern</span></button></li>}
-          {country && <li><button type="button" onClick={() => set("land", "")}>{country} <span aria-hidden="true">×</span><span className="sr-only">, fjern</span></button></li>}
           {school && <li><button type="button" onClick={() => set("skole", "")}>{items.find((s) => s.uni === school)?.uniName ?? school} <span aria-hidden="true">×</span><span className="sr-only">, fjern</span></button></li>}
           {degree && <li><button type="button" onClick={() => set("grad", "")}>{degree} <span aria-hidden="true">×</span><span className="sr-only">, fjern</span></button></li>}
           {field && <li><button type="button" onClick={() => set("fagomrade", "")}>{field} <span aria-hidden="true">×</span><span className="sr-only">, fjern</span></button></li>}

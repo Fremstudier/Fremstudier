@@ -10,7 +10,7 @@ const NAV = [
   { href: "/", label: "Forside" },
   { href: "/utforsk", label: "Utforsk" },
   { href: "/inspirasjon", label: "Inspirasjon" },
-  { href: "/idrett", label: "Idrett" },
+  { href: "/usa", label: "USA" },
   { href: "/lagret", label: "Lagret" },
 ];
 

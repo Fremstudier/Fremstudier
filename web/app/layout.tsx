@@ -18,7 +18,7 @@ const hanken = Hanken_Grotesk({
   subsets: ["latin"],
 });
 
-const DESCRIPTION = "Alle studier i Samordna opptak og utvalgte i USA. Se hvor du kommer inn, veien til yrket og hva Lånekassen dekker, alltid med kilde. Gratis for deg som elev.";
+const DESCRIPTION = "Alle studier i Samordna opptak. Se hvor du kommer inn, veien til yrket og hva Lånekassen dekker, alltid med kilde. Gratis for deg som elev.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

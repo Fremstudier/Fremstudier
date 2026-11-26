@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Disclosure } from "@/components/Disclosure";
 import { ACTIVE_FIELDS, SO_META, topCompletion, topSchools, topStudies, uniById } from "@/lib/catalog";
-import { DBH_SOURCE, LANEKASSEN_US_LIST, fmtGrade } from "@/lib/data";
+import { DBH_SOURCE, fmtGrade } from "@/lib/data";
 import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = {
   title: "De mest ettertraktede studiene | Frem",
-  description: "For deg med gode karakterer: studiene og skolene med høyest poenggrenser i Norge, og toppuniversiteter i USA.",
+  description: "For deg med gode karakterer: studiene og skolene med høyest poenggrenser i Norge.",
 };
 
 const schools = topSchools();
@@ -70,13 +70,7 @@ export default function ToppPage() {
           );
         })}
 
-        <Disclosure title="Toppuniversiteter i USA" hint={`${LANEKASSEN_US_LIST.names.length} skoler på Lånekassens liste`}>
-          <p>Ved disse amerikanske universitetene kan du få utvidet stipend til skolepenger fra Lånekassen i 2026–2027. Opptak skjer direkte hos skolen, uten fast snittgrense.</p>
-          <ul className="plain-list us-list">
-            {LANEKASSEN_US_LIST.names.map((n) => <li key={n}>{n}</li>)}
-          </ul>
-          <p className="small muted">Kilde: <a href={LANEKASSEN_US_LIST.source.url} target="_blank" rel="noopener">{LANEKASSEN_US_LIST.source.label}</a>. Frem har egne sider for UCLA, UT Austin og University of Washington foreløpig.</p>
-        </Disclosure>
+        <p className="small"><Link href="/usa">Vil du heller studere i USA? Se hvordan det fungerer, og universitetene Lånekassen gir ekstra stipend til</Link></p>
       </div>
     </div>
   );

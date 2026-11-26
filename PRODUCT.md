@@ -76,3 +76,4 @@ Money comes from those who want to reach students, never from students. Build fo
 
 ## Accessibility & Inclusion
 WCAG 2.1 AA, full keyboard navigation, touch targets at least 48px, `prefers-reduced-motion` respected. Users include minors and parents with varied digital confidence.
+- USA (2026-11-26): the three US schools and their nine studies are removed; Frem covers Norway only. Studying in the USA is one guide at `/usa` (how college works, applying, cost with Lånekassen, Lånekassen's list of top universities, sport, agents, EducationUSA). The old school and study URLs redirect there, and the nav item "Idrett" became "USA". The flight path on the front page stays, without place names.

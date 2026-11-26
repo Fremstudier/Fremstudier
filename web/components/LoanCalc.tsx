@@ -63,7 +63,7 @@ export function LoanCalc({ initialCountry = "Norge", initialYears = 3 }: { initi
           </p>
         ) : (
           <p>
-            Hos skolene i piloten {fmtUsd(usdLow)} til {fmtUsd(usdHigh)} i året. Lånekassen kan gi lån og stipend til skolepenger i tillegg til basislånet, og beløpet avhenger av skolen. Ved universiteter på Lånekassens liste kan du få utvidet stipend når skolepengene er over {fmtNok(L.extendedGrantThreshold)} ({L.year}).
+            Ved for eksempel UCLA, UT Austin og University of Washington {fmtUsd(usdLow)} til {fmtUsd(usdHigh)} i året for studenter fra utlandet. Lånekassen kan gi lån og stipend til skolepenger i tillegg til basislånet, og beløpet avhenger av skolen. Ved universiteter på Lånekassens liste kan du få utvidet stipend når skolepengene er over {fmtNok(L.extendedGrantThreshold)} ({L.year}).
           </p>
         )}
       </div>

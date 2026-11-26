@@ -88,7 +88,6 @@ const RULES: { say: string[]; rule: Rule; label: string }[] = [
   { say: ["fem år", "5 år", "lang utdanning", "master"], rule: "long", label: "lang utdanning" },
   { say: ["bachelor", "tre år", "3 år"], rule: "bachelor", label: "bachelor" },
   { say: ["hjemmefra", "på nett", "nettstudie", "nettbasert"], rule: "online", label: "på nett" },
-  { say: ["usa", "amerika", "college"], rule: "abroad", label: "USA" },
 ];
 
 const words = (s: string) => s.toLowerCase().split(/[^a-zæøå0-9-]+/).filter(Boolean);

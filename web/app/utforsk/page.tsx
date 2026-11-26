@@ -6,8 +6,8 @@ import { ACTIVE_FIELDS, ACTIVE_THEMES, EDU_CATS } from "@/lib/catalog";
 import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = {
-  title: "Utforsk studier i Norge og USA | Frem",
-  description: "Alle studier i Samordna opptak, pluss utvalgte studier i USA. Søk, filtrer og se hvor du kommer inn.",
+  title: "Utforsk studier | Frem",
+  description: "Alle studier i Samordna opptak. Søk, filtrer og se hvor du kommer inn.",
 };
 
 export default function UtforskPage() {

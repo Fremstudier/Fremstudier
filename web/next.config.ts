@@ -14,6 +14,13 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // The US school and study pages are gone; their links lead to the guide.
+  async redirects() {
+    return [
+      { source: "/universitet/:id(ucla|utexas|uw)", destination: "/usa", permanent: true },
+      { source: "/studie/:id((?:ucla|utexas|uw)-.*)", destination: "/usa", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
