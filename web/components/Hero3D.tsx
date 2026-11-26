@@ -16,8 +16,10 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
   const [loading, setLoading] = useState(false);
   const [stop, setStop] = useState<Stop | null>(null);
   const [place, setPlace] = useState({ i: 0, n: 0 });
+  const [muted, setMuted] = useState(false);
   const paused = useRef(false);
   const control = useRef<ReturnType<typeof import("./world3d").startWorld> | null>(null);
+  const voice = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -78,6 +80,20 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
     };
   }, [flying]);
 
+  // A voice reads each profession aloud (clips in public/lyd/yrker/<slug>.mp3).
+  // The tour only starts on a click, so the browser lets the sound play.
+  // A missing clip just stays silent.
+  useEffect(() => {
+    const audio = (voice.current ??= new Audio());
+    audio.pause();
+    if (!stop || muted) return;
+    audio.src = `/lyd/yrker/${stop.slug}.mp3`;
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+  }, [stop, muted]);
+
+  useEffect(() => () => voice.current?.pause(), []);
+
   const fly = async () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
     paused.current = false;
@@ -112,6 +128,7 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
       <div className="world-controls">
         {canFly && !flying && <button className="world-btn play" type="button" disabled={loading} onClick={fly}>{loading ? "Gjør klar …" : "Se ni av yrkene i arbeid"}</button>}
         {flying && place.i < place.n - 1 && <button className="world-btn" type="button" onClick={() => control.current?.next()}>Neste yrke</button>}
+        {flying && <button className="world-btn" type="button" aria-pressed={!muted} onClick={() => setMuted((m) => !m)}>{muted ? "Slå på lyd" : "Slå av lyd"}</button>}
         {flying && <button className="world-btn" type="button" onClick={() => control.current?.leave()}>Avslutt turen</button>}
       </div>
     </>
