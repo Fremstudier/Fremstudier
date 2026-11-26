@@ -10,8 +10,9 @@ const [usdLow, usdHigh] = [Math.min(...usd), Math.max(...usd)];
 
 // Shows what Lånekassen covers and how much can become a grant, using the
 // official rates for the current study year. Nothing is stored.
+// Tuition and the extra grant for studying in the USA only show on the USA page.
 export function LoanCalc({ initialCountry = "Norge", initialYears = 3 }: { initialCountry?: Country; initialYears?: number }) {
-  const [where, setWhere] = useState<Country>(initialCountry);
+  const where = initialCountry;
   const [years, setYears] = useState(initialYears);
 
   const perYearGrant = L.basicLoan * L.maxGrantShare;
@@ -21,13 +22,6 @@ export function LoanCalc({ initialCountry = "Norge", initialYears = 3 }: { initi
   return (
     <div className="loan">
       <div className="loan-controls">
-        <div className="seg" role="group" aria-label="Hvor vil du studere?">
-          {(["Norge", "USA"] as const).map((c) => (
-            <button key={c} type="button" aria-pressed={where === c} onClick={() => setWhere(c)}>
-              {c === "Norge" ? "I Norge" : "I USA"}
-            </button>
-          ))}
-        </div>
         <div className="seg" role="group" aria-label="Hvor mange år?">
           {YEARS.map((y) => (
             <button key={y} type="button" aria-pressed={years === y} onClick={() => setYears(y)}>
@@ -73,8 +67,9 @@ export function LoanCalc({ initialCountry = "Norge", initialYears = 3 }: { initi
       </p>
       <p className="small muted">
         Satser for {L.year} fra Lånekassen (<a href={L.sources.basicLoan} target="_blank" rel="noopener">basislån</a>,{" "}
-        <a href={L.sources.grant} target="_blank" rel="noopener">omgjøring til stipend</a>,{" "}
-        <a href={L.sources.abroad} target="_blank" rel="noopener">utvidet stipend</a>), kontrollert {L.checked}. Skolepengene kommer fra skolenes egne sider, kontrollert {L.checked}.
+        <a href={L.sources.grant} target="_blank" rel="noopener">omgjøring til stipend</a>
+        {where === "USA" && <>, <a href={L.sources.abroad} target="_blank" rel="noopener">utvidet stipend</a></>}), kontrollert {L.checked}.
+        {where === "USA" && ` Skolepengene kommer fra skolenes egne sider, kontrollert ${L.checked}.`}
       </p>
     </div>
   );

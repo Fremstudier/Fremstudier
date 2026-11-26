@@ -70,7 +70,7 @@ export default function ToppPage() {
           );
         })}
 
-        <p className="small"><Link href="/usa">Vil du heller studere i USA? Se hvordan det fungerer, og universitetene Lånekassen gir ekstra stipend til</Link></p>
+        <p className="small"><Link href="/usa">Vil du heller studere i USA? Se hvordan det fungerer</Link></p>
       </div>
     </div>
   );
