@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import posthog from "posthog-js";
 import { useEffect, useState } from "react";
 import type { LimitRow } from "./GradeHome";
 import { CompareTable, type CompareRow } from "./SavedList";
@@ -47,6 +48,7 @@ export function AdvisorList() {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
+      posthog.capture("advisor_list_shared", { study_count: ids.length });
       setCopied(true);
     } catch {
       setCopied(false);
@@ -64,7 +66,11 @@ export function AdvisorList() {
           <ul className="adv-hits">
             {hits.map((r) => (
               <li key={r[0]}>
-                <button type="button" disabled={ids.length >= MAX} onClick={() => { update([...ids, r[0]]); setQ(""); }}>
+                <button type="button" disabled={ids.length >= MAX} onClick={() => {
+                  posthog.capture("advisor_list_study_added", { study_id: r[0], study_count: ids.length + 1 });
+                  update([...ids, r[0]]);
+                  setQ("");
+                }}>
                   <b>{r[1]}</b><span className="muted">{r[2]}, {r[5]}</span>
                 </button>
               </li>
@@ -79,7 +85,10 @@ export function AdvisorList() {
           <p className="print-only print-title">Studier vi har snakket om</p>
           <CompareTable rows={shown} onRemove={(id) => update(ids.filter((x) => x !== id))} />
           <div className="adv-actions no-print">
-            <button className="btn" type="button" onClick={() => window.print()}>Skriv ut samtaleark</button>
+            <button className="btn" type="button" onClick={() => {
+              posthog.capture("advisor_list_printed", { study_count: ids.length });
+              window.print();
+            }}>Skriv ut samtaleark</button>
             <button className="btn alt" type="button" onClick={copy}>{copied ? "Lenken er kopiert" : "Kopier lenke til eleven"}</button>
           </div>
           <div className="print-only print-notes">

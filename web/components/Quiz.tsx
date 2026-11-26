@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import posthog from "posthog-js";
 import { useEffect, useState } from "react";
 import { fitOf, parseGrade, requirements } from "@/lib/data";
 import { setGrade, useGrade } from "@/lib/grade";
@@ -167,7 +168,16 @@ export function Quiz() {
     return () => { live = false; };
   }, []);
 
-  const go = (n: number) => { setInspire({ step: n }); window.scrollTo({ top: 0 }); };
+  const go = (n: number) => {
+    if (n === QUESTIONS.length + 1) {
+      posthog.capture("inspiration_quiz_completed", {
+        answered_question_count: Object.values(state.picks).filter((answers) => answers.length > 0).length,
+        has_free_text: Boolean(state.text.trim() || Object.values(state.others).some((answer) => answer.trim()) || state.more.length),
+      });
+    }
+    setInspire({ step: n });
+    window.scrollTo({ top: 0 });
+  };
   const total = QUESTIONS.length + 1;
 
   if (step === -1) {
