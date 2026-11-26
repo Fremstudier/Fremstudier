@@ -15,6 +15,7 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
   const [flying, setFlying] = useState(false);
   const [loading, setLoading] = useState(false);
   const [stop, setStop] = useState<Stop | null>(null);
+  const [place, setPlace] = useState({ i: 0, n: 0 });
   const paused = useRef(false);
   const control = useRef<ReturnType<typeof import("./world3d").startWorld> | null>(null);
 
@@ -35,8 +36,9 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
         paused,
         still,
         small: window.matchMedia("(max-width: 760px)").matches,
-        onStop: (s, done) => {
+        onStop: (s, done, i = 0, n = 0) => {
           setStop(s);
+          if (n) setPlace({ i, n });
           if (done) setFlying(false);
         },
         onReady: () => {
@@ -63,6 +65,7 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
     const end = () => control.current?.leave();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") end();
+      if (e.key === "ArrowRight") control.current?.next();
     };
     const onScroll = () => {
       if (window.scrollY > 60) end();
@@ -87,8 +90,19 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
   return (
     <>
       <canvas ref={ref} className="world" data-world={world} data-ready={ready} aria-hidden="true" />
+      {flying && <div className="tour-shade" aria-hidden="true" />}
+      {flying && place.n > 0 && (
+        <ol className="tour-steps" aria-label="Yrkene på turen">
+          {Array.from({ length: place.n }, (_, k) => (
+            <li key={k} data-state={k < place.i ? "done" : k === place.i ? "now" : undefined}>
+              <button type="button" aria-label={`Gå til yrke ${k + 1}`} aria-current={k === place.i ? "step" : undefined} onClick={() => control.current?.goTo(k)} />
+            </li>
+          ))}
+        </ol>
+      )}
       {stop && (
         <div className="tour-card" key={stop.slug}>
+          <p className="tour-count">{place.i + 1} av {place.n}</p>
           <h2>{stop.title}</h2>
           <p>{stop.text}</p>
           <Link href={`/yrke/${stop.slug}`}>Se veien dit</Link>
@@ -96,7 +110,8 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
       )}
       <p className="sr-only" aria-live="polite">{stop ? `${stop.title}. ${stop.text}` : ""}</p>
       <div className="world-controls">
-        {canFly && !flying && <button className="world-btn play" type="button" disabled={loading} onClick={fly}>{loading ? "Gjør klar turen …" : "En tur gjennom yrkene"}</button>}
+        {canFly && !flying && <button className="world-btn play" type="button" disabled={loading} onClick={fly}>{loading ? "Gjør klar …" : "Se ni av yrkene i arbeid"}</button>}
+        {flying && place.i < place.n - 1 && <button className="world-btn" type="button" onClick={() => control.current?.next()}>Neste yrke</button>}
         {flying && <button className="world-btn" type="button" onClick={() => control.current?.leave()}>Avslutt turen</button>}
       </div>
     </>

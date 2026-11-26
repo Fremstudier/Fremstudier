@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CityFacts } from "@/components/CityFacts";
 import { PayInfo } from "@/components/PayInfo";
+import { StudyWeek } from "@/components/StudyWeek";
 import { RentInfo } from "@/components/RentInfo";
 import { rentHint, rentOf } from "@/lib/rent";
 import { payOfStudy } from "@/lib/salary";
+import { weekOf } from "@/lib/barometer";
 import { ContactSchool } from "@/components/ContactSchool";
 import { Disclosure } from "@/components/Disclosure";
 import type { CityKey } from "@/components/FilmArt";
@@ -70,6 +72,7 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
   const learn = text?.learn ?? p.desc ?? subject?.hook;
   const general = !text?.learn && !p.desc && !!subject;
   const careers = p.careers ?? subject?.jobs;
+  const week = weekOf(p.id);
   // Norwegian pay says little about a degree from the USA, so it is shown for Norway only.
   // Only jobs this very study leads to, not every job in the field.
   const pay = norway ? payOfStudy(p) : [];
@@ -181,6 +184,11 @@ export default async function StudyPage({ params }: PageProps<"/studie/[id]">) {
             {p.url && <a href={p.url} target="_blank" rel="noopener">Les mer hos {u.name}</a>}
           </p>
         </Disclosure>
+        {week && (
+          <Disclosure title="Slik er studiehverdagen" hint={`Rundt ${Math.round(week.class + week.self)} timer i uka, ifølge studentene`}>
+            <StudyWeek week={week} />
+          </Disclosure>
+        )}
         {careers?.length ? (
           <Disclosure title="Hva kan du bli?" hint={careers.slice(0, 2).join(", ") + " og mer"}>
             <ul className="pills">{careers.map((c) => {

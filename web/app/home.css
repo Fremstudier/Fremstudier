@@ -43,6 +43,18 @@
 .tour-card p { margin-top: 4px; font-size: 1rem; line-height: 1.35; color: #4D4A3E; }
 .tour-card a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: #9F3F06; }
 @keyframes card-in { from { opacity: 0; transform: translateY(12px); } }
+.tour-card { box-shadow: 0 10px 30px rgba(31, 27, 23, 0.14); }
+.tour-card h2 { margin-top: 2px; }
+.tour-count { margin: 0 !important; font-size: 0.8125rem !important; font-weight: 600; letter-spacing: 0.04em; color: #8A5A3C !important; }
+/* A soft frame while flying: the edges fall back, the stop stays clear */
+.tour-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 58% 46%, transparent 52%, rgba(31, 27, 23, 0.22) 100%); animation: shade-in 900ms ease both; }
+@keyframes shade-in { from { opacity: 0; } }
+.tour-steps { position: absolute; z-index: 3; top: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.tour-steps button { position: relative; display: block; width: 22px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: rgba(255, 253, 248, 0.45); cursor: pointer; transition: background-color 400ms ease, width 400ms var(--ease-out); }
+.tour-steps button::after { content: ""; position: absolute; inset: -20px -3px; }
+.tour-steps li[data-state="done"] button { background: rgba(255, 253, 248, 0.85); }
+.tour-steps li[data-state="now"] button { width: 36px; background: #FFFDF8; }
+@media (prefers-reduced-motion: reduce) { .tour-shade, .tour-card { animation: none; } .tour-steps button { transition: none; } }
 @media (max-width: 860px) {
   .world-controls { top: min(calc(100svh - 214px), calc(100% - 60px)); }
   .hero[data-flying] { height: calc(100svh - 168px); }

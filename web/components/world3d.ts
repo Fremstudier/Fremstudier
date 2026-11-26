@@ -9,6 +9,7 @@ import { CAST, TOURS, WORLDS, type Cast, type Stop, type WorldName } from "./wor
 export type { Stop, WorldName };
 
 const FIGURE = 0.0017;
+const DESK_ARMS = 0.75;
 
 const LIGHT: Record<Mood, { sun: number; power: number; at: [number, number, number]; sky: number; ground: number; fill: number; exposure: number; glow: number }> = {
   kveld: { sun: 0xffc98f, power: 4.2, at: [-20, 12, 13], sky: 0xdfe7ea, ground: 0x6d6a58, fill: 1.15, exposure: 0.96, glow: 0.9 },
@@ -62,7 +63,7 @@ function dress(figure: T.Object3D, c: Cast) {
     m.frustumCulled = false;
     const part = /Shirt/.test(m.name) ? "shirt" : /Pants/.test(m.name) ? "pants" : /Helmet/.test(m.name) ? "helmet" : /Vest/.test(m.name) ? "vest" : /Hair/.test(m.name) ? "hair" : /Body/.test(m.name) ? "body" : "other";
     if (part === "helmet") m.visible = c.hat === "hard";
-    if (part === "hair") m.visible = !c.hat;
+    if (part === "hair") m.visible = !c.hat || c.hat === "hair";
     const look = (m.material as T.MeshStandardMaterial).clone();
     // The body is open under the vest, so it stays on and becomes part of the shirt.
     if (part === "shirt" || part === "pants" || (part === "vest" && !c.vest)) {
@@ -106,6 +107,11 @@ function dress(figure: T.Object3D, c: Cast) {
     add(crown, new T.CylinderGeometry(11.7, 11.8, 2.6, 18), hex, [0, 9.8, -0.4]);
     add(crown, new T.BoxGeometry(14.5, 0.9, 9.5), 0x1f1f1f, [0, 9.2, 12], [0.2, 0, 0]);
   }
+  if (c.hat === "hair") {
+    // Short hair: close to the skull, a little fuller at the crown, the nape left low.
+    add(crown, new T.SphereGeometry(11.9, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.6).scale(1, 1.05, 1.04), hex, [0, 7.4, -0.9]);
+    add(crown, new T.SphereGeometry(11.4, 16, 8, Math.PI * 0.75, Math.PI * 1.5, Math.PI * 0.45, Math.PI * 0.25), hex, [0, 6.4, -1.4]);
+  }
   if (c.hat === "beanie") {
     add(crown, new T.SphereGeometry(12, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.56), hex, [0, 8, -0.4]);
     add(crown, new T.CylinderGeometry(12.3, 12.3, 4, 18), hex, [0, 8.2, -0.4]);
@@ -132,7 +138,7 @@ function dress(figure: T.Object3D, c: Cast) {
   if (c.tool === "clipboard") add(hand, new T.BoxGeometry(20, 26, 1.4), 0xf1ede2, [0, 12, 5], [0.5, 0, 0.2]);
 }
 
-export type WorldOptions = { canvas: HTMLCanvasElement; host: HTMLElement; world: WorldName; still: boolean; small: boolean; onReady: () => void; keep?: boolean; paused?: { current: boolean }; onStop?: (stop: Stop | null, done: boolean) => void };
+export type WorldOptions = { canvas: HTMLCanvasElement; host: HTMLElement; world: WorldName; still: boolean; small: boolean; onReady: () => void; keep?: boolean; paused?: { current: boolean }; onStop?: (stop: Stop | null, done: boolean, index?: number, count?: number) => void };
 
 export function startWorld({ canvas, host, world: name, still, small, onReady, keep = false, paused, onStop }: WorldOptions) {
   const { plan, build } = WORLDS[name];
@@ -227,17 +233,73 @@ export function startWorld({ canvas, host, world: name, still, small, onReady, k
 
   // The flight: the camera follows a curve through the stops, and hands back softly.
   const stops = TOURS[name] ?? [];
-  const MOVE = 2.6;
-  const HOLD = 2.8;
-  let tour: { path: T.CatmullRomCurve3; looks: T.CatmullRomCurve3; time: number; shown: number; focused: number; index: number[] } | null = null;
-  let landing: { pos: T.Vector3; look: T.Vector3; time: number } | null = null;
+  // Each leg is flown like a drone shot: up and over what is in the way, slowing into
+  // the stop, then a slow drift while the card is read. Legs are built when they begin,
+  // from wherever the camera is, so nothing ever jumps.
+  const HOLD = 3.6;
+  type Leg = { at: (u: number, out: T.Vector3) => T.Vector3; lut: number[]; move: number; look0: T.Vector3; look1: T.Vector3; pos1: T.Vector3 };
+  let tour: { i: number; local: number; leg: Leg | null; shown: number; focused: number } | null = null;
+  let landing: { pos: T.Vector3; look: T.Vector3; fov: number; time: number } | null = null;
+  let frameShift = 0;
+  const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const smooth01 = (a: number, b: number, x: number) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+  // Equal steps along the curve, so the speed follows the easing and nothing else.
+  const lengthTable = (at: Leg["at"]) => {
+    const pts = Array.from({ length: 65 }, (_, k) => at(k / 64, new T.Vector3()));
+    const acc = [0];
+    for (let k = 1; k < pts.length; k++) acc.push(acc[k - 1] + pts[k].distanceTo(pts[k - 1]));
+    return acc.map((d) => d / acc[acc.length - 1]);
+  };
+  const byLength = (lut: number[], s: number) => {
+    let k = 1;
+    while (k < lut.length - 1 && lut[k] < s) k++;
+    const f = (s - lut[k - 1]) / Math.max(1e-6, lut[k] - lut[k - 1]);
+    return (k - 1 + Math.min(1, Math.max(0, f))) / (lut.length - 1);
+  };
+  const buildLeg = (i: number): Leg => {
+    const s = stops[i];
+    const p0 = camera.position.clone();
+    const p1 = new T.Vector3(...lift(s.from, s));
+    const look1 = new T.Vector3(...lift(s.look, s));
+    let at: Leg["at"];
+    if (s.via) {
+      // Into a building: always towards the door from outside, then through it, whichever stop came before.
+      const via = new T.Vector3(...s.via);
+      const out = via.clone().sub(p1).setY(0).normalize();
+      const porch = via.clone().addScaledVector(out, 1.1);
+      porch.y = Math.max(via.y + 0.5, h(porch.x, porch.z) + 0.6);
+      const far = p0.distanceTo(porch) > 1.5;
+      const curve = new T.CatmullRomCurve3(far ? [p0, porch, via, p1] : [p0, via, p1], false, "centripetal");
+      at = (u, out) => curve.getPoint(u, out);
+    } else {
+      // Over the land: as high as the ground under the line needs, and a little more for long legs.
+      const flat = Math.hypot(p1.x - p0.x, p1.z - p0.z);
+      let ground = -Infinity;
+      for (let k = 0; k <= 16; k++) {
+        const x = p0.x + ((p1.x - p0.x) * k) / 16;
+        const z = p0.z + ((p1.z - p0.z) * k) / 16;
+        ground = Math.max(ground, h(x, z));
+      }
+      // Clear of roofs and treetops as well as the ground itself.
+      const top = Math.max(ground + Math.min(3.8, 1.3 + flat * 0.26), Math.max(p0.y, p1.y) + Math.min(2.8, 0.5 + flat * 0.18));
+      const c1 = p0.clone().lerp(p1, 0.22).setY(top);
+      const c2 = p0.clone().lerp(p1, 0.8).setY(Math.max(top * 0.7 + p1.y * 0.3, p1.y + 0.25));
+      const curve = new T.CubicBezierCurve3(p0, c1, c2, p1);
+      at = (u, out) => curve.getPoint(u, out);
+    }
+    const dist = p0.distanceTo(p1);
+    return { at, lut: lengthTable(at), move: Math.min(5.2, Math.max(2.8, 2 + dist * 0.3)), look0: lookNow.clone(), look1, pos1: p1 };
+  };
+  const toward = new T.Vector3();
   const lookNow = new T.Vector3(0, 4.4, 0);
   const lerpZoom = (fov: number, near: number) => {
-    if (camera.fov === fov && camera.near === near) return;
+    if (Math.abs(camera.fov - fov) < 0.01 && camera.near === near) return;
     camera.fov = fov;
     camera.near = near;
     camera.updateProjectionMatrix();
   };
+  // Distance haze while flying low, so the land behind a stop falls back.
+  const haze = new T.Fog(mood.sky, 6, 40);
   const lift = (v: [number, number, number], s: Stop): [number, number, number] => (s.ground ? [v[0], v[1] + h(v[0], v[2]), v[2]] : v);
   // Shadows: tighter around the stop in view, so they stay sharp up close.
   const focus = (at: T.Vector3 | null, reach: number) => {
@@ -293,6 +355,7 @@ export function startWorld({ canvas, host, world: name, still, small, onReady, k
       return lift;
     };
     for (const c of cast) {
+      if (small && c.wide) continue;
       const figure = clone(gltf.scene);
       figure.scale.setScalar(FIGURE);
       // Feet on the ground, wherever the ground happens to be at that spot.
@@ -306,6 +369,22 @@ export function startWorld({ canvas, host, world: name, still, small, onReady, k
       dress(figure, c);
       home.add(figure);
       if (!clip) continue;
+      if (c.desk) {
+        // After each frame of the clip, both arms turn down from the shoulder onto the desk.
+        // The seated clip leans back as in a car: here the back comes forward over the desk too.
+        const axis = new T.Vector3(Math.cos(figure.rotation.y), 0, -Math.sin(figure.rotation.y));
+        const joints = ([["mixamorig1Spine", 0.32], ["mixamorig1Neck", 0.2], ["mixamorig1LeftArm", DESK_ARMS], ["mixamorig1RightArm", DESK_ARMS]] as const)
+          .flatMap(([n, a]) => { const o = figure.getObjectByName(n); return o ? [{ o, turn: new T.Quaternion().setFromAxisAngle(axis, a) }] : []; });
+        const parent = new T.Quaternion();
+        const local = new T.Quaternion();
+        life.push(() => {
+          for (const { o, turn } of joints) {
+            o.parent?.getWorldQuaternion(parent);
+            local.copy(parent).invert().multiply(turn).multiply(parent);
+            o.quaternion.premultiply(local);
+          }
+        });
+      }
       const mixer = new T.AnimationMixer(figure);
       const action = mixer.clipAction(clip);
       action.timeScale = c.speed ?? 1;
@@ -331,35 +410,31 @@ export function startWorld({ canvas, host, world: name, still, small, onReady, k
     if (!stops.length) return;
     if (paused) paused.current = false;
     landing = null;
-    const spots = [camera.position.clone()];
-    const aims = [lookNow.clone()];
-    const index: number[] = [];
-    for (const s of stops) {
-      const look = new T.Vector3(...lift(s.look, s));
-      if (s.via) {
-        spots.push(new T.Vector3(...s.via));
-        aims.push(look.clone());
-      }
-      spots.push(new T.Vector3(...lift(s.from, s)));
-      aims.push(look);
-      index.push(spots.length - 1);
-    }
     sharpen(true);
-    tour = {
-      path: new T.CatmullRomCurve3(spots, false, "catmullrom", 0.35),
-      looks: new T.CatmullRomCurve3(aims, false, "catmullrom", 0.35),
-      time: 0,
-      shown: -1,
-      focused: -1,
-      index,
-    };
+    tour = { i: 0, local: 0, leg: null, shown: -1, focused: -1 };
+    scene.fog = haze;
     wake();
+  };
+  // Straight on to a stop, from wherever the camera is.
+  const goTo = (i: number) => {
+    if (!tour || i < 0 || i >= stops.length) return;
+    tour.i = i;
+    tour.local = 0;
+    tour.leg = null;
+    tour.shown = -1;
+    wake();
+  };
+  const next = () => {
+    if (!tour) return;
+    if (tour.i >= stops.length - 1) return leave();
+    goTo(tour.i + 1);
   };
   const leave = () => {
     if (!tour) return;
     tour = null;
-    landing = { pos: camera.position.clone(), look: lookNow.clone(), time: 0 };
+    landing = { pos: camera.position.clone(), look: lookNow.clone(), fov: camera.fov, time: 0 };
     lamp.intensity = 0;
+    scene.fog = null;
     canvas.style.opacity = "";
     sharpen(false);
     focus(null, 16);
@@ -403,70 +478,91 @@ export function startWorld({ canvas, host, world: name, still, small, onReady, k
     const step = Math.max(0, t - lastT);
     lastT = t;
     if (tour) {
-      tour.time += step;
-      const seg = MOVE + HOLD;
-      const i = Math.floor(tour.time / seg);
-      if (i >= stops.length) {
-        leave();
-      } else {
-        const local = tour.time - i * seg;
-        const x = Math.min(1, local / MOVE);
-        const s = x * x * (3 - 2 * x);
-        const end = tour.index[i];
-        const begin = i ? tour.index[i - 1] : 0;
-        const u = (begin + (end - begin) * s) / (tour.path.points.length - 1);
-        tour.path.getPoint(u, camera.position);
-        // A little lift between stops, so the flight clears what is in the way.
-        if (!stops[i].via) camera.position.y += Math.sin(x * Math.PI) * 1.9;
-        // Never below the ground, wherever the curve goes.
-        const leaving = i > 0 && stops[i - 1].dive && x < 0.34;
-        if (!leaving && (!stops[i].inside || x < 0.45)) camera.position.y = Math.max(camera.position.y, h(camera.position.x, camera.position.z) + 0.42);
-        // A soft dissolve through the door of a room built below ground.
-        let seen = 1;
-        if (stops[i].dive) seen = x < 0.3 ? 1 : x < 0.42 ? 1 - (x - 0.3) / 0.12 : x < 0.66 ? 0 : x < 0.8 ? (x - 0.66) / 0.14 : 1;
-        if (leaving || (i > 0 && stops[i - 1].dive && x < 0.46)) seen = x < 0.1 ? 1 - x / 0.1 : x < 0.34 ? 0 : (x - 0.34) / 0.12;
-        canvas.style.opacity = seen.toFixed(2);
-        tour.looks.getPoint(u, lookNow);
-        camera.lookAt(lookNow);
-        lerpZoom(stops[i].inside && x > 0.7 ? 58 : camera.aspect < 1 ? 50 : 34, 0.06);
-        const [vw, vh] = [host.clientWidth, host.clientHeight];
-        if (camera.aspect > 1) camera.setViewOffset(vw, vh, -vw * 0.13, 0, vw, vh);
-        else camera.setViewOffset(vw, vh, 0, vh * 0.15, vw, vh);
-        if (tour.focused !== i) {
-          tour.focused = i;
-          focus(new T.Vector3(...lift(stops[i].look, stops[i])), 9);
-        }
-        // The rooms have their own warm light, which follows the camera in.
-        lamp.intensity = stops[i].inside ? Math.max(0, x * 3 - 1.4) * 1.1 : 0;
-        lamp.position.copy(camera.position);
-        const stageLight = stops[i].light;
-        if (stageLight !== undefined) {
-          lamp.color.setHex(stageLight);
-          lamp.intensity = x * (stops[i].dive ? 1.7 : 3);
-          lamp.position.set(lookNow.x, lookNow.y + (stops[i].dive ? 0.42 : 0.9), lookNow.z + (stops[i].dive ? 0.3 : 0.6));
-        } else if (stops[i].inside) lamp.color.setHex(0xffe3bd);
-        if (x > 0.72 && tour.shown !== i) {
-          tour.shown = i;
-          onStop?.(stops[i], false);
-        } else if (x < 0.1 && tour.shown === i - 1 && i > 0 && local > 0.2) {
-          onStop?.(null, false);
-        }
+      if (!tour.leg) tour.leg = buildLeg(tour.i);
+      tour.local += step;
+      if (tour.local >= tour.leg.move + HOLD) next();
+      if (tour && !tour.leg) tour.leg = buildLeg(tour.i);
+    }
+    if (tour && tour.leg) {
+      const leg = tour.leg;
+      const i = tour.i;
+      const x = Math.min(1, tour.local / leg.move);
+      const hold = Math.min(1, Math.max(0, tour.local - leg.move) / HOLD);
+      leg.at(byLength(leg.lut, ease(x)), camera.position);
+      // While the card is read: a slow push in and a few degrees round the subject.
+      if (hold > 0) {
+        const e = smooth01(0, 1, hold);
+        toward.subVectors(camera.position, leg.look1);
+        toward.applyAxisAngle(T.Object3D.DEFAULT_UP, e * 0.07).multiplyScalar(1 - e * 0.06);
+        camera.position.copy(leg.look1).add(toward);
+      }
+      const stop = stops[i];
+      const leaving = i > 0 && stops[i - 1].dive && x < 0.34;
+      if (!leaving && (!stop.inside || x < 0.45)) camera.position.y = Math.max(camera.position.y, h(camera.position.x, camera.position.z) + 0.42);
+      // A soft dissolve through the door of a room built below ground.
+      let seen = 1;
+      if (stop.dive) seen = x < 0.3 ? 1 : x < 0.42 ? 1 - (x - 0.3) / 0.12 : x < 0.66 ? 0 : x < 0.8 ? (x - 0.66) / 0.14 : 1;
+      if (leaving || (i > 0 && stops[i - 1].dive && x < 0.46)) seen = x < 0.1 ? 1 - x / 0.1 : x < 0.34 ? 0 : (x - 0.34) / 0.12;
+      canvas.style.opacity = seen.toFixed(2);
+      // The eyes turn a little before the body arrives, and settle without a snap.
+      const lookTo = toward.copy(leg.look0).lerp(leg.look1, smooth01(0.05, 0.8, x));
+      lookNow.lerp(lookTo, 1 - Math.exp(-step * (x < 1 ? 7 : 12)));
+      camera.lookAt(lookNow);
+      const fov = stop.inside && x > 0.62 ? 58 : camera.aspect < 1 ? 50 : 34;
+      lerpZoom(camera.fov + (fov - camera.fov) * (1 - Math.exp(-step * 3)), 0.06);
+      frameShift += (1 - frameShift) * (1 - Math.exp(-step * 2.2));
+      const [vw, vh] = [host.clientWidth, host.clientHeight];
+      if (camera.aspect > 1) camera.setViewOffset(vw, vh, -vw * 0.13 * frameShift, 0, vw, vh);
+      else camera.setViewOffset(vw, vh, 0, vh * 0.15 * frameShift, vw, vh);
+      // The haze starts beyond what is being looked at, so it only ever softens what is behind.
+      const reach = camera.position.distanceTo(lookNow);
+      haze.near = reach + 4;
+      haze.far = reach * 3 + 30;
+      if (tour.focused !== i) {
+        tour.focused = i;
+        focus(leg.look1, 9);
+      }
+      // The rooms have their own warm light, which follows the camera in.
+      lamp.intensity = stop.inside ? Math.max(0, x * 3 - 1.4) * 1.1 : 0;
+      lamp.position.copy(camera.position);
+      const stageLight = stop.light;
+      if (stageLight !== undefined) {
+        lamp.color.setHex(stageLight);
+        lamp.intensity = x * (stop.dive ? 1.7 : 3);
+        lamp.position.set(lookNow.x, lookNow.y + (stop.dive ? 0.42 : 0.9), lookNow.z + (stop.dive ? 0.3 : 0.6));
+      } else if (stop.inside) lamp.color.setHex(0xffe3bd);
+      if (x > 0.8 && tour.shown !== i) {
+        tour.shown = i;
+        onStop?.(stop, false, i, stops.length);
+      } else if (x < 0.5 && tour.shown !== i && tour.shown !== -2) {
+        tour.shown = -2;
+        onStop?.(null, false, i, stops.length);
       }
     }
     if (!tour) {
-      if (camera.view?.enabled) camera.clearViewOffset();
-      lerpZoom(20, 24);
+      frameShift += (0 - frameShift) * (1 - Math.exp(-step * 2.5));
+      if (frameShift < 0.002 && camera.view?.enabled) camera.clearViewOffset();
+      else if (camera.view?.enabled) {
+        const [vw, vh] = [host.clientWidth, host.clientHeight];
+        if (camera.aspect > 1) camera.setViewOffset(vw, vh, -vw * 0.13 * frameShift, 0, vw, vh);
+        else camera.setViewOffset(vw, vh, 0, vh * 0.15 * frameShift, vw, vh);
+      }
+      if (!landing) lerpZoom(20, 24);
       const dist = 76 * Math.max(1, 1.02 / camera.aspect) * (shot ? 0.92 : 1);
       const turn = -0.2 + Math.sin(t * 0.08) * 0.13 + now.spin + now.scroll * 0.9 + now.x * 0.08;
       const up = 20 - now.y * 2 + now.scroll * 8 + Math.sin(t * 0.4) * 0.12;
       camera.position.set(Math.sin(-turn) * dist + Math.cos(turn) * now.x * 2.4, up, Math.cos(turn) * dist);
       lookNow.set(0, shot ? 1.2 : (camera.aspect < 1 ? 11 : 4.4) + now.scroll * 5, 0);
       if (landing) {
+        // Back out to the whole world: rising first, the lens widening with it.
         landing.time += step;
-        const x = Math.min(1, landing.time / 2);
-        const e = x * x * (3 - 2 * x);
+        const x = Math.min(1, landing.time / 2.6);
+        const e = ease(x);
+        const rise = Math.sin(x * Math.PI) * 3;
         camera.position.lerpVectors(landing.pos, camera.position, e);
-        lookNow.lerpVectors(landing.look, lookNow, e);
+        camera.position.y += rise;
+        lookNow.lerpVectors(landing.look, lookNow, smooth01(0, 0.9, x));
+        lerpZoom(landing.fov + (20 - landing.fov) * e, x >= 1 ? 24 : 0.06);
         if (x >= 1) landing = null;
       }
       camera.lookAt(lookNow);
@@ -550,5 +646,5 @@ export function startWorld({ canvas, host, world: name, still, small, onReady, k
     });
     renderer.dispose();
   };
-  return { stop, wake, play, leave, canFly: stops.length > 0 };
+  return { stop, wake, play, leave, next, goTo, canFly: stops.length > 0 };
 }

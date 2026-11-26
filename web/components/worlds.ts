@@ -287,6 +287,120 @@ const onTrack = (d: number) => inBuilding(-6.1, -2.8, 0.4, ...laneAt(d));
 const WARD = { x: 5, y: -2.62, z: -1.2, ry: -0.2 };
 const HALL = { x: -2.7, y: 1, z: -4.1, ry: 0.1 };
 
+// Drawn surfaces for the tour's close-ups: chalk on the board and a plan on the table.
+const surface = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const g = canvas.getContext("2d")!;
+  draw(g);
+  const tex = new T.CanvasTexture(canvas);
+  tex.colorSpace = T.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+};
+const HAND = "'Chalkboard SE', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive";
+function chalkboard() {
+  return surface(1250, 500, (g) => {
+    g.fillStyle = "#2c473d";
+    g.fillRect(0, 0, 1250, 500);
+    // Old wiping, left in faint arcs
+    for (let i = 0; i < 26; i++) {
+      g.strokeStyle = `rgba(230, 236, 228, ${0.012 + hash(i, 2) * 0.016})`;
+      g.lineWidth = 30 + hash(i, 3) * 40;
+      g.beginPath();
+      g.arc(hash(i, 4) * 1250, hash(i, 5) * 500 + 200, 120 + hash(i, 6) * 220, Math.PI * 1.1, Math.PI * 1.9);
+      g.stroke();
+    }
+    const chalk = (text: string, x: number, y: number, size: number, tint = "#f3f0e6") => {
+      g.font = `${size}px ${HAND}`;
+      g.fillStyle = tint;
+      for (let k = 0; k < 3; k++) {
+        g.globalAlpha = 0.42;
+        g.fillText(text, x + (hash(k, x) - 0.5) * 1.6, y + (hash(k, y) - 0.5) * 1.6);
+      }
+      g.globalAlpha = 1;
+    };
+    const line = (pts: [number, number][], width = 4, tint = "rgba(243, 240, 230, 0.8)") => {
+      g.strokeStyle = tint;
+      g.lineWidth = width;
+      g.lineCap = "round";
+      g.beginPath();
+      pts.forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y)));
+      g.stroke();
+    };
+    chalk("Funksjoner", 70, 95, 64);
+    line([[70, 112], [400, 108]], 4);
+    chalk("f(x) = x² − 2x − 3", 80, 200, 50);
+    chalk("Nullpunkter:", 80, 285, 42);
+    chalk("x = −1  og  x = 3", 120, 345, 42, "#f2d98c");
+    chalk("Eksamen 12. desember", 80, 455, 32);
+    // The graph, with its axes
+    const ox = 900, oy = 300, s = 46;
+    line([[700, oy], [1180, oy]], 3);
+    line([[ox, 470], [ox, 60]], 3);
+    line([[1180, oy], [1164, oy - 9]], 3);
+    line([[1180, oy], [1164, oy + 9]], 3);
+    const curve: [number, number][] = [];
+    for (let x = -2.2; x <= 4.2; x += 0.1) curve.push([ox + x * s, oy - (x * x - 2 * x - 3) * s * 0.42]);
+    line(curve.filter(([, y]) => y > 50 && y < 480), 5, "rgba(242, 217, 140, 0.9)");
+    for (const x of [-1, 3]) {
+      g.fillStyle = "#f3f0e6";
+      g.beginPath();
+      g.arc(ox + x * s, oy, 7, 0, Math.PI * 2);
+      g.fill();
+    }
+    // Chalk is never solid
+    const dust = g.getImageData(0, 0, 1250, 500);
+    for (let i = 0; i < dust.data.length; i += 4) if (dust.data[i] > 120 && hash(i % 1250, (i / 5000) | 0) < 0.22) dust.data[i + 3] = 150;
+    g.putImageData(dust, 0, 0);
+  });
+}
+function blueprint() {
+  return surface(600, 400, (g) => {
+    g.fillStyle = "#2d5f8e";
+    g.fillRect(0, 0, 600, 400);
+    g.strokeStyle = "rgba(255, 255, 255, 0.09)";
+    g.lineWidth = 1;
+    for (let x = 0; x <= 600; x += 20) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 400); g.stroke(); }
+    for (let y = 0; y <= 400; y += 20) { g.beginPath(); g.moveTo(0, y); g.lineTo(600, y); g.stroke(); }
+    g.strokeStyle = "#eef4fa";
+    g.lineWidth = 7;
+    g.strokeRect(60, 50, 380, 280);
+    g.lineWidth = 4;
+    const wall = (a: [number, number], b: [number, number]) => { g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); };
+    wall([250, 50], [250, 200]);
+    wall([60, 200], [190, 200]);
+    wall([250, 250], [440, 250]);
+    wall([340, 250], [340, 330]);
+    // Doors swing on thin arcs
+    g.lineWidth = 2;
+    for (const [x, y, r, a0] of [[190, 200, 50, 0], [250, 200, 45, Math.PI / 2], [340, 250, 42, 0]] as [number, number, number, number][]) {
+      g.beginPath(); g.arc(x, y, r, a0, a0 + Math.PI / 2); g.stroke();
+    }
+    g.setLineDash([6, 6]);
+    wall([60, 360], [440, 360]);
+    wall([480, 50], [480, 330]);
+    g.setLineDash([]);
+    g.fillStyle = "#eef4fa";
+    g.font = "16px Helvetica, Arial, sans-serif";
+    g.fillText("12 400", 230, 380);
+    g.fillText("Stue", 120, 130);
+    g.fillText("Kjøkken", 300, 140);
+    g.fillText("Bad", 375, 300);
+    g.strokeRect(470, 340, 118, 48);
+    g.font = "bold 14px Helvetica, Arial, sans-serif";
+    g.fillText("PLAN 1. ETG", 478, 360);
+    g.font = "12px Helvetica, Arial, sans-serif";
+    g.fillText("Målestokk 1:100", 478, 378);
+  });
+}
+const drawn = (tex: T.Texture, w: number, h: number) => {
+  const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex, roughness: 0.92 }));
+  m.receiveShadow = true;
+  return m;
+};
+
 // The concert: a lighting rig, moving beams, a wall of lights and the sound system.
 function stageShow({ b, world, life }: Ctx) {
   const RY = 0.3;
@@ -470,27 +584,83 @@ function norgeDetail(c: Ctx) {
   const hall = (lx: number, lz: number) => inBuilding(HALL.x, HALL.z, HALL.ry, lx, lz);
   b.room(HALL.x, HALL.y, HALL.z, 1.4, 0.74, 0.64, 0xe6dcc8, 0x9c6b47, HALL.ry);
   const [bx, bz] = hall(0, -0.305);
-  b.box(bx, HALL.y + 0.17, bz, 0.9, 0.36, 0.012, 0x2f574e, HALL.ry);
-  b.put(new T.BoxGeometry(0.34, 0.012, 0.004), 0xf3efe6, bx - 0.14, HALL.y + 0.46, bz + 0.009, HALL.ry);
-  b.put(new T.BoxGeometry(0.46, 0.012, 0.004), 0xf3efe6, bx - 0.08, HALL.y + 0.39, bz + 0.009, HALL.ry);
-  b.put(new T.BoxGeometry(0.26, 0.012, 0.004), 0xd9a441, bx + 0.2, HALL.y + 0.32, bz + 0.009, HALL.ry);
-  [[-0.04, 0.06], [0.1, 0.1], [0.23, 0.14]].forEach(([lz, rise], r) => {
-    const [sx, sz] = hall(0, lz);
-    b.box(sx, HALL.y, sz, 1.2, rise, 0.1, 0x7b5238, HALL.ry);
-    for (let i = 0; i < 7; i++) {
-      if (hash(i, r + 3) < 0.25) continue;
-      const [px, pz] = hall(-0.5 + i * 0.165, lz);
-      b.cyl(px, HALL.y + rise, pz, 0.03, 0.09, [0xa24b38, 0x3f5f5a, 0xcbb385, 0x4a4f63][(i + r) % 4], 0.026, 7);
-      b.put(new T.IcosahedronGeometry(0.024, 1), 0xd9b394, px, HALL.y + rise + 0.115, pz);
+  b.box(bx, HALL.y + 0.15, bz, 0.96, 0.4, 0.012, 0x6b4a32, HALL.ry);
+  b.box(bx, HALL.y + 0.17, bz, 0.9, 0.36, 0.014, 0x2c473d, HALL.ry);
+  b.box(bx, HALL.y + 0.16, bz + Math.cos(HALL.ry) * 0.012, 0.9, 0.008, 0.018, 0x6b4a32, HALL.ry);
+  {
+    const board = drawn(chalkboard(), 0.9, 0.36);
+    const [fx, fz] = hall(0, -0.2972);
+    board.position.set(fx, HALL.y + 0.35, fz);
+    board.rotation.y = HALL.ry;
+    world.add(board);
+  }
+  // Raked rows: a bench to sit on and a desk in front, the students at them come with the tour
+  const RAKE = [[-0.04, 0.06], [0.1, 0.1], [0.23, 0.14]];
+  RAKE.forEach(([lz, rise], r) => {
+    const [sx, sz] = hall(0, lz - 0.005);
+    b.box(sx, HALL.y, sz, 1.2, rise, 0.14, 0x7b5238, HALL.ry);
+    const [sbx, sbz] = hall(0, lz + 0.03);
+    b.box(sbx, HALL.y + rise, sbz, 1.1, 0.07, 0.04, 0x4f3a2a, HALL.ry);
+    const below = r ? RAKE[r - 1][1] : 0;
+    const [dx, dz] = hall(0, lz - 0.078);
+    b.box(dx, HALL.y + rise + 0.118, dz, 1.12, 0.01, 0.05, 0xb88a5c, HALL.ry);
+    const [px, pz] = hall(0, lz - 0.1);
+    b.box(px, HALL.y + below, pz, 1.12, rise + 0.118 - below, 0.008, 0x6b4a32, HALL.ry);
+    // Things on the desks
+    for (let i = 0; i < 4; i++) {
+      if (hash(i, r + 11) < 0.35) continue;
+      const [nx, nz] = hall(-0.42 + i * 0.28 + 0.03, lz - 0.08);
+      b.box(nx, HALL.y + rise + 0.128, nz, 0.045, 0.003, 0.032, i % 2 ? 0xf3efe6 : 0x3d4650, HALL.ry + 0.2);
     }
   });
+  // Teacher's desk and a lamp
+  {
+    const [tx, tz] = hall(-0.42, -0.2);
+    b.box(tx, HALL.y, tz, 0.2, 0.12, 0.08, 0x6b4a32, HALL.ry);
+    b.box(tx, HALL.y + 0.12, tz, 0.22, 0.008, 0.09, 0xb88a5c, HALL.ry);
+    b.box(tx + 0.04, HALL.y + 0.128, tz, 0.07, 0.004, 0.05, 0x2f3438, HALL.ry);
+    b.cyl(tx - 0.06, HALL.y + 0.128, tz, 0.012, 0.03, 0x8a5b3e, 0.012, 10);
+  }
   b.bikes(-1.9, 1, -2.2, 7, [0xa24b38, 0x2f4f6a, 0x3f5f5a, 0xe6dfd0]);
   b.bench(-0.2, 1, -3.2, 0.2);
   b.bench(0.4, 1, -3.1, -0.1);
   b.box(...((([x, z]) => [x, 1, z])(hall(0, 0.335))) as [number, number, number], 0.18, 0.36, 0.015, C.tar, HALL.ry);
 
   // Sea: a small boat at the pens, and the captain on the quay
-  const skiff = part(new T.BoxGeometry(0.62, 0.1, 0.26), 0xe6e0d2);
+  // A small open boat: a hull that narrows to a bow, a seat, and floats round the pen
+  const hullGeo = new T.BoxGeometry(0.62, 0.1, 0.26, 8, 1, 2);
+  {
+    const v = hullGeo.attributes.position;
+    for (let k = 0; k < v.count; k++) {
+      const x = v.getX(k);
+      const bow = Math.max(0, (x - 0.08) / 0.23);
+      v.setZ(k, v.getZ(k) * (1 - bow * bow * 0.92) * (v.getY(k) < 0 ? 0.78 : 1));
+      if (v.getY(k) > 0) v.setY(k, v.getY(k) + bow * 0.03);
+    }
+    hullGeo.computeVertexNormals();
+  }
+  const skiff = part(hullGeo, 0xe6e0d2);
+  const rim = part(new T.BoxGeometry(0.5, 0.012, 0.02), 0x2f4f6a);
+  rim.position.set(-0.04, 0.05, 0.118);
+  const rim2 = rim.clone();
+  rim2.position.z = -0.118;
+  const thwart = part(new T.BoxGeometry(0.05, 0.01, 0.22), C.wood);
+  thwart.position.set(-0.12, 0.03, 0);
+  // The sample kit: a bucket of sea water, bottles and a hand net
+  const bucket = part(new T.CylinderGeometry(0.026, 0.022, 0.045, 12), 0xf3efe6);
+  bucket.position.set(0.06, 0.07, -0.05);
+  const water = part(new T.CylinderGeometry(0.024, 0.024, 0.002, 12), 0x3f7f8a);
+  water.position.set(0.06, 0.088, -0.05);
+  const bottle = part(new T.CylinderGeometry(0.008, 0.008, 0.03, 8), 0xbfe3e6);
+  bottle.position.set(0.1, 0.065, 0.04);
+  const bottle2 = bottle.clone();
+  bottle2.position.set(0.115, 0.065, 0.06);
+  const pole = part(new T.CylinderGeometry(0.004, 0.004, 0.5, 6).rotateZ(1.25), C.wood);
+  pole.position.set(-0.05, 0.12, -0.09);
+  const hoop = part(new T.TorusGeometry(0.04, 0.004, 6, 16), 0x3a3430);
+  hoop.position.set(-0.28, 0.06, -0.09);
+  hoop.rotation.y = Math.PI / 2;
+  skiff.add(rim, rim2, thwart, bucket, water, bottle, bottle2, pole, hoop);
   skiff.position.set(1.1, 0.06, 7.7);
   skiff.rotation.y = 0.3;
   world.add(skiff);
@@ -507,6 +677,17 @@ function norgeDetail(c: Ctx) {
   b.cyl(0, 0.262, 3.97, 0.012, 0.19, C.tar, 0.012, 6);
   b.put(new T.TorusGeometry(0.052, 0.007, 6, 20), C.wood, 0, 0.46, 3.98);
   for (let i = 0; i < 5; i++) b.cyl(2.92 + (i % 2) * 0.2, 0.35, 4.1 + i * 0.26, 0.022, 0.1, C.tar, 0.022, 6);
+  // Railings along the deck, a life ring, coiled rope and a radar on the mast
+  for (const side of [-1, 1]) {
+    for (let k = 0; k <= 12; k++) b.cyl(side * 0.205, 0.26, 3.32 + k * 0.12, 0.004, 0.07, 0xd9d4c8, 0.004, 5);
+    b.put(new T.CylinderGeometry(0.005, 0.005, 1.44, 6).rotateX(Math.PI / 2), 0xd9d4c8, side * 0.205, 0.33, 4.04);
+  }
+  b.put(new T.TorusGeometry(0.04, 0.011, 8, 18).rotateY(Math.PI / 2), 0xe65a2c, 0.163, 0.46, 4.4);
+  for (let q = 0; q < 4; q++) b.put(new T.TorusGeometry(0.04, 0.0115, 8, 4, Math.PI / 8).rotateZ((q * Math.PI) / 2 + Math.PI / 4 - Math.PI / 16).rotateY(Math.PI / 2), 0xf3efe6, 0.164, 0.46, 4.4);
+  b.put(new T.TorusGeometry(0.028, 0.008, 6, 16).rotateX(Math.PI / 2), 0xcbb385, -0.1, 0.268, 3.62);
+  b.put(new T.TorusGeometry(0.02, 0.007, 6, 14).rotateX(Math.PI / 2), 0xcbb385, -0.1, 0.276, 3.62);
+  b.box(0, 1.1, 4.56, 0.12, 0.012, 0.02, 0x2f3438);
+  b.put(new T.SphereGeometry(0.012, 8, 6), 0xffe6a8, 0, 1.19, 4.56, 0, b.lit);
   [[2.6, 7.6], [2.4, 7.2]].forEach(([x, z], i) => {
     b.box(x, 0.03, z, 0.42, 0.08, 0.16, i ? 0x2f5f70 : 0xeee9dd, 0.3);
     b.cyl(x + 0.04, 0.1, z, 0.008, 0.3, C.tar, 0.006, 5);
@@ -515,8 +696,19 @@ function norgeDetail(c: Ctx) {
   // Building site: drawings on a table, a worker and scaffolding
   b.box(7, 1.07, 3, 0.4, 0.016, 0.26, C.wood, 0);
   for (const [lx, lz] of [[-0.17, -0.1], [0.17, -0.1], [-0.17, 0.1], [0.17, 0.1]]) b.box(7 + lx, 0.95, 3 + lz, 0.012, 0.12, 0.012, C.tar);
-  b.box(7, 1.087, 3, 0.3, 0.004, 0.2, 0xf0ece2, 0.1);
-  for (let i = 0; i < 4; i++) b.box(6.94 + i * 0.03, 1.092, 2.97 + (i % 2) * 0.03, 0.09 + i * 0.01, 0.002, 0.004, 0x2f4f6a, 0.1);
+  {
+    const plan = drawn(blueprint(), 0.3, 0.2);
+    plan.rotation.set(-Math.PI / 2, 0, 0.1);
+    plan.position.set(6.99, 1.0885, 3);
+    world.add(plan);
+  }
+  // A model of the house, a rolled drawing and a cup of coffee
+  b.box(7.14, 1.086, 2.92, 0.06, 0.04, 0.05, 0xf3efe6, 0.4);
+  b.roof(7.14, 1.126, 2.92, 0.065, 0.055, 0.03, 0xd9d4c8, 0.4);
+  b.box(7.12, 1.086, 3.07, 0.035, 0.022, 0.03, 0xe6dfd0, 0.4);
+  b.put(new T.CylinderGeometry(0.009, 0.009, 0.2, 10).rotateZ(Math.PI / 2), 0xe8e2d4, 6.98, 1.095, 2.885, 0.25);
+  b.cyl(6.84, 1.086, 3.08, 0.012, 0.024, 0xf3efe6, 0.013, 12);
+  b.cyl(6.84, 1.108, 3.08, 0.0105, 0.002, 0x4a2f20, 0.0105, 12);
   for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) b.box(7.85 + i * 0.26, 0.95 + k * 0.4, 1.86, 0.014, 0.4, 0.014, 0x9aa0a0, 0.2);
   for (let k = 1; k < 3; k++) b.box(8.25, 0.95 + k * 0.4, 1.86, 0.84, 0.02, 0.09, C.wood, 0.2);
   for (let i = 0; i < 5; i++) b.cyl(9 + i * 0.15, 0.95, 3.3 - i * 0.04, 0.03, 0.34 - i * 0.03, 0xa49a88, 0.03, 7);
@@ -526,15 +718,50 @@ function norgeDetail(c: Ctx) {
 
   // Wind: an engineer at the foot of the tower
   const [ex, ez] = [-10.08, -2.08];
-  b.box(ex + 0.5, h(ex, ez), ez + 0.1, 0.3, 0.14, 0.17, 0xeee9dd, 0.5);
+  {
+    // The service door in the tower stands open, with steps up to it, a lit control
+    // cabinet beside the path, and the engineer's tools on the ground.
+    const [tx, tz] = [-10.2, -2.4];
+    const [dx, dz] = [0.35, 0.94];
+    const face = Math.atan2(dx, dz);
+    const ty = h(tx, tz) - 0.05;
+    b.box(tx + dx * 0.046, ty + 0.03, tz + dz * 0.046, 0.05, 0.13, 0.012, 0x2f3438, face);
+    b.box(tx + dx * 0.05 + 0.03, ty + 0.03, tz + dz * 0.05 - 0.012, 0.045, 0.125, 0.006, 0x9aa0a0, face + 1.2);
+    b.box(tx + dx * 0.075, ty, tz + dz * 0.075, 0.08, 0.035, 0.05, 0x8a8f90, face);
+    b.put(new T.PlaneGeometry(0.036, 0.1), 0xffd9a0, tx + dx * 0.0535, ty + 0.095, tz + dz * 0.0535, face, b.lit);
+    const [cx, cz] = [ex + 0.32, ez + 0.06];
+    const cy = h(cx, cz);
+    b.box(cx, cy, cz, 0.12, 0.17, 0.07, 0x7b8a86, 0.5);
+    b.box(cx + Math.sin(0.5) * 0.036, cy + 0.11, cz + Math.cos(0.5) * 0.036, 0.07, 0.035, 0.002, 0x9fd8c8, 0.5);
+    b.put(new T.BoxGeometry(0.07, 0.035, 0.002), 0x9fd8c8, cx + Math.sin(0.5) * 0.037, cy + 0.128, cz + Math.cos(0.5) * 0.037, 0.5, b.lit);
+    const [kx, kz] = [ex + 0.1, ez + 0.08];
+    const ky = h(kx, kz);
+    b.box(kx, ky, kz, 0.07, 0.032, 0.035, 0xc5472e, 0.3);
+    b.box(kx, ky + 0.032, kz, 0.03, 0.012, 0.006, 0x2f3438, 0.3);
+    b.put(new T.TorusGeometry(0.024, 0.01, 6, 14), 0x2f3438, ex - 0.09, ky + 0.026, ez + 0.1, 0.9);
+    b.put(new T.TorusGeometry(0.024, 0.006, 6, 14), 0xd9a441, ex - 0.09, ky + 0.026, ez + 0.1, 0.9);
+  }
 
   // Farm: tractor, hay, fences and the farmer
   {
-    const [sx, sz] = [-5.72, 4.92];
-    const sy = h(sx, sz) - 0.01;
-    b.put(new T.SphereGeometry(0.11, 12, 10).scale(1.3, 0.9, 0.85), 0xece6d8, sx, sy + 0.14, sz);
-    b.put(new T.SphereGeometry(0.05, 10, 8).scale(1.1, 0.95, 0.9), 0x3a3430, sx + 0.14, sy + 0.2, sz);
-    for (const [dx, dz] of [[-0.08, -0.05], [-0.08, 0.05], [0.08, -0.05], [0.08, 0.05]]) b.cyl(sx + dx, sy, sz + dz, 0.012, 0.09, 0x3a3430, 0.012, 6);
+    // Sheep: wool in tufts, a dark face with ears, thin legs. One is petted, two graze.
+    const sheep = (sx: number, sz: number, ry: number, graze: boolean, s = 1) => {
+      const sy = h(sx, sz) - 0.01;
+      const at = (fx: number, fy: number, fz: number): [number, number, number] => [sx + (Math.cos(ry) * fx + Math.sin(ry) * fz) * s, sy + fy * s, sz + (-Math.sin(ry) * fx + Math.cos(ry) * fz) * s];
+      for (const [fx, fy, fz, r] of [[0, 0.15, 0, 0.085], [0.06, 0.16, 0.035, 0.06], [0.06, 0.16, -0.035, 0.06], [-0.065, 0.155, 0.03, 0.062], [-0.065, 0.155, -0.03, 0.062], [0.01, 0.2, 0, 0.065], [-0.03, 0.12, 0, 0.07], [0.09, 0.14, 0, 0.055]])
+        b.put(new T.IcosahedronGeometry(r * s, 1), 0xefe9dc, ...at(fx, fy, fz));
+      const [hx, hy] = graze ? [0.15, 0.07] : [0.15, 0.2];
+      b.put(new T.SphereGeometry(0.036 * s, 10, 8).scale(1.35, 0.95, 0.85), 0x2f2a27, ...at(hx, hy, 0), ry);
+      b.put(new T.IcosahedronGeometry(0.03 * s, 0), 0xefe9dc, ...at(hx - 0.03, hy + 0.025, 0));
+      for (const side of [-1, 1]) b.put(new T.SphereGeometry(0.012 * s, 6, 4).scale(1.8, 0.5, 0.9), 0x2f2a27, ...at(hx - 0.02, hy + 0.012, side * 0.03), ry + side * 0.5);
+      for (const [dx, dz] of [[-0.06, -0.035], [-0.06, 0.035], [0.06, -0.035], [0.06, 0.035]]) {
+        const [lx, , lz] = at(dx, 0, dz);
+        b.cyl(lx, sy, lz, 0.009 * s, 0.1 * s, 0x2f2a27, 0.008 * s, 6);
+      }
+    };
+    sheep(-5.72, 4.92, 0, false);
+    sheep(-5.42, 5.24, 2.3, true, 0.92);
+    sheep(-6.02, 5.42, -0.6, true, 0.85);
   }
   const tractor = new T.Group();
   const paint = (g: T.BufferGeometry, hex: number, x: number, y: number, z: number) => {
@@ -1008,16 +1235,37 @@ export type Cast = {
   clip: string; at: [number, number, number]; face: [number, number]; parent?: string; speed?: number; under?: boolean;
   /** Moves along a path: distance covered per second, and where it is at a distance. */
   pace?: number; path?: (d: number) => [number, number]; start?: number;
+  /** Left out on small screens, to keep the tour light there. */
+  wide?: boolean;
+  /** Seated at a desk: the arms come down from the wheel of the seated clip to rest on it. */
+  desk?: boolean;
   shirt: number; legs: number; skin?: number; hair?: number;
-  hat?: "hard" | "cap" | "beanie" | "sunhat" | "theatre" | "fedora"; hatHex?: number; vest?: boolean; coat?: boolean; tool?: "hammer" | "wrench" | "chalk" | "clipboard";
+  hat?: "hard" | "cap" | "beanie" | "sunhat" | "theatre" | "fedora" | "hair"; hatHex?: number; vest?: boolean; coat?: boolean; tool?: "hammer" | "wrench" | "chalk" | "clipboard";
 };
 
 const SKIN = { a: 0xffffff, b: 0xe6cfc0, c: 0x9c7560 };
 const onHall = (lx: number, lz: number) => inBuilding(HALL.x, HALL.z, HALL.ry, lx, lz);
 const onWard = (lx: number, lz: number) => inBuilding(WARD.x, WARD.z, WARD.ry, lx, lz);
 
+// Students in the raked rows of the lecture hall, at their desks and facing the board.
+const LOOKS: [number, number, number, number, Cast["hat"]?, number?][] = [
+  [0x3f5f5a, 0x2b3040, SKIN.a, 0x3a2a20], [0xc98a3a, 0x3a4a5a, SKIN.c, 0x1f1a17, "beanie", 0x2f4f6a], [0x7a5a6e, 0x23262b, SKIN.b, 0x8a6a40],
+  [0x2f4f6a, 0x3a3f46, SKIN.b, 0x2a2018], [0xb24a4a, 0x2b3040, SKIN.a, 0xc9a46a], [0xe6dfd0, 0x3a4a5a, SKIN.c, 0x1f1a17, "cap", 0x23201e],
+  [0x4f6a3f, 0x23262b, SKIN.a, 0x5a3a24], [0x6a7a8a, 0x2b3040, SKIN.b, 0x2a2018], [0xd9a441, 0x3a3f46, SKIN.c, 0x1f1a17],
+];
+const STUDENTS: Cast[] = [[-0.04, 0.06], [0.1, 0.1], [0.23, 0.14]].flatMap(([lz, rise], r) =>
+  [-0.42, -0.14, 0.14, 0.42].flatMap((lx, i) => {
+    if ((r === 0 && lx > 0) || (r > 0 && hash(i, r + 21) < 0.12)) return [];
+    const k = (r * 4 + i) % LOOKS.length;
+    const [shirt, legs, skin, hair, hat, hatHex] = LOOKS[k];
+    const [x, z] = onHall(lx + (hash(i, r) - 0.5) * 0.04, lz + 0.03);
+    return [{ clip: "Driving", at: [x, HALL.y + rise + 0.07, z], face: onHall(lx, lz - 1), shirt, legs, skin, hair, hat: hat ?? "hair", hatHex: hatHex ?? hair, speed: 0.15 + hash(r, i) * 0.1, wide: (r + i) % 2 === 1, desk: true } satisfies Cast];
+  }),
+);
+
 export const CAST: Partial<Record<WorldName, Cast[]>> = {
   norge: [
+    ...STUDENTS,
     // Biologist kneeling in the boat, reaching for the net
     { clip: "Kneeling", at: [1.05, 0.11, 7.7], face: [0.4, 8], shirt: 0xd87a2e, legs: 0xd87a2e, hat: "cap", hatHex: 0x2f3f46, vest: true, skin: SKIN.a },
     // Captain in the chair at the wheel, a deckhand kneeling at the lines

@@ -16,3 +16,5 @@ python3 scripts/build-fagskole.py --fetch
 python3 scripts/build-folkehogskoler.py
 python3 scripts/build-rent.py
 python3 scripts/build-salary.py
+# New survey every other autumn; needs openpyxl (pip install openpyxl).
+python3 scripts/build-barometer.py
