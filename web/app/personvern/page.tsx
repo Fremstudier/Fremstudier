@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ANALYTICS_ON } from "@/components/Analytics";
+import { ANALYTICS_ON, POSTHOG_IN_EU, POSTHOG_ON } from "@/components/Analytics";
 import { CONTACT_EMAIL, CONTACT_PHONE, LEGAL_UPDATED, ORG_NAME, phoneLink } from "@/lib/org";
 
 export const metadata: Metadata = { title: "Personvern | Frem", description: "Hva Frem lagrer, og hva vi lar være." };
@@ -34,17 +34,13 @@ export default function PrivacyPage() {
       <section className="guide-section" aria-labelledby="tjener">
         <h2 className="d3" id="tjener">Dette sendes til oss</h2>
         <dl className="guide-list">
-          <div><dt>Hvilke sider du åpner</dt><dd>Som på alle nettsider må nettleseren spørre serveren vår om siden. Da sendes vanlige tekniske opplysninger, som IP-adresse. Vi bruker dem ikke til å finne ut hvem du er.</dd></div>
+          <div><dt>Hvilke sider du åpner</dt><dd>Som på alle nettsider må nettleseren spørre serveren vår om siden. Da sendes vanlige tekniske opplysninger, som IP-adresse. Vi bruker dem ikke til å finne ut hvem du er. Siden ligger hos Vercel, som kan behandle disse opplysningene utenfor EU og EØS.</dd></div>
           {ANALYTICS_ON && <div><dt>Anonym telling</dt><dd>Vi teller besøk og hvor mange som bruker knapper som «Spør skolen» med Plausible, uten cookies og uten å lagre hvem du er. Tallene brukes bare samlet.</dd></div>}
+          {POSTHOG_ON && <div><dt>Statistikk og feil</dt><dd>Vi bruker PostHog til å telle sidevisninger og noen få handlinger, som når noen lagrer et studie eller trykker «Spør skolen», og til å få beskjed når noe går galt på siden. Det skjer uten cookies og uten å lagre noe i nettleseren din, så vi kan ikke kjenne deg igjen fra ett besøk til det neste. Vi tar ikke opp skjermen din, og karakterer, navn og det du skriver blir aldri sendt med. {POSTHOG_IN_EU ? "Tallene lagres i EU." : "PostHog er et amerikansk selskap, og tallene kan bli behandlet utenfor EU og EØS."}</dd></div>}
           <div><dt>Søk og filtre</dt><dd>Søkeord og filtre står i lenken, så de kan deles og tilbakeknappen virker. Skriv derfor ikke personlige opplysninger i søkefeltet.</dd></div>
           <div><dt>Lagrede studier</dt><dd>For å sammenligne studier henter vi fakta om dem. Da sendes bare studiene, ingenting om deg.</dd></div>
           <div><dt>Samtaleark for rådgivere</dt><dd>Lenken inneholder bare studiene på listen. Ikke skriv elevens navn inn i noe på siden.</dd></div>
         </dl>
-      </section>
-
-      <section className="guide-section" aria-labelledby="drift">
-        <h2 className="d3" id="drift">Hvem som driver nettsiden for oss</h2>
-        <p>Frem ligger hos <a href="https://vercel.com/" target="_blank" rel="noopener">Vercel</a>, et amerikansk selskap som leverer sidene til nettleseren din. For å gjøre det behandler Vercel tekniske opplysninger, som IP-adresse, og opplysningene kan bli behandlet utenfor EU og EØS. Vi bruker dem ikke til å finne ut hvem du er.</p>
       </section>
 
       <section className="guide-section" aria-labelledby="ansvar">

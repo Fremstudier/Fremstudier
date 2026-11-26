@@ -10,3 +10,7 @@ export function Analytics() {
 }
 
 export const ANALYTICS_ON = !!DOMAIN;
+
+const POSTHOG_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "";
+export const POSTHOG_ON = !!(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN && POSTHOG_HOST);
+export const POSTHOG_IN_EU = /(^|\/\/|\.)eu\./.test(POSTHOG_HOST);
