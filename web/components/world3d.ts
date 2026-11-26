@@ -108,9 +108,15 @@ function dress(figure: T.Object3D, c: Cast) {
     add(crown, new T.BoxGeometry(14.5, 0.9, 9.5), 0x1f1f1f, [0, 9.2, 12], [0.2, 0, 0]);
   }
   if (c.hat === "hair") {
-    // Short hair: close to the skull, a little fuller at the crown, the nape left low.
-    add(crown, new T.SphereGeometry(11.9, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.6).scale(1, 1.05, 1.04), hex, [0, 7.4, -0.9]);
-    add(crown, new T.SphereGeometry(11.4, 16, 8, Math.PI * 0.75, Math.PI * 1.5, Math.PI * 0.45, Math.PI * 0.25), hex, [0, 6.4, -1.4]);
+    // Short hair in the world's own faceted style: matt, close to the skull, longer at the back.
+    const hair = (g: T.BufferGeometry, p: [number, number, number]) => {
+      const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: hex, roughness: 1, flatShading: true }));
+      m.position.set(...p);
+      m.frustumCulled = false;
+      crown.add(m);
+    };
+    hair(new T.SphereGeometry(11.3, 9, 5, 0, Math.PI * 2, 0, Math.PI * 0.52).scale(1, 0.9, 1.02), [0, 6.6, -1]);
+    hair(new T.SphereGeometry(10.8, 9, 4, Math.PI * 0.7, Math.PI * 1.6, Math.PI * 0.45, Math.PI * 0.2), [0, 6, -1.6]);
   }
   if (c.hat === "beanie") {
     add(crown, new T.SphereGeometry(12, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.56), hex, [0, 8, -0.4]);
@@ -138,9 +144,9 @@ function dress(figure: T.Object3D, c: Cast) {
   if (c.tool === "clipboard") add(hand, new T.BoxGeometry(20, 26, 1.4), 0xf1ede2, [0, 12, 5], [0.5, 0, 0.2]);
 }
 
-export type WorldOptions = { canvas: HTMLCanvasElement; host: HTMLElement; world: WorldName; still: boolean; small: boolean; onReady: () => void; keep?: boolean; paused?: { current: boolean }; onStop?: (stop: Stop | null, done: boolean, index?: number, count?: number) => void };
+export type WorldOptions = { canvas: HTMLCanvasElement; host: HTMLElement; world: WorldName; still: boolean; small: boolean; onReady: () => void; keep?: boolean; paused?: { current: boolean }; onStop?: (stop: Stop | null, done: boolean, index?: number, count?: number) => void; speech?: { current: { playing: boolean; length: number } } };
 
-export function startWorld({ canvas, host, world: name, still, small, onReady, keep = false, paused, onStop }: WorldOptions) {
+export function startWorld({ canvas, host, world: name, still, small, onReady, keep = false, paused, onStop, speech }: WorldOptions) {
   const { plan, build } = WORLDS[name];
   const mood = LIGHT[plan.mood ?? "kveld"];
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: keep });
@@ -291,6 +297,8 @@ export function startWorld({ canvas, host, world: name, still, small, onReady, k
     return { at, lut: lengthTable(at), move: Math.min(5.2, Math.max(2.8, 2 + dist * 0.3)), look0: lookNow.clone(), look1, pos1: p1 };
   };
   const toward = new T.Vector3();
+  // The voice starts with the card, a little before the camera lands, and the drift stretches to match it.
+  const holdFor = (leg: Leg) => Math.max(HOLD, (speech?.current.length ?? 0) - leg.move * 0.2 + 0.6);
   const lookNow = new T.Vector3(0, 4.4, 0);
   const lerpZoom = (fov: number, near: number) => {
     if (Math.abs(camera.fov - fov) < 0.01 && camera.near === near) return;
@@ -480,14 +488,15 @@ export function startWorld({ canvas, host, world: name, still, small, onReady, k
     if (tour) {
       if (!tour.leg) tour.leg = buildLeg(tour.i);
       tour.local += step;
-      if (tour.local >= tour.leg.move + HOLD) next();
+      // A stop that is being read aloud lasts until the voice is done.
+      if (tour.local >= tour.leg.move + holdFor(tour.leg) && !speech?.current.playing) next();
       if (tour && !tour.leg) tour.leg = buildLeg(tour.i);
     }
     if (tour && tour.leg) {
       const leg = tour.leg;
       const i = tour.i;
       const x = Math.min(1, tour.local / leg.move);
-      const hold = Math.min(1, Math.max(0, tour.local - leg.move) / HOLD);
+      const hold = Math.min(1, Math.max(0, tour.local - leg.move) / holdFor(leg));
       leg.at(byLength(leg.lut, ease(x)), camera.position);
       // While the card is read: a slow push in and a few degrees round the subject.
       if (hold > 0) {

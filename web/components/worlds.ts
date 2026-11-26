@@ -602,17 +602,59 @@ function norgeDetail(c: Ctx) {
     const [sbx, sbz] = hall(0, lz + 0.03);
     b.box(sbx, HALL.y + rise, sbz, 1.1, 0.07, 0.04, 0x4f3a2a, HALL.ry);
     const below = r ? RAKE[r - 1][1] : 0;
-    const [dx, dz] = hall(0, lz - 0.078);
+    const [dx, dz] = hall(0, lz - 0.052);
     b.box(dx, HALL.y + rise + 0.118, dz, 1.12, 0.01, 0.05, 0xb88a5c, HALL.ry);
-    const [px, pz] = hall(0, lz - 0.1);
+    const [px, pz] = hall(0, lz - 0.076);
     b.box(px, HALL.y + below, pz, 1.12, rise + 0.118 - below, 0.008, 0x6b4a32, HALL.ry);
     // Things on the desks
     for (let i = 0; i < 4; i++) {
       if (hash(i, r + 11) < 0.35) continue;
-      const [nx, nz] = hall(-0.42 + i * 0.28 + 0.03, lz - 0.08);
+      const [nx, nz] = hall(-0.42 + i * 0.28 + 0.03, lz - 0.055);
       b.box(nx, HALL.y + rise + 0.128, nz, 0.045, 0.003, 0.032, i % 2 ? 0xf3efe6 : 0x3d4650, HALL.ry + 0.2);
     }
   });
+  // Students, in the world's own faceted style: leaning over the desk, each with their own hair.
+  const STUDENT_LOOKS: [number, number, number, "short" | "long" | "bun" | "tail"][] = [
+    [0x3f5f5a, 0xd9b394, 0x3a2a20, "long"], [0xc98a3a, 0x9c7560, 0x1f1a17, "short"], [0x7a5a6e, 0xe6cfc0, 0x8a6a40, "tail"],
+    [0x2f4f6a, 0xe6cfc0, 0x2a2018, "short"], [0xb24a4a, 0xd9b394, 0xc9a46a, "bun"], [0xe6dfd0, 0x9c7560, 0x1f1a17, "long"],
+    [0x4f6a3f, 0xd9b394, 0x5a3a24, "short"], [0x6a7a8a, 0xe6cfc0, 0x2a2018, "tail"],
+  ];
+  const student = (lx: number, lz: number, rise: number, k: number) => {
+    const [shirt, skin, hairHex, hair] = STUDENT_LOOKS[k % STUDENT_LOOKS.length];
+    const y = HALL.y + rise + 0.07;
+    const turn = HALL.ry + (hash(lx, lz) - 0.5) * 0.3;
+    // Local: x across, z towards the board is negative. Each part is placed, then the whole is turned.
+    const at = (fx: number, fy: number, fz: number): [number, number, number] => {
+      const [x, z] = hall(lx + Math.cos(turn - HALL.ry) * fx + Math.sin(turn - HALL.ry) * fz, lz - Math.sin(turn - HALL.ry) * fx + Math.cos(turn - HALL.ry) * fz);
+      return [x, y + fy, z];
+    };
+    const lean = 0.32;
+    b.put(new T.CylinderGeometry(0.026, 0.03, 0.085, 7).rotateX(-lean), shirt, ...at(0, 0.045, -0.006), turn);
+    b.put(new T.SphereGeometry(0.03, 7, 4, 0, Math.PI * 2, 0, Math.PI / 2).scale(1.05, 0.5, 0.85).rotateX(-lean), shirt, ...at(0, 0.086, -0.02), turn);
+    for (const side of [-1, 1]) {
+      b.put(new T.CylinderGeometry(0.0085, 0.008, 0.06, 6).rotateX(Math.PI / 2 - 0.5), shirt, ...at(side * 0.031, 0.07, -0.045), turn);
+      b.put(new T.IcosahedronGeometry(0.008, 0), skin, ...at(side * 0.022, 0.05, -0.075));
+    }
+    b.put(new T.CylinderGeometry(0.008, 0.009, 0.014, 6), skin, ...at(0, 0.094, -0.03), turn);
+    const head: [number, number, number] = [0, 0.118, -0.042];
+    b.put(new T.IcosahedronGeometry(0.02, 1).scale(0.92, 1.05, 0.98), skin, ...at(...head));
+    b.put(new T.IcosahedronGeometry(0.0215, 1).scale(0.95, 0.9, 1.02), hairHex, ...at(head[0], head[1] + 0.006, head[2] + 0.004));
+    if (hair === "long") b.put(new T.BoxGeometry(0.036, 0.045, 0.014).rotateX(-0.15), hairHex, ...at(0, 0.096, -0.025), turn);
+    if (hair === "bun") b.put(new T.IcosahedronGeometry(0.01, 0), hairHex, ...at(0, head[1] + 0.024, head[2] + 0.012));
+    if (hair === "tail") b.put(new T.ConeGeometry(0.008, 0.04, 5).rotateX(Math.PI - 0.3), hairHex, ...at(0, 0.1, -0.02), turn);
+    // A laptop or a notebook in front of them
+    b.box(...at(0, 0.048, -0.082), 0.05, 0.003, 0.034, k % 3 ? 0xf3efe6 : 0x3d4650, turn);
+    if (k % 3 === 0) b.put(new T.BoxGeometry(0.05, 0.032, 0.003).rotateX(-0.25), 0x3d4650, ...at(0, 0.064, -0.1), turn);
+  };
+  RAKE.forEach(([lz, rise], r) => {
+    // The back row, closest to the camera, stays empty, and so does the front row in the lecturer's line.
+    if (r === 2) return;
+    [-0.42, -0.14, 0.14, 0.42].forEach((lx, i) => {
+      if ((r === 0 && lx > 0) || hash(i, r + 21) < 0.12) return;
+      student(lx + (hash(i, r) - 0.5) * 0.04, lz + 0.032, rise, r * 4 + i);
+    });
+  });
+
   // Teacher's desk and a lamp
   {
     const [tx, tz] = hall(-0.42, -0.2);
@@ -1247,25 +1289,8 @@ const SKIN = { a: 0xffffff, b: 0xe6cfc0, c: 0x9c7560 };
 const onHall = (lx: number, lz: number) => inBuilding(HALL.x, HALL.z, HALL.ry, lx, lz);
 const onWard = (lx: number, lz: number) => inBuilding(WARD.x, WARD.z, WARD.ry, lx, lz);
 
-// Students in the raked rows of the lecture hall, at their desks and facing the board.
-const LOOKS: [number, number, number, number, Cast["hat"]?, number?][] = [
-  [0x3f5f5a, 0x2b3040, SKIN.a, 0x3a2a20], [0xc98a3a, 0x3a4a5a, SKIN.c, 0x1f1a17, "beanie", 0x2f4f6a], [0x7a5a6e, 0x23262b, SKIN.b, 0x8a6a40],
-  [0x2f4f6a, 0x3a3f46, SKIN.b, 0x2a2018], [0xb24a4a, 0x2b3040, SKIN.a, 0xc9a46a], [0xe6dfd0, 0x3a4a5a, SKIN.c, 0x1f1a17, "cap", 0x23201e],
-  [0x4f6a3f, 0x23262b, SKIN.a, 0x5a3a24], [0x6a7a8a, 0x2b3040, SKIN.b, 0x2a2018], [0xd9a441, 0x3a3f46, SKIN.c, 0x1f1a17],
-];
-const STUDENTS: Cast[] = [[-0.04, 0.06], [0.1, 0.1], [0.23, 0.14]].flatMap(([lz, rise], r) =>
-  [-0.42, -0.14, 0.14, 0.42].flatMap((lx, i) => {
-    if ((r === 0 && lx > 0) || (r > 0 && hash(i, r + 21) < 0.12)) return [];
-    const k = (r * 4 + i) % LOOKS.length;
-    const [shirt, legs, skin, hair, hat, hatHex] = LOOKS[k];
-    const [x, z] = onHall(lx + (hash(i, r) - 0.5) * 0.04, lz + 0.03);
-    return [{ clip: "Driving", at: [x, HALL.y + rise + 0.07, z], face: onHall(lx, lz - 1), shirt, legs, skin, hair, hat: hat ?? "hair", hatHex: hatHex ?? hair, speed: 0.15 + hash(r, i) * 0.1, wide: (r + i) % 2 === 1, desk: true } satisfies Cast];
-  }),
-);
-
 export const CAST: Partial<Record<WorldName, Cast[]>> = {
   norge: [
-    ...STUDENTS,
     // Biologist kneeling in the boat, reaching for the net
     { clip: "Kneeling", at: [1.05, 0.11, 7.7], face: [0.4, 8], shirt: 0xd87a2e, legs: 0xd87a2e, hat: "cap", hatHex: 0x2f3f46, vest: true, skin: SKIN.a },
     // Captain in the chair at the wheel, a deckhand kneeling at the lines

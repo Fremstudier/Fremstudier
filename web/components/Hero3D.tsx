@@ -20,6 +20,8 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
   const paused = useRef(false);
   const control = useRef<ReturnType<typeof import("./world3d").startWorld> | null>(null);
   const voice = useRef<HTMLAudioElement | null>(null);
+  // Tells the tour how long the voice at this stop is, and whether it is still speaking.
+  const speech = useRef({ playing: false, length: 0 });
 
   useEffect(() => {
     const canvas = ref.current;
@@ -36,6 +38,7 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
         host,
         world,
         paused,
+        speech,
         still,
         small: window.matchMedia("(max-width: 760px)").matches,
         onStop: (s, done, i = 0, n = 0) => {
@@ -86,10 +89,14 @@ export function Hero3D({ world = "norge" }: { world?: WorldName }) {
   useEffect(() => {
     const audio = (voice.current ??= new Audio());
     audio.pause();
+    speech.current = { playing: false, length: 0 };
     if (!stop || muted) return;
     audio.src = `/lyd/yrker/${stop.slug}.mp3`;
     audio.currentTime = 0;
-    audio.play().catch(() => {});
+    audio.onloadedmetadata = () => { speech.current.length = Number.isFinite(audio.duration) ? audio.duration : 0; };
+    audio.onended = audio.onerror = () => { speech.current.playing = false; };
+    speech.current.playing = true;
+    audio.play().catch(() => { speech.current.playing = false; });
   }, [stop, muted]);
 
   useEffect(() => () => voice.current?.pause(), []);
