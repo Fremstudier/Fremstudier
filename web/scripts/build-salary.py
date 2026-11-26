@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monthly pay for the jobs on Frem, from SSB 11418. Writes lib/salary.json.
+"""Monthly pay and number of jobs for the jobs on Frem, from SSB 11418. Writes lib/salary.json.
 
 Every job points at the SSB occupation groups that cover it. The page shows the group's
 own name, so a reader sees when the group is wider than the job. Run every February.
@@ -53,7 +53,7 @@ for c in codes:
     if cell("median", c) is None:
         print("uten tall:", c, names[c])
         continue
-    groups[c] = {"name": names[c], "median": cell("median", c), "low": cell("low", c), "high": cell("high", c)}
+    groups[c] = {"name": names[c], "median": cell("median", c), "low": cell("low", c), "high": cell("high", c), "jobs": cell("jobs", c)}
 jobs = {s: [c for c in cs if c in groups] for s, cs in JOBS.items()}
 out = {"year": int(year), "updated": d["updated"][:10], "all": groups.pop(alle)["median"], "groups": groups, "jobs": {s: cs for s, cs in jobs.items() if cs}}
 json.dump(out, open(os.path.join(ROOT, "lib/salary.json"), "w"), ensure_ascii=False, indent=1)

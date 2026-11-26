@@ -1,15 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CAREERS, leadsTo } from "@/lib/careers";
-import { STUDY_ITEMS } from "@/lib/catalog";
+import { CareerList, type CareerRow } from "@/components/CareerList";
 import { Spot } from "@/components/Spots";
+import { CAREERS, leadsTo, totalYears } from "@/lib/careers";
+import { STUDY_ITEMS } from "@/lib/catalog";
+import { fmtPayRange, jobFacts } from "@/lib/salary";
 
 export const metadata: Metadata = {
   title: "Hva vil du bli? | Frem",
-  description: "Velg et yrke og se veien dit: fag, studier, år og hva som kommer etterpå.",
+  description: "Velg et yrke og se veien dit: fag, studier, år, lønn og hvor mange som jobber der.",
 };
 
-const rows = [...CAREERS].sort((a, b) => a.title.localeCompare(b.title, "nb")).map((c) => ({ c, n: STUDY_ITEMS.filter((s) => leadsTo(c, s)).length }));
+const rows: CareerRow[] = CAREERS.map((c) => {
+  const f = jobFacts(c.slug);
+  return {
+    slug: c.slug, title: c.title, what: c.what,
+    studies: STUDY_ITEMS.filter((s) => leadsTo(c, s)).length,
+    years: totalYears(c),
+    atLeast: c.steps.some((s) => !s.years),
+    pay: f.pay ? fmtPayRange(f.low ?? f.pay, f.pay) : null,
+    payValue: f.pay,
+    jobs: f.jobs,
+  };
+});
 
 export default function CareersPage() {
   return (
@@ -19,17 +32,7 @@ export default function CareersPage() {
         <p className="sub">Velg et yrke, så viser vi veien dit og hvilke studier som passer. Du kan også skrive yrket i <Link href="/utforsk">søket</Link>.</p>
         <Spot name="trio" />
       </header>
-      <ul className="study-list">
-        {rows.map(({ c, n }) => (
-          <li key={c.slug}>
-            <Link className="study-row" href={`/yrke/${c.slug}`}>
-              <span className="study-main"><b>{c.title[0].toUpperCase() + c.title.slice(1)}</b><span>{c.what}</span></span>
-              <span className="study-meta"><span>{n ? `${n} ${n === 1 ? "studium" : "studier"}` : "Annen vei"}</span></span>
-              <svg className="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <CareerList rows={rows} />
     </div>
   );
 }

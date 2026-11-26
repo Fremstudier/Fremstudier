@@ -579,3 +579,6 @@
 .centres span { color: var(--muted); font-size: 0.9375rem; }
 @media (hover: hover) and (pointer: fine) { .centres a:hover b { color: var(--accent); } }
 .talk h2 + p { margin-top: 8px; }
+.career-sort { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.career-sort .select { width: auto; min-width: 220px; max-width: none; }
+.career-note { margin-top: 16px; max-width: 60ch; }

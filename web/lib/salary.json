@@ -7,331 +7,386 @@
    "name": "Meteorologer",
    "median": 66690,
    "low": 60570,
-   "high": 72910
+   "high": 72910,
+   "jobs": 315
   },
   "2114": {
    "name": "Geologer og geofysikere",
    "median": 93990,
    "low": 71880,
-   "high": 126250
+   "high": 126250,
+   "jobs": 2859
   },
   "2131": {
    "name": "Biologer, botanikere, zoologer mv.",
    "median": 68640,
    "low": 59800,
-   "high": 79450
+   "high": 79450,
+   "jobs": 1937
   },
   "2132": {
    "name": "Sivilagronomer mv.",
    "median": 61830,
    "low": 53430,
-   "high": 69660
+   "high": 69660,
+   "jobs": 636
   },
   "2133": {
    "name": "Miljøvernrådgivere",
    "median": 66430,
    "low": 57140,
-   "high": 81880
+   "high": 81880,
+   "jobs": 1165
   },
   "2142": {
    "name": "Sivilingeniører (bygg og anlegg)",
    "median": 75990,
    "low": 64320,
-   "high": 92690
+   "high": 92690,
+   "jobs": 27143
   },
   "2144": {
    "name": "Sivilingeniører (maskin- og marin-teknikk)",
    "median": 87200,
    "low": 71870,
-   "high": 105820
+   "high": 105820,
+   "jobs": 4972
   },
   "2151": {
    "name": "Sivilingeniører (elkraftteknikk)",
    "median": 84580,
    "low": 71630,
-   "high": 101070
+   "high": 101070,
+   "jobs": 4612
   },
   "2161": {
    "name": "Sivilarkitekter",
    "median": 75010,
    "low": 63650,
-   "high": 87500
+   "high": 87500,
+   "jobs": 6336
   },
   "2163": {
    "name": "Produkt- og klesdesignere",
    "median": 62670,
    "low": 53120,
-   "high": 75710
+   "high": 75710,
+   "jobs": 910
   },
   "2166": {
    "name": "Grafiske- og multimediadesignere",
    "median": 60520,
    "low": 50830,
-   "high": 72860
+   "high": 72860,
+   "jobs": 4844
   },
   "2211": {
    "name": "Allmennpraktiserende leger",
    "median": 83080,
    "low": 65420,
-   "high": 112020
+   "high": 112020,
+   "jobs": 10867
   },
   "2212": {
    "name": "Legespesialister",
    "median": 107160,
    "low": 87560,
-   "high": 128950
+   "high": 128950,
+   "jobs": 19778
   },
   "2221": {
    "name": "Spesialsykepleiere",
    "median": 63810,
    "low": 58180,
-   "high": 70030
+   "high": 70030,
+   "jobs": 32743
   },
   "2222": {
    "name": "Jordmødre",
    "median": 69660,
    "low": 62900,
-   "high": 77300
+   "high": 77300,
+   "jobs": 3284
   },
   "2223": {
    "name": "Sykepleiere",
    "median": 57830,
    "low": 52030,
-   "high": 63040
+   "high": 63040,
+   "jobs": 69015
   },
   "2224": {
    "name": "Vernepleiere",
    "median": 57190,
    "low": 51830,
-   "high": 61950
+   "high": 61950,
+   "jobs": 27210
   },
   "2250": {
    "name": "Veterinærer",
    "median": 66270,
    "low": 54000,
-   "high": 78350
+   "high": 78350,
+   "jobs": 1986
   },
   "2261": {
    "name": "Tannleger",
    "median": 75000,
    "low": 62470,
-   "high": 89240
+   "high": 89240,
+   "jobs": 3469
   },
   "2262": {
    "name": "Farmasøyter",
    "median": 62840,
    "low": 56970,
-   "high": 71420
+   "high": 71420,
+   "jobs": 2051
   },
   "2264": {
    "name": "Fysioterapeuter",
    "median": 54350,
    "low": 48190,
-   "high": 59640
+   "high": 59640,
+   "jobs": 6495
   },
   "2267": {
    "name": "Ergoterapeuter",
    "median": 52780,
    "low": 47680,
-   "high": 57700
+   "high": 57700,
+   "jobs": 3260
   },
   "2330": {
    "name": "Lektorer mv. (videregående skole)",
    "median": 61930,
    "low": 57220,
-   "high": 68000
+   "high": 68000,
+   "jobs": 29654
   },
   "2341": {
    "name": "Grunnskolelærere",
    "median": 58750,
    "low": 54710,
-   "high": 62930
+   "high": 62930,
+   "jobs": 86589
   },
   "2342": {
    "name": "Førskole-/barnehagelærere",
    "median": 53550,
    "low": 48210,
-   "high": 55780
+   "high": 55780,
+   "jobs": 34858
   },
   "2411": {
    "name": "Revisorer, regnskapsrådgivere",
    "median": 72300,
    "low": 59390,
-   "high": 88570
+   "high": 88570,
+   "jobs": 15365
   },
   "2412": {
    "name": "Finans- og investeringsrådgivere",
    "median": 74680,
    "low": 62120,
-   "high": 94830
+   "high": 94830,
+   "jobs": 9947
   },
   "2413": {
    "name": "Finansanalytikere",
    "median": 75360,
    "low": 62010,
-   "high": 95300
+   "high": 95300,
+   "jobs": 17660
   },
   "2512": {
    "name": "Programvareutviklere",
    "median": 77420,
    "low": 63330,
-   "high": 93820
+   "high": 93820,
+   "jobs": 8281
   },
   "2513": {
    "name": "Nett- og multimediautviklere",
    "median": 62500,
    "low": 50830,
-   "high": 78130
+   "high": 78130,
+   "jobs": 770
   },
   "2514": {
    "name": "Applikasjonsprogrammerere",
    "median": 70700,
    "low": 61170,
-   "high": 83920
+   "high": 83920,
+   "jobs": 351
   },
   "2611": {
    "name": "Jurister og advokater",
    "median": 80830,
    "low": 64950,
-   "high": 106060
+   "high": 106060,
+   "jobs": 11649
   },
   "2612": {
    "name": "Dommere",
    "median": 118470,
    "low": 84760,
-   "high": 124370
+   "high": 124370,
+   "jobs": 867
   },
   "2622": {
    "name": "Bibliotekarer og andre informasjonsarbeidere",
    "median": 53360,
    "low": 50130,
-   "high": 57560
+   "high": 57560,
+   "jobs": 2618
   },
   "2632": {
    "name": "Rådgivere/forskere, samfunnsvitenskap",
    "median": 68360,
    "low": 60590,
-   "high": 80750
+   "high": 80750,
+   "jobs": 1260
   },
   "2634": {
    "name": "Psykologer",
    "median": 66270,
    "low": 58940,
-   "high": 81540
+   "high": 81540,
+   "jobs": 9895
   },
   "2635": {
    "name": "Rådgivere innen sosiale fagfelt",
    "median": 56000,
    "low": 51500,
-   "high": 60530
+   "high": 60530,
+   "jobs": 17426
   },
   "2642": {
    "name": "Journalister",
    "median": 64630,
    "low": 57930,
-   "high": 74110
+   "high": 74110,
+   "jobs": 8068
   },
   "2652": {
    "name": "Dirigenter, komponister, musikere og sangere",
    "median": 61710,
    "low": 52520,
-   "high": 67360
+   "high": 67360,
+   "jobs": 2954
   },
   "2654": {
    "name": "Regissører",
    "median": 62500,
    "low": 52000,
-   "high": 75000
+   "high": 75000,
+   "jobs": 1339
   },
   "2655": {
    "name": "Skuespillere",
    "median": 53840,
    "low": 49370,
-   "high": 58520
+   "high": 58520,
+   "jobs": 896
   },
   "3112": {
    "name": "Bygningsingeniører",
    "median": 66720,
    "low": 57160,
-   "high": 79940
+   "high": 79940,
+   "jobs": 17825
   },
   "3113": {
    "name": "Elkraftingeniører",
    "median": 72390,
    "low": 63700,
-   "high": 83630
+   "high": 83630,
+   "jobs": 5974
   },
   "3115": {
    "name": "Maskiningeniører",
    "median": 65440,
    "low": 56610,
-   "high": 77260
+   "high": 77260,
+   "jobs": 8926
   },
   "3152": {
    "name": "Dekksoffiserer og loser",
    "median": 80000,
    "low": 67570,
-   "high": 93210
+   "high": 93210,
+   "jobs": 8182
   },
   "3153": {
    "name": "Flygere",
    "median": 118440,
    "low": 73230,
-   "high": 155350
+   "high": 155350,
+   "jobs": 2277
   },
   "3211": {
    "name": "Radiografer mv.",
    "median": 58080,
    "low": 51750,
-   "high": 61950
+   "high": 61950,
+   "jobs": 3204
   },
   "3212": {
    "name": "Bioingeniører",
    "median": 56270,
    "low": 51130,
-   "high": 61660
+   "high": 61660,
+   "jobs": 7334
   },
   "3240": {
    "name": "Dyrepleiere",
    "median": 42290,
    "low": 37380,
-   "high": 47830
+   "high": 47830,
+   "jobs": 1153
   },
   "3254": {
    "name": "Optikere",
    "median": 55940,
    "low": 50000,
-   "high": 63770
+   "high": 63770,
+   "jobs": 1465
   },
   "3258": {
    "name": "Ambulansepersonell",
    "median": 59260,
    "low": 52430,
-   "high": 64510
+   "high": 64510,
+   "jobs": 6901
   },
   "3355": {
    "name": "Politibetjenter mv.",
    "median": 63920,
    "low": 56140,
-   "high": 71550
+   "high": 71550,
+   "jobs": 12168
   },
   "3422": {
    "name": "Trenere og idrettsdommere",
    "median": 47000,
    "low": 38100,
-   "high": 57720
+   "high": 57720,
+   "jobs": 10983
   },
   "5120": {
    "name": "Kokker",
    "median": 41610,
    "low": 37410,
-   "high": 47640
+   "high": 47640,
+   "jobs": 25743
   },
   "5411": {
    "name": "Brannkonstabler",
    "median": 60510,
    "low": 55610,
-   "high": 65950
+   "high": 65950,
+   "jobs": 10602
   }
  },
  "jobs": {

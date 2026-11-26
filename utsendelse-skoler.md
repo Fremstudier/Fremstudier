@@ -1,6 +1,6 @@
 # E-post til fagskolene
 
-Send én e-post til hver skole, fra fremutd@gmail.com. Alt er fylt ut, og alle lenkene er sjekket 20.11.2026: de virker, og antall studier stemmer.
+Send én e-post til hver skole, fra frem.studier@gmail.com. Alt er fylt ut, og alle lenkene er sjekket 20.11.2026: de virker, og antall studier stemmer.
 
 Når du har kjøpt domenet, bytt `https://frem-bay.vercel.app` med det nye før du sender. Den gamle lenken virker uansett.
 
@@ -28,7 +28,7 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-fremutd@gmail.com · 918 07 441
+frem.studier@gmail.com · 918 07 441
 
 ---
 
@@ -54,7 +54,7 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-fremutd@gmail.com · 918 07 441
+frem.studier@gmail.com · 918 07 441
 
 ---
 
@@ -80,7 +80,7 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-fremutd@gmail.com · 918 07 441
+frem.studier@gmail.com · 918 07 441
 
 ---
 
@@ -106,7 +106,7 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-fremutd@gmail.com · 918 07 441
+frem.studier@gmail.com · 918 07 441
 
 ---
 
@@ -130,7 +130,7 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-fremutd@gmail.com · 918 07 441
+frem.studier@gmail.com · 918 07 441
 
 ---
 
@@ -154,7 +154,7 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-fremutd@gmail.com · 918 07 441
+frem.studier@gmail.com · 918 07 441
 
 ---
 
@@ -178,7 +178,7 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-fremutd@gmail.com · 918 07 441
+frem.studier@gmail.com · 918 07 441
 
 ---
 
@@ -202,7 +202,7 @@ Kan dere sende denne videre til den som har ansvar for markedsføring hvis det i
 Vennlig hilsen
 Aksel Holden
 Frem
-fremutd@gmail.com · 918 07 441
+frem.studier@gmail.com · 918 07 441
 
 ---
 

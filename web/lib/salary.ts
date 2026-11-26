@@ -5,7 +5,7 @@ import data from "./salary.json";
 import { CAREERS, leadsTo } from "./careers";
 import type { Program, Source } from "./data";
 
-export type Pay = { code: string; name: string; median: number; low: number; high: number };
+export type Pay = { code: string; name: string; median: number; low: number; high: number; jobs: number | null };
 
 const GROUPS = data.groups as Record<string, Omit<Pay, "code">>;
 const JOBS = data.jobs as Record<string, string[]>;
@@ -16,6 +16,18 @@ export const PAY_SOURCE: Source = { label: `SSB, lønn etter yrke ${data.year}, 
 
 /** The occupation groups that cover these jobs, each once. */
 export const payOf = (slugs: string[]): Pay[] => [...new Set(slugs.flatMap((s) => JOBS[s] ?? []))].map((code) => ({ code, ...GROUPS[code] }));
+
+// Jobs whose SSB group is shared with other jobs or much wider than the job itself.
+// Their pay is still shown with the group's name, but a head count would mislead.
+const BROAD = new Set(["psykiater", "sosionom", "barnevernspedagog", "okonom", "sivilokonom", "kriminolog", "animator", "designer", "ingenior", "sivilingenior", "naturforvalter"]);
+
+/** What the jobs list sorts by: typical pay, and how many work in the job, where that is honest. */
+export function jobFacts(slug: string): { pay: number | null; low: number | null; jobs: number | null } {
+  const rows = payOf([slug]);
+  if (!rows.length) return { pay: null, low: null, jobs: null };
+  const jobs = BROAD.has(slug) || rows.some((r) => r.jobs === null) ? null : rows.reduce((n, r) => n + (r.jobs ?? 0), 0);
+  return { pay: Math.max(...rows.map((r) => r.median)), low: Math.min(...rows.map((r) => r.median)), jobs };
+}
 
 const TEACHERS = ["barnehagelaerer", "laerer", "lektor"];
 // "Ingeniør" is many jobs, so a study shows only the group its name points at.
