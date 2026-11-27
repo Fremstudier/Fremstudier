@@ -151,6 +151,8 @@ export function startWorld({ canvas, host, world: name, still, small, onReady, k
   const mood = LIGHT[plan.mood ?? "kveld"];
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: keep });
   let sharpness = Math.min(window.devicePixelRatio, small ? 1.5 : 1.75);
+  let slowSeen = 0;
+  let bigShadow = false;
   renderer.setPixelRatio(sharpness);
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = mood.exposure;
@@ -318,12 +320,19 @@ export function startWorld({ canvas, host, world: name, still, small, onReady, k
     sun.shadow.camera.updateProjectionMatrix();
     renderer.shadowMap.needsUpdate = true;
   };
+  // The tour keeps the sharpness the device has shown it can hold, so the flight stays fluid.
+  // Only a device that has not dropped any frames gets the extra-sharp version.
   const sharpen = (on: boolean) => {
-    const wanted = on ? Math.min(window.devicePixelRatio, 2) : sharpness;
-    renderer.setPixelRatio(wanted);
-    renderer.setSize(host.clientWidth, host.clientHeight, false);
-    if (small) return;
-    sun.shadow.mapSize.setScalar(on ? 4096 : 3072);
+    const roomy = on && !small && sharpness >= 1.75 && slowSeen === 0;
+    const wanted = roomy ? Math.min(window.devicePixelRatio, 2) : sharpness;
+    if (renderer.getPixelRatio() !== wanted) {
+      renderer.setPixelRatio(wanted);
+      renderer.setSize(host.clientWidth, host.clientHeight, false);
+    }
+    const big = roomy;
+    if (small || big === bigShadow) return;
+    bigShadow = big;
+    sun.shadow.mapSize.setScalar(big ? 4096 : 3072);
     sun.shadow.map?.dispose();
     sun.shadow.map = null;
   };
@@ -594,15 +603,19 @@ export function startWorld({ canvas, host, world: name, still, small, onReady, k
     t += Math.min(0.05, spent / 1000);
     last = at;
     // Slow device: draw a little softer rather than stutter.
-    if (++frames > 45) {
-      if (slow / frames > 0.3 && sharpness > 1) {
-        sharpness = Math.max(1, sharpness - 0.25);
+    // During the tour it checks twice as often, since a stutter there is what people notice.
+    if (++frames > (tour ? 24 : 45)) {
+      if (slow / frames > 0.25 && (sharpness > 1 || renderer.getPixelRatio() > 1)) {
+        sharpness = Math.max(1, Math.min(sharpness, renderer.getPixelRatio()) - 0.25);
         renderer.setPixelRatio(sharpness);
         renderer.setSize(host.clientWidth, host.clientHeight, false);
       }
       frames = slow = 0;
     }
-    if (spent > 24) slow++;
+    if (spent > 24) {
+      slow++;
+      slowSeen++;
+    }
     frame();
     raf = requestAnimationFrame(loop);
   };
