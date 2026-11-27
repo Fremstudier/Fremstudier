@@ -366,7 +366,7 @@ export function Explore({ fields, themes, cats }: {
               <p className="muted">Fjern et filter, eller søk bredere.</p>
             </>
           )}
-          {q.trim() && <Link className="btn" href="/inspirasjon" onClick={() => setInspire({ text: q, step: 99 })}>Finn studier ut fra det du skrev</Link>}
+          {q.trim() && <Link className="btn" href="/usikker" onClick={() => setInspire({ text: q, step: 99 })}>Finn studier ut fra det du skrev</Link>}
           <button className="btn alt" type="button" onClick={() => { setGrade({ raw: "", onlyFits: false }); router.replace(pathname, { scroll: false }); }}>Fjern alle filtre</button>
         </div>
       )}

@@ -3,7 +3,7 @@ import { CAREERS } from "@/lib/careers";
 import { PROGRAMS, UNIVERSITIES } from "@/lib/catalog";
 import { SITE_URL } from "@/lib/site";
 
-const PAGES = ["", "/utforsk", "/inspirasjon", "/idrett", "/usa", "/yrke", "/forklart", "/radgiver", "/universitet", "/topp", "/andre-veier", "/for-skoler", "/om", "/kontakt", "/hjelp", "/personvern", "/vilkar"];
+const PAGES = ["", "/utforsk", "/usikker", "/idrett", "/usa", "/yrke", "/forklart", "/radgiver", "/universitet", "/topp", "/andre-veier", "/for-skoler", "/om", "/kontakt", "/hjelp", "/personvern", "/vilkar"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [

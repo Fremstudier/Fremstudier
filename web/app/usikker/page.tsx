@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Fortell med egne ord hva du liker, så finner vi studier du kan se nærmere på.",
 };
 
-export default function InspirasjonPage() {
+export default function UsikkerPage() {
   return (
     <div className="wrap page narrow-page">
       <header className="page-head">

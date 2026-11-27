@@ -85,7 +85,7 @@ export default function Home() {
           <div className="feature-text">
             <h2 className="d2" id="usikker">Vet du ikke hva du vil?</h2>
             <p className="sub">Helt vanlig. Fortell med egne ord hva du liker, så leter vi gjennom alle studiene.</p>
-            <Link className="btn usikker-btn" href="/inspirasjon">Bli inspirert</Link>
+            <Link className="btn usikker-btn" href="/usikker">Finn noe som passer</Link>
           </div>
         </div>
       </section>

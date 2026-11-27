@@ -101,7 +101,7 @@ export default function AdvisorPage() {
           <li><b>Finn tre du ikke kjente.</b> La elevene åpne <Link href="/utforsk">Utforsk</Link>, velge et tema og finne tre studier de aldri har hørt om.</li>
           <li><b>Regn på egne poeng.</b> Gå gjennom <Link href="/forklart#poeng">slik regnes poeng</Link> sammen. Elevene kan prøve seg i <Link href="/utforsk?vis=karakterer">søket</Link> uten at noe lagres.</li>
           <li><b>Start med yrket.</b> Mange vet hva de vil bli, men ikke hva de må studere. <Link href="/yrke">Yrkessidene</Link> viser veien dit.</li>
-          <li><b>Start med testen.</b> For dem som ikke vet hva de vil, gir <Link href="/inspirasjon">inspirasjonstesten</Link> et sted å begynne.</li>
+          <li><b>Start med testen.</b> For dem som ikke vet hva de vil, gir testen på <Link href="/usikker">Usikker?</Link> et sted å begynne.</li>
         </ul>
       </section>
 

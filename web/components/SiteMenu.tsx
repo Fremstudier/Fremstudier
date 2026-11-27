@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/forklart", label: "Slik fungerer opptak" },
   { href: "/yrke", label: "Yrker" },
   { href: "/universitet", label: "Alle skolene" },
+  { href: "/usa", label: "Studere i USA" },
   { href: "/hjelp", label: "Flere som kan hjelpe" },
   { href: "/radgiver", label: "For rådgivere" },
   { href: "/for-skoler", label: "For skoler" },

@@ -9,13 +9,12 @@ import { SiteMenu } from "./SiteMenu";
 const NAV = [
   { href: "/", label: "Forside" },
   { href: "/utforsk", label: "Utforsk" },
-  { href: "/inspirasjon", label: "Inspirasjon" },
-  { href: "/usa", label: "USA" },
+  { href: "/usikker", label: "Usikker?" },
   { href: "/lagret", label: "Lagret" },
 ];
 
-// Desktop only: the phone's tab bar holds five, and these two are in the menu there.
-const NAV_WIDE = [...NAV, { href: "/forklart", label: "Forklart" }, { href: "/radgiver", label: "Rådgiver" }];
+// Desktop only: on the phone these are in the menu instead, to keep the tab bar short.
+const NAV_WIDE = [...NAV.slice(0, 3), { href: "/usa", label: "USA" }, ...NAV.slice(3), { href: "/forklart", label: "Forklart" }, { href: "/radgiver", label: "Rådgiver" }];
 
 function useIsCurrent() {
   const pathname = usePathname();

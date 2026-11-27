@@ -17,7 +17,7 @@ export default function NotFound() {
         </form>
         <p className="lost-links">
           <Link href="/utforsk">Utforsk utdanninger</Link>
-          <Link href="/inspirasjon">Bli inspirert</Link>
+          <Link href="/usikker">Usikker på hva du vil?</Link>
           <Link href="/">Til forsiden</Link>
         </p>
       </div>

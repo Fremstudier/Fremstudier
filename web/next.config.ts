@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
   // The US school and study pages are gone; their links lead to the guide.
   async redirects() {
     return [
+      { source: "/inspirasjon", destination: "/usikker", permanent: true },
       { source: "/universitet/:id(ucla|utexas|uw)", destination: "/usa", permanent: true },
       { source: "/studie/:id((?:ucla|utexas|uw)-.*)", destination: "/usa", permanent: true },
     ];

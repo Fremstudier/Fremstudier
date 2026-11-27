@@ -15,7 +15,7 @@ export default function UtforskPage() {
     <div className="wrap page">
       <header className="page-head">
         <h1 className="d2">Hva vil du utdanne deg til?</h1>
-        <p className="sub">Velg en utdanning, så ser du hvor du kan ta den og hva karakterene rekker til. Eller se <Link href="/universitet">skolene</Link>, <Link href="/yrke">yrkene</Link>, <Link href="/topp">de mest ettertraktede</Link>, eller <Link href="/inspirasjon">bli inspirert</Link> hvis du ikke vet hva du vil.</p>
+        <p className="sub">Velg en utdanning, så ser du hvor du kan ta den og hva karakterene rekker til. Eller se <Link href="/universitet">skolene</Link>, <Link href="/yrke">yrkene</Link>, <Link href="/topp">de mest ettertraktede</Link>, eller <Link href="/usikker">få forslag</Link> hvis du ikke vet hva du vil.</p>
         <Spot name="signpost" />
       </header>
       <Suspense fallback={<p className="muted">Laster studier …</p>}>
