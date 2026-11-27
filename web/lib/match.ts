@@ -20,7 +20,7 @@ export type Wish = {
   exact?: string[];
 };
 
-type Concept = { id: string; label: string; say: string[]; find: string[]; fields?: Field[] };
+export type Concept = { id: string; label: string; say: string[]; find: string[]; fields?: Field[]; skip?: string[] };
 
 // `say` is how people put it, `find` is how studies put it. Both match the start of a
 // word; a trailing $ means the whole word, for short words like "mat" and "it".
@@ -39,11 +39,11 @@ export const CONCEPTS: Concept[] = [
   { id: "kode", label: "koding og data", say: ["kode", "koding", "programmer", "datamaskin", "pc$", "data$", "nettside", "app$", "apper", "software", "it$", "teknologi", "tech"], find: ["informatikk", "programmering", "data", "datateknologi", "ikt", "informasjonsteknologi", "digital"], fields: ["IT og informatikk"] },
   { id: "ki", label: "kunstig intelligens", say: ["ki$", "ai$", "kunstig intelligens", "chatgpt", "maskinlæring", "robot"], find: ["kunstig", "maskinlæring", "robotikk", "kybernetikk", "datavitenskap"] },
   { id: "hack", label: "datasikkerhet", say: ["hack", "cyber", "datasikkerhet", "sikkerhet på nett"], find: ["cybersikkerhet", "datasikkerhet", "informasjonssikkerhet"] },
-  { id: "spill", label: "spill", say: ["gaming", "gamer", "game$", "dataspill", "videospill", "spill$", "spillutvikl", "minecraft", "fortnite", "roblox", "nintendo", "playstation"], find: ["spill", "animasjon", "e-sport"] },
+  { id: "spill", label: "spill", say: ["gaming", "gamer", "game$", "dataspill", "videospill", "spill$", "spillutvikl", "minecraft", "fortnite", "roblox", "nintendo", "playstation"], find: ["spill", "animasjon", "e-sport"], skip: ["skuespill"] },
   { id: "tegne", label: "tegning og animasjon", say: ["tegn", "male$", "maler", "kunst", "anime", "manga", "tegneserie", "animasjon", "illustr"], find: ["animasjon", "kunst$", "kunstfag", "illustrasjon", "grafisk", "visuell", "tegning"], fields: ["Kunst og musikk"] },
   { id: "design", label: "design", say: ["design", "form$", "interiør", "mote", "klær", "sy$", "sying", "stil$"], find: ["design", "mote", "interaksjonsdesign", "grafisk"] },
   { id: "bygg", label: "bygg og arkitektur", say: ["hus$", "bygg", "snekker", "arkitekt", "bruer", "tegne hus", "bolig", "by$", "byer"], find: ["arkitektur", "bygg", "byplanlegging", "landskapsarkitektur", "konstruksjon", "eiendom"] },
-  { id: "maskin", label: "maskiner og biler", say: ["bil$", "biler", "motor", "maskin", "mekke", "skru", "fikse", "fly$", "flyet", "pilot", "drone", "tog$", "bygge ting", "lage ting", "oppfinn"], find: ["maskin", "flyingeniør", "mekatronikk", "produktutvikling", "industriell"], fields: ["Teknologi og ingeniør"] },
+  { id: "maskin", label: "maskiner og biler", say: ["bil$", "biler", "motor", "maskin", "mekke", "skru", "fikse", "fly$", "flyet", "pilot", "drone", "tog$", "bygge ting", "lage ting", "oppfinn"], find: ["maskin", "flyingeniør", "mekatronikk", "produktutvikling", "industriell"], fields: ["Teknologi og ingeniør"], skip: ["maskinlæring", "datamaskin"] },
   { id: "hender", label: "praktisk arbeid", say: ["hendene", "håndverk", "praktisk", "snekre", "sløyd", "keramikk", "strikk"], find: ["håndverk", "handverk", "bygghandverk", "yrkesfaglærer", "maskin", "bygg"] },
   { id: "strom", label: "elektronikk", say: ["elektr", "strøm", "kretser", "lodde"], find: ["elektro", "elektronikk", "elkraft", "kommunikasjonsteknologi"] },
   { id: "matte", label: "matematikk", say: ["matte", "matematikk", "tall$", "tallene", "regne", "formler", "statistikk", "algebra", "puslespill", "gåter", "logikk"], find: ["matematikk", "statistikk", "data science", "fysikk", "samfunnsøkonomi"], fields: ["Matte og naturfag"] },
@@ -51,7 +51,8 @@ export const CONCEPTS: Concept[] = [
   { id: "bio", label: "biologi og kjemi", say: ["biologi", "kjemi", "celler", "dna$", "gener", "lab$", "laboratorium", "eksperiment", "forske", "forsker", "vitenskap"], find: ["biologi", "kjemi", "bioteknologi", "molekylær", "biokjemi", "biovitenskap", "bioingeniør"], fields: ["Matte og naturfag"] },
   { id: "mat", label: "mat", say: ["mat$", "maten", "lage mat", "bake", "baking", "kokk", "restaurant", "kosthold", "ernæring", "sunn"], find: ["ernæring", "matvitenskap", "kosthold", "mat$", "gastronomi", "hotell"] },
   { id: "reise", label: "reising og kultur", say: ["reise", "reiser", "reising", "utland", "andre land", "turisme", "turist", "hotell", "andre kulturer", "kultur"], find: ["reiseliv", "hotell", "internasjonal", "sosialantropologi", "antropologi", "utviklingsstudier"], fields: ["Reiseliv"] },
-  { id: "penger", label: "penger og økonomi", say: ["penger", "aksje", "krypto", "tjene godt", "tjene mye", "økonomi", "bank", "investere", "rik$", "finans"], find: ["økonomi", "finans", "bedriftsøkonomi", "siviløkonom", "revisjon", "regnskap", "samfunnsøkonomi"], fields: ["Økonomi og ledelse"] },
+  { id: "penger", label: "penger og økonomi", say: ["penger", "aksje", "krypto", "tjene godt", "tjene mye", "økonomi", "økonom$", "bank", "investere", "investering", "investor", "rik$", "finans", "megler", "meglar", "børs", "trader", "trading", "fond$", "fondet", "fonds", "kapital", "formue", "revisor", "regnskap", "venture", "valuta"], find: ["finans", "siviløkonom", "økonomi og administrasjon", "bedriftsøkonomi", "økonomi", "regnskap", "revisjon", "samfunnsøkonomi"], fields: ["Økonomi og ledelse"] },
+  { id: "eiendom", label: "eiendom og bolig", say: ["eiendom", "megler", "meglar", "boligsalg", "selge hus", "selge boliger", "utleie"], find: ["eiendomsmegling", "eiendom"], fields: ["Økonomi og ledelse"] },
   { id: "bedrift", label: "egen bedrift og ledelse", say: ["gründer", "starte bedrift", "egen bedrift", "bedrift", "lede", "leder", "sjef", "salg", "selge", "markedsføring", "reklame", "influenser", "business"], find: ["entreprenørskap", "innovasjon", "ledelse", "markedsføring", "administrasjon", "organisasjon"], fields: ["Økonomi og ledelse"] },
   { id: "lov", label: "jus og rettferdighet", say: ["rettferdig", "jus$", "juss", "lov$", "lover", "advokat", "dommer", "rettighet", "menneskerett"], find: ["rettsvitenskap", "jus", "juss", "menneskerett", "advokat"], fields: ["Jus og politi"] },
   { id: "krim", label: "politi og krim", say: ["politi", "krim", "krimserie", "etterforsk", "detektiv", "forbrytelse", "kriminal", "fengsel"], find: ["politi$", "politiutdanning", "kriminologi", "kriminalomsorg", "toll"], fields: ["Jus og politi"] },
@@ -69,7 +70,7 @@ export const CONCEPTS: Concept[] = [
 
 const byId = new Map(CONCEPTS.map((c) => [c.id, c]));
 
-const STOP = new Set(`jeg meg min mitt mine du deg vi oss er var være blir bli ble har hadde å og i på til fra med for om av en et ei den det de som at så men eller også bare veldig mye litt noe noen ting alt alle hva hvordan hvor hvorfor når kan kunne vil ville skal skulle må burde liker like elsker digger syns synes tror vet tenker tenke interessert interessen opptatt god flink best bedre dårlig studere studie studiet studier student jobbe jobb jobben yrke drømmer drøm ønsker ønske gjerne helst kanskje egentlig ganske sånn slik dette denne her der da nå aldri alltid mange fler flere mer mest andre annet annen få gjøre gjør lage holde med ha gå være in the and of nær nærme hjemme hos ved folk mennesker person personer helt vet fritid fritiden tid tiden dag dagen dagene uke helg helgen`.split(" "));
+export const STOP = new Set(`jeg meg min mitt mine du deg vi oss er var være blir bli ble har hadde å og i på til fra med for om av en et ei den det de som at så men eller også bare veldig mye litt noe noen ting alt alle hva hvordan hvor hvorfor når kan kunne vil ville skal skulle må burde liker like elsker digger syns synes tror vet tenker tenke interessert interessen opptatt god flink best bedre dårlig studere studie studiet studier student jobbe jobb jobben yrke drømmer drøm ønsker ønske gjerne helst kanskje egentlig ganske sånn slik dette denne her der da nå aldri alltid mange fler flere mer mest andre annet annen få gjøre gjør lage holde med ha gå være in the and of nær nærme hjemme hos ved folk mennesker person personer helt vet fritid fritiden tid tiden dag dagen dagene uke helg helgen`.split(" "));
 
 const NOT = /(?<![a-zæøå])(ikke|hater|hate|misliker|avskyr|orker ikke|uten|ingen|slipper|unngå|dårlig i|svak i)\s+([^,.;!?]*?)(?=\s+(?:men|bare|liker|elsker|vil|og jeg|jeg)\b|[,.;!?]|$)/g;
 
@@ -97,7 +98,7 @@ const hit = (term: string, list: string[]) => {
   return list.some((w) => w.startsWith(term) || (term.length >= 8 && w.includes(term)));
 };
 
-const said = (term: string, list: string[]) =>
+export const said = (term: string, list: string[]) =>
   term.endsWith("$") ? list.includes(term.slice(0, -1)) : list.some((w) => w.startsWith(term));
 
 export function indexRows(rows: StudyRow[]): Indexed[] {
@@ -122,7 +123,7 @@ function distance(a: string, b: string) {
   return prev[b.length];
 }
 
-const near = (a: string, b: string) => {
+export const near = (a: string, b: string) => {
   const room = a.length >= 10 ? 2 : a.length >= 5 ? 1 : 0;
   return room > 0 && Math.abs(a.length - b.length) <= room && distance(a, b) <= room;
 };
