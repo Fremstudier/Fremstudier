@@ -253,7 +253,6 @@ export function Explore({ fields, themes, cats }: {
         </div>
       )}
 
-      {theme && <p className="theme-text">{theme.text}</p>}
       {krav && REQS[krav] && <p className="theme-text">{REQS[krav].text}</p>}
 
       {!showFilters && active > 0 && (

@@ -10,6 +10,8 @@ import { ACTIVE_THEMES, STUDY_ITEMS } from "@/lib/catalog";
 import { FAQ } from "@/lib/data";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/site";
+import { SearchBox } from "@/components/SearchBox";
+import { SUGGESTIONS } from "@/lib/suggest";
 import "./home.css";
 
 const NO_STUDIES = STUDY_ITEMS.filter((s) => s.country === "Norge").length;
@@ -23,7 +25,7 @@ function Search({ id }: { id: string }) {
   return (
     <form className="search" role="search" action="/utforsk">
       <label htmlFor={id} className="sr-only">Hva vil du studere eller bli?</label>
-      <input className="search-input" id={id} name="q" placeholder="Hva vil du studere eller bli?" autoComplete="off" />
+      <SearchBox id={id} suggestions={SUGGESTIONS} placeholder="Hva vil du studere eller bli?" />
       <button className="btn" type="submit">Søk</button>
     </form>
   );
