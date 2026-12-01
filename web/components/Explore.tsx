@@ -4,14 +4,14 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { EduCat, StudyItem } from "@/lib/catalog";
-import { findCareers, leadsTo, searchWords, totalYears } from "@/lib/careers";
+import { findCareers, searchWords, totalYears } from "@/lib/careers";
+import { search } from "@/lib/search";
 import { Hero3D } from "@/components/Hero3D";
 import { SECTION_WORLD } from "@/components/sectionWorld";
 import { Mini, SECTION_MINI } from "@/components/Spots";
 import { SECTIONS } from "@/lib/educations";
 import { setInspire } from "@/lib/inspire";
-import { conceptRank, readSearch, startsWord, wordsOf } from "@/lib/meaning";
-import { OUTSIDE_SO, PHOTOS, SCHOOL_ALIASES, THEMES, fitOf, fmtGrade, inTheme, parseGrade, requirements, type Country, type Field } from "@/lib/data";
+import { OUTSIDE_SO, PHOTOS, THEMES, fitOf, fmtGrade, inTheme, parseGrade, requirements, type Country, type Field } from "@/lib/data";
 import { setGrade, useGrade } from "@/lib/grade";
 import { REQS } from "@/lib/requirements";
 import { CampusThumb } from "./CampusPhoto";
@@ -26,8 +26,8 @@ const formOf = (s: StudyItem) => [s.online && "nettbasert", s.blended && !s.onli
 
 // Starts with kinds of education; opening one shows where and what, with filters.
 // Filters live in the URL so a search can be shared and the back button works;
-// grades never do. Order is A–Å, or best fit first when a search is read for its
-// meaning; paid visibility never changes it.
+// grades never do. Order is A–Å, or best fit to the words the visitor typed;
+// paid visibility never changes it.
 export function Explore({ fields, themes, cats }: {
   fields: Field[];
   themes: { slug: string; title: string; count: number }[];
@@ -75,38 +75,11 @@ export function Explore({ fields, themes, cats }: {
   const typed = searchWords(q);
   const careers = findCareers(q);
   const outside = typed.map((w) => OUTSIDE_SO[w]).find(Boolean);
-  const shorts = [...new Set(items.map((s) => s.uniShort))];
-  // A word found in study names means those studies, not a whole subject area.
-  const names = items.map((s) => s.name.toLowerCase());
-  const namedExactly = new Set(typed.filter((w) => names.some((n) => n.split(/[^a-zæøå0-9]+/).includes(w))));
-  const inNames = new Set(typed.filter((w) => names.some((n) => n.includes(w))));
-  // A short name means that school: "inn" should not find every "innovasjon".
-  const matches = (s: StudyItem, w: string) => {
-    // A job's name means the studies that lead there, not everything with those letters.
-    const jobs = findCareers(w);
-    if (jobs.length && !namedExactly.has(w)) return jobs.some((c) => leadsTo(c, s));
-    const known = shorts.includes(w) || Object.values(SCHOOL_ALIASES).flat().includes(w);
-    if (s.uniShort === w || SCHOOL_ALIASES[s.uni]?.includes(w)) return true;
-    if (known && w.length <= 4) return s.name.toLowerCase().split(/\W+/).includes(w);
-    return `${s.name} ${s.uniName} ${s.loc}${inNames.has(w) ? "" : ` ${s.field}`}`.toLowerCase().includes(w);
-  };
-  // Words that are not in any study name, like "aksje megler", are read for their meaning.
-  const vocab = [...new Set(names.flatMap(wordsOf))].filter((w) => w.length >= 5);
-  const reading = q.trim() && items.length
-    ? readSearch(q, (w) => items.filter((s) => matches(s, w)).length, (w) => findCareers(w).length > 0, vocab)
-    : { parts: [], ignored: [], concepts: [] };
-  type Part = (typeof reading.parts)[number];
-  // A word read for its meaning only counts as written when it starts a word in the name.
-  const asWritten = (s: StudyItem, p: Part) => p.direct && (p.concepts.length ? startsWord(s.name, p.word) : matches(s, p.word));
-  const fitsPart = (s: StudyItem, p: Part) => asWritten(s, p) || p.concepts.some((c) => conceptRank(c, s.name) !== null);
-  // How well a study fits what the words mean, lower first.
-  const rankOf = (s: StudyItem) => reading.parts.reduce((n, p) =>
-    !p.concepts.length || asWritten(s, p) ? n : n + Math.min(...p.concepts.map((c) => conceptRank(c, s.name) ?? 99)), 0);
-  // Every word must fit. When the meanings never meet ("ta vare på miljøet"), any one will do.
-  const meaningOnly = reading.parts.filter((p) => p.concepts.length && !p.direct);
-  const strict = (s: StudyItem) => reading.parts.every((p) => fitsPart(s, p));
-  const loose = (s: StudyItem) => reading.parts.every((p) => meaningOnly.includes(p) || fitsPart(s, p)) && meaningOnly.some((p) => fitsPart(s, p));
-  const wordsFit = meaningOnly.length > 1 && items.filter(strict).length < 3 ? loose : strict;
+  // The search itself lives in lib/search.ts, where it is tested with real searches.
+  const found = search(items, q);
+  const { reading } = found;
+  // Words read as another word, like "pskologi" as "psykologi", so the visitor sees why.
+  const fixed = reading.parts.filter((p) => p.direct && !typed.some((w) => w.includes(p.word))).map((p) => p.word);
   const placeOf = (s: StudyItem) => s.county ?? s.country;
   const base = items.filter((s) => {
     if (edu && s.edu !== edu.slug) return false;
@@ -116,10 +89,7 @@ export function Explore({ fields, themes, cats }: {
     if (school && s.uni !== school) return false;
     if (theme && !inTheme(s.name, theme)) return false;
     if (krav && s.reqCode !== krav) return false;
-    if (reading.parts.length) {
-      if (s.field.toLowerCase() !== q.trim().toLowerCase() && !wordsFit(s)) return false;
-    }
-    return true;
+    return !q.trim() || found.fits(s);
   });
 
   const list = base.filter((s) => (!place || placeOf(s) === place) && (!named || s.name === named));
@@ -146,9 +116,7 @@ export function Explore({ fields, themes, cats }: {
         if (!pa !== !pb) return pa ? -1 : 1;
         return sort === "lavest" ? pa - pb : pb - pa;
       })
-    : reading.concepts.length
-      ? [...filtered].sort((a, b) => rankOf(a) - rankOf(b))
-      : filtered;
+    : found.order(filtered);
 
   const world = edu ? SECTION_WORLD[edu.section] : undefined;
 
@@ -281,6 +249,12 @@ export function Explore({ fields, themes, cats }: {
         </ul>
       )}
 
+      {(fixed.length > 0 || found.filters.length > 0) && (
+        <p className="theme-text">
+          {fixed.length > 0 && <>Viser treff for «{fixed.join(" ")}». </>}
+          {found.filters.length > 0 && <>Bare {found.filters.join(", ")}.</>}
+        </p>
+      )}
       {reading.concepts.length > 0 && (
         <p className="theme-text">
           Viser studier om {reading.concepts.map((c) => c.label).join(" og ")}
@@ -335,7 +309,7 @@ export function Explore({ fields, themes, cats }: {
       <div className="sort-row">
         <label htmlFor="sort">Sorter</label>
         <select className="input select" id="sort" value={sort} onChange={(e) => set("sorter", e.target.value)}>
-          <option value="">A–Å</option>
+          <option value="">{q.trim() ? "Best treff" : "A–Å"}</option>
           <option value="hoyest">Høyest poenggrense</option>
           <option value="lavest">Lavest poenggrense</option>
           <option value="sokt">Flest førstevalg per plass</option>

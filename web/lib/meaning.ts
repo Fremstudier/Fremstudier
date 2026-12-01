@@ -10,7 +10,7 @@ const FILLER = new Set("bli blir jobbe jobb yrke studere drømmer ønsker innen 
 
 /** The subjects one word points to: "aksjemegler" and "aksjer" both mean money. */
 export function conceptsOf(word: string, typos = false): Concept[] {
-  const hits = singles.filter(([s]) => said(s, [word]) || (typos && !s.endsWith("$") && s.length >= 5 && near(word, s)));
+  const hits = singles.filter(([s, c]) => !c.skip?.some((x) => word.startsWith(x)) && (said(s, [word]) || (typos && !s.endsWith("$") && s.length >= 5 && near(word, s))));
   return [...new Set(hits.map(([, c]) => c))];
 }
 
@@ -20,11 +20,34 @@ export function conceptRank(c: Concept, name: string): number | null {
   if (c.skip?.some((x) => n.includes(x))) return null;
   const list = wordsOf(n);
   const i = c.find.findIndex((f) => (f.endsWith("$") ? list.includes(f.slice(0, -1)) : n.includes(f)));
-  return i < 0 ? null : i;
+  if (i < 0) return null;
+  // The whole word fits best, then the start of a word ("medisinsk"), then inside one ("akvamedisin").
+  const f = c.find[i];
+  if (f.endsWith("$") || list.includes(f)) return i;
+  return startsWord(n, f) ? i + 0.25 : i + 0.5;
 }
+
+// "laerer" and "okonomi" from a keyboard without æ, ø and å.
+const ASCII: [RegExp, string][] = [[/ae/g, "æ"], [/oe/g, "ø"], [/aa/g, "å"]];
+const nordic = (w: string) => ASCII.reduce((x, [from, to]) => x.replace(from, to), w);
 
 /** A word that starts a word in the name: "programmering" yes, "hjelpe" in "medhjelpere" no. */
 export const startsWord = (name: string, w: string) => wordsOf(name).some((x) => x.startsWith(w));
+
+/** "maskiningeniør" is "maskin" and "ingeniør"; "idrettspsykologi" may drop the joining s. */
+function splitCompound(w: string, foundAsIs: (w: string) => number, together: (ws: string[]) => number, vocab: string[]) {
+  // Each half must start a real word in some name: "maskin" and "ingeniør", not "maski" and "ningeniør".
+  const real = (x: string) => vocab.some((v) => v.startsWith(x));
+  for (let i = 4; i <= w.length - 4; i++) {
+    const right = w.slice(i);
+    if (!real(right)) continue;
+    for (const left of [w.slice(0, i), w.slice(0, i).replace(/[se]$/, "")]) {
+      if (left.length < 4 || STOP.has(left) || !real(left) || !foundAsIs(left) || !foundAsIs(right)) continue;
+      if (together([left, right]) > 0) return [left, right];
+    }
+  }
+  return null;
+}
 
 export type Part = { word: string; concepts: Concept[]; direct: boolean };
 export type Reading = { parts: Part[]; ignored: string[]; concepts: Concept[] };
@@ -35,7 +58,7 @@ export type Reading = { parts: Part[]; ignored: string[]; concepts: Concept[] };
  * typo of a word in the catalogue is read as that word. A word that means nothing is
  * left out, as long as something else in the search was understood.
  */
-export function readSearch(q: string, foundAsIs: (w: string) => number, isJob: (w: string) => boolean, vocab: string[]): Reading {
+export function readSearch(q: string, foundAsIs: (w: string) => number, isJob: (w: string) => boolean, vocab: string[], together: (ws: string[]) => number = () => 0): Reading {
   const all = wordsOf(q);
   const joined = all.join(" ");
   const parts: Part[] = [];
@@ -52,8 +75,23 @@ export function readSearch(q: string, foundAsIs: (w: string) => number, isJob: (
     if (used.has(w) || STOP.has(w) || FILLER.has(w)) continue;
     used.add(w);
     const n = foundAsIs(w);
-    const concepts = isJob(w) ? [] : conceptsOf(w);
+    const job = isJob(w);
+    // A job with no study here, like pilot: keep the word, so the page can say where the road goes.
+    if (job && !n) { parts.push({ word: w, concepts: [], direct: true }); continue; }
+    if (!n) {
+      const fixedNordic = nordic(w);
+      if (fixedNordic !== w && foundAsIs(fixedNordic) > 0) { parts.push({ word: fixedNordic, concepts: [], direct: true }); continue; }
+      // A small typo of a word in the catalogue, before the word is read for its meaning.
+      const typo = w.length >= 5 ? vocab.find((v) => v.length >= 5 && near(w, v) && foundAsIs(v) > 0) : undefined;
+      if (typo) { parts.push({ word: typo, concepts: [], direct: true }); continue; }
+      // A compound no name has, like "maskiningeniør": both halves, when some study has both.
+      const split = splitCompound(w, foundAsIs, together, vocab);
+      if (split) { split.forEach((x) => parts.push({ word: x, concepts: [], direct: true })); continue; }
+    }
+    const concepts = job ? [] : conceptsOf(w);
     // Few hits as written ("programmering" finds four) gets the whole subject too.
+    // Two or three letters, like "jus" or "it", are found only as whole words, so the subject comes too.
+    if (n > 0 && concepts.length && w.length <= 3) { parts.push({ word: w, concepts, direct: true }); continue; }
     if (n >= 5 || (n > 0 && !concepts.length)) { parts.push({ word: w, concepts: [], direct: true }); continue; }
     if (concepts.length) { parts.push({ word: w, concepts, direct: n > 0 }); continue; }
     const fixed = w.length >= 5 ? vocab.find((v) => near(w, v)) : undefined;

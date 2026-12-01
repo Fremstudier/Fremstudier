@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useState } from "react";
+import { near } from "@/lib/match";
 import type { Suggestion } from "@/lib/suggest";
 
 const MAX = 6;
@@ -14,6 +15,8 @@ function score(s: Suggestion, q: string) {
   if (title.split(/[\s-]+/).some((w) => w.startsWith(q))) return 1;
   if (s.words.some((w) => w.startsWith(q))) return 2;
   if (q.length >= 3 && title.includes(q)) return 3;
+  // A small typo, like "sykeplier" or "psykolgi", still finds the word.
+  if (q.length >= 5 && [...title.split(/[\s,-]+/), ...s.words].some((w) => near(q, w) || (w.length > q.length && near(q, w.slice(0, q.length))))) return 4;
   return -1;
 }
 
