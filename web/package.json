@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:search": "NODE_OPTIONS=--conditions=react-server tsx scripts/test-search.ts"
   },
   "dependencies": {
     "@opentelemetry/api-logs": "^0.223.0",
@@ -27,6 +28,7 @@
     "@types/three": "^0.170.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }
