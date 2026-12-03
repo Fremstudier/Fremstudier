@@ -11,18 +11,14 @@ import { SECTION_WORLD } from "@/components/sectionWorld";
 import { Mini, SECTION_MINI } from "@/components/Spots";
 import { SECTIONS } from "@/lib/educations";
 import { setInspire } from "@/lib/inspire";
-import { OUTSIDE_SO, PHOTOS, THEMES, fitOf, fmtGrade, inTheme, parseGrade, requirements, type Country, type Field } from "@/lib/data";
+import { OUTSIDE_SO, THEMES, fitOf, fmtGrade, inTheme, parseGrade, requirements, type Country, type Field } from "@/lib/data";
 import { setGrade, useGrade } from "@/lib/grade";
 import { REQS } from "@/lib/requirements";
-import { CampusThumb } from "./CampusPhoto";
+import { StudyCard } from "./StudyCard";
 import { GradeFields } from "./GradeFields";
-import { StateIcon } from "./StateIcon";
 
 const DEGREES = ["Bachelor", "Årsstudium", "Master", "Profesjonsstudium", "Fagskole"];
 const PAGE = 30;
-
-// What tells apart studies with the same name at the same place.
-const formOf = (s: StudyItem) => [s.online && "nettbasert", s.blended && !s.online && "samlinger", s.partTime && "deltid", s.start === 1 && "start i januar"].filter(Boolean).map((t) => ` · ${t}`).join("");
 
 // Starts with kinds of education; opening one shows where and what, with filters.
 // Filters live in the URL so a search can be shared and the back button works;
@@ -119,6 +115,7 @@ export function Explore({ fields, themes, cats }: {
     : found.order(filtered);
 
   const world = edu ? SECTION_WORLD[edu.section] : undefined;
+  const catOf = new Map(cats.map((c) => [c.slug, c]));
 
   return (
     <div className="explore">
@@ -323,29 +320,10 @@ export function Explore({ fields, themes, cats }: {
         <p className="muted">{failed ? "Vi fikk ikke hentet studiene. Last siden på nytt." : "Henter studiene …"}</p>
       ) : visible.length ? (
         <>
-          <ul className="study-list">
-            {visible.slice(0, shown).map((s) => {
-              const f = fit(s);
-              return (
-                <li key={s.id}>
-                  <Link className={`study-row${PHOTOS[s.uni] ? " has-thumb" : ""}`} href={`/studie/${s.id}`}>
-                    {PHOTOS[s.uni] && <CampusThumb photo={PHOTOS[s.uni]} />}
-                    <span className="study-main">
-                      <b>{s.name}</b>
-                      <span>{s.uniName}, {s.loc}{formOf(s)}</span>
-                    </span>
-                    <span className="study-meta">
-                      {sort === "fullfort" && s.done !== undefined ? <span className="pts">{s.done} % fullfører</span> : null}
-                      {sort === "sokt" && s.firstPer ? <span className="pts">{fmtGrade(s.firstPer)} per plass</span> : null}
-                      {sort && sort !== "fullfort" && sort !== "sokt" && s.points ? <span className="pts">{fmtGrade(s.points)} poeng</span> : null}
-                      <span>{s.deg === "Årsstudium" ? "1 år" : `${s.deg}, ${s.yrs} år`}</span>
-                      {f && <span className={`state ${f.state}`}><StateIcon state={f.state} />{f.text}</span>}
-                    </span>
-                    <svg className="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-                  </Link>
-                </li>
-              );
-            })}
+          <ul className="study-cards">
+            {visible.slice(0, shown).map((s) => (
+              <StudyCard key={s.id} s={s} cat={catOf.get(s.edu)} fit={fit(s)} sort={sort} />
+            ))}
           </ul>
           {shown < visible.length && (
             <button className="btn alt more-btn" type="button" onClick={() => setShown(shown + PAGE)}>

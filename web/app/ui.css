@@ -617,3 +617,41 @@
   .week-says div { grid-template-columns: minmax(0, 1fr); }
   .week-meter { width: 90px; }
 }
+
+/* ---------- study results as cards: same facts in the same spot, so they compare at a glance ---------- */
+.study-cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 20px; margin-top: 8px; }
+.study-card { display: flex; flex-direction: column; min-width: 0; background: var(--field); border: 1px solid var(--rule); border-radius: 20px; overflow: hidden;
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .study-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px -18px rgba(31, 27, 23, 0.35); }
+  .study-card:hover .sc-media img { transform: scale(1.03); }
+}
+.sc-media { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: var(--ground-2); overflow: hidden; }
+.sc-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease-out); }
+.sc-media .mini { width: 46%; max-width: 168px; }
+.sc-place { position: absolute; left: 12px; bottom: 12px; padding: 5px 11px; border-radius: 999px; background: rgba(251, 248, 241, 0.94); color: var(--ink);
+  font: 600 0.8125rem/1.2 var(--f-text); box-shadow: 0 2px 8px rgba(31, 27, 23, 0.12); }
+.sc-body { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; flex: 1; }
+.sc-school { color: var(--muted); font-size: 0.875rem; line-height: 1.3; }
+.sc-title { font: 650 1.1875rem/1.25 var(--f-text); letter-spacing: -0.01em; }
+.sc-title a { color: var(--ink); }
+.sc-form { color: var(--muted); font-size: 0.8125rem; }
+.sc-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 2px; }
+.sc-facts > div { padding: 10px 12px; border-radius: 14px; background: var(--ground); min-width: 0; }
+.sc-facts dt { color: var(--muted); font-size: 0.75rem; line-height: 1.3; }
+.sc-facts dd { margin-top: 2px; font: 700 1.25rem/1.2 var(--f-text); color: var(--ink); font-variant-numeric: tabular-nums; }
+.sc-facts dd.word { font-size: 0.9375rem; font-weight: 650; padding-top: 3px; }
+.sc-facts dd span { font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
+.sc-jobs { margin-top: 6px; }
+.sc-label { color: var(--muted); font-size: 0.75rem; margin-bottom: 6px; }
+.sc-jobs ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.sc-jobs li a, .sc-more { display: inline-block; padding: 5px 10px; border-radius: 999px; background: var(--tint); color: var(--deep); font: 500 0.8125rem/1.2 var(--f-text); }
+.sc-more { background: var(--ground-2); color: var(--muted); }
+.sc-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 14px; flex-wrap: wrap; }
+.sc-foot .state { font-size: 0.875rem; white-space: normal; }
+.sc-btn { min-height: 44px; padding: 0 18px; gap: 6px; margin-left: auto; }
+@media (max-width: 640px) {
+  .study-cards { gap: 16px; }
+  .sc-media { aspect-ratio: 5 / 2; }
+  .sc-media .mini { width: 34%; }
+}
