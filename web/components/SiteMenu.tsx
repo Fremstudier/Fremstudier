@@ -58,6 +58,10 @@ export function SiteMenu() {
             <Link href="/personvern" onClick={close}>Personvern</Link>
             <Link href="/vilkar" onClick={close}>Vilkår</Link>
           </p>
+          <a className="menu-social" href="https://www.instagram.com/fremstudier.no/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></svg>
+            <span>Følg oss på Instagram</span>
+          </a>
         </div>
       </dialog>
     </>
