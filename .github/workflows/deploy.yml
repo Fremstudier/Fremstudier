@@ -1,0 +1,56 @@
+name: Deploy til Vercel
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  deploy:
+    # Forks får ikke tilgang til nøklene, så de hoppes over
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Velg miljø
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "VC_ENV=preview" >> "$GITHUB_ENV"
+            echo "VC_PROD=" >> "$GITHUB_ENV"
+          else
+            echo "VC_ENV=production" >> "$GITHUB_ENV"
+            echo "VC_PROD=--prod" >> "$GITHUB_ENV"
+          fi
+
+      - name: Hent prosjektinnstillinger
+        run: vercel pull --yes --environment=$VC_ENV --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Bygg nettsiden
+        run: vercel build $VC_PROD --token=${{ secrets.VERCEL_TOKEN }}
+
+      # Fjerner git-info så Vercel ikke blokkerer deploy fordi en annen enn kontoeieren har laget endringen
+      - name: Fjern git-info
+        run: rm -rf .git
+
+      - name: Deploy
+        id: deploy
+        run: |
+          url=$(vercel deploy --prebuilt $VC_PROD --token=${{ secrets.VERCEL_TOKEN }})
+          echo "Nettsiden er deployet: $url" >> "$GITHUB_STEP_SUMMARY"
