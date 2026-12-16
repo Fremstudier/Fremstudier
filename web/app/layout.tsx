@@ -56,7 +56,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <li><Link href="/forklart">Slik fungerer opptak</Link></li>
               <li><Link href="/om">Om oss</Link></li>
               <li><Link href="/kontakt">Kontakt</Link></li>
-              <li><a href="https://www.instagram.com/fremstudier.no/">Instagram</a></li>
+              <li>
+                <a className="menu-social" href="https://www.instagram.com/fremstudier.no/" target="_blank" rel="noopener noreferrer" aria-label="Frem på Instagram" title="Instagram">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></svg>
+                </a>
+              </li>
               <li><Link href="/personvern">Personvern</Link></li>
               <li><Link href="/vilkar">Vilkår</Link></li>
             </ul>
