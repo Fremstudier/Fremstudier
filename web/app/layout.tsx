@@ -56,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <li><Link href="/forklart">Slik fungerer opptak</Link></li>
               <li><Link href="/om">Om oss</Link></li>
               <li><Link href="/kontakt">Kontakt</Link></li>
+              <li><a href="https://www.instagram.com/fremstudier.no/">Instagram</a></li>
               <li><Link href="/personvern">Personvern</Link></li>
               <li><Link href="/vilkar">Vilkår</Link></li>
             </ul>
