@@ -25,7 +25,7 @@ export default function PrivacyPage() {
       <section className="guide-section" aria-labelledby="nettleser">
         <h2 className="d3" id="nettleser">Dette blir i nettleseren din</h2>
         <dl className="guide-list">
-          <div><dt>Karakterer og poeng</dt><dd>Brukes bare på siden du er på. De forsvinner når du laster siden på nytt, og sendes aldri til oss.</dd></div>
+          <div><dt>Karakterer og poeng</dt><dd>Brukes bare i nettleseren din og sendes aldri til oss. Vanligvis forsvinner de når du laster siden på nytt. Krysser du av for «Husk karakterene på denne enheten», lagres de i nettleseren din til du tar bort krysset eller tømmer nettleserdataene.</dd></div>
           <div><dt>Det du skriver på «Usikker?»</dt><dd>Leses i nettleseren din og sendes aldri til oss. Det forsvinner når du laster siden på nytt.</dd></div>
           <div><dt>Lagrede studier</dt><dd>Lagres i nettleseren din på denne enheten, så listen er der neste gang. Trykk «Fjern» for å slette dem, eller tøm nettleserdataene.</dd></div>
         </dl>

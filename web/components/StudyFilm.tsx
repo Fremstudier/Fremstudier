@@ -1,26 +1,42 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FilmArt, sceneTone, type CityKey, type Visual } from "./FilmArt";
+import { FilmArt, sceneTone, type CityKey, type Tone, type Visual } from "./FilmArt";
 
 // A scene is one beat of the film. Every scene is built from facts the page
 // already shows, so the film never claims anything the page does not.
-export type Scene = { visual: Visual; amount?: number } & (
+export type Scene = { visual: Visual; amount?: number; tone?: Tone } & (
   | { kind: "title"; title: string; text?: string }
   | { kind: "text"; title: string; text: string }
   | { kind: "stat"; title: string; value: number; unit: string; text?: string; decimals?: number }
   | { kind: "list"; title: string; items: string[] }
 );
 
-const BEAT_MS = { title: 4200, text: 5200, stat: 4600, list: 5000 } as const;
+// Short beats: a film should be over before attention runs out, about 20 to 30 seconds.
+const BEAT_MS = { title: 2800, text: 3600, stat: 3400, list: 3800 } as const;
 
-// Each scene stays long enough to read at an unhurried pace, however long its words.
-const READ_MS_PER_CHAR = 75;
-const SETTLE_MS = 2200;
+// Long enough to read at a normal pace, but never so long that a scene drags.
+const READ_MS_PER_CHAR = 42;
+const SETTLE_MS = 1500;
+const MAX_MS = 6500;
+
+// A film shows the gist. Long texts keep their first sentences; the page has the rest.
+const FILM_CHARS = 120;
+export function gist(text: string) {
+  if (text.length <= FILM_CHARS) return text;
+  // No lookbehind here: older iPhones (Safari before 16.4) cannot parse it.
+  const parts = text.replace(/([.!?])\s+(?=[A-ZÆØÅ0-9])/g, "$1\u0000").split("\u0000");
+  let out = parts[0];
+  for (const p of parts.slice(1)) {
+    if ((out + " " + p).length > FILM_CHARS) break;
+    out += " " + p;
+  }
+  return out;
+}
 
 function sceneMs(s: Scene) {
-  const words = [s.title, "text" in s ? s.text : "", "items" in s ? s.items.join(" ") : ""].join(" ");
-  return Math.max(BEAT_MS[s.kind], SETTLE_MS + words.length * READ_MS_PER_CHAR);
+  const words = [s.title, "text" in s && s.text ? gist(s.text) : "", "items" in s ? s.items.join(" ") : ""].join(" ");
+  return Math.min(MAX_MS, Math.max(BEAT_MS[s.kind], SETTLE_MS + words.length * READ_MS_PER_CHAR));
 }
 
 const reduceMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -56,7 +72,7 @@ function CountUp({ value, playing, decimals = 0 }: { value: number; playing: boo
   return <>{n.toLocaleString("nb-NO", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}</>;
 }
 
-export function StudyFilm({ scenes, city, field, years, subject, label }: { scenes: Scene[]; city: CityKey; field?: string; years?: number; subject?: string; label: string }) {
+export function StudyFilm({ scenes, city, field, years, subject, label, caption = "Animasjonsfilm laget av Frem ut fra fakta på siden. Film fra skolen kommer senere." }: { scenes: Scene[]; city: CityKey; field?: string; years?: number; subject?: string; label: string; caption?: string }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
@@ -103,13 +119,13 @@ export function StudyFilm({ scenes, city, field, years, subject, label }: { scen
   };
 
   const state = ended ? "Spill av igjen" : playing ? "Pause" : "Spill av";
-  const tone = sceneTone(scene.visual, city, subject);
+  const tone = scene.tone ?? sceneTone(scene.visual, city, subject);
 
   return (
     <figure className="film" data-playing={playing} data-started={started} aria-label={label}>
       <div className={`film-stage kinetic drawn tone-${tone}`}>
         <div className="film-art-layer" key={`art-${index}`} style={{ ["--scene" as string]: `${sceneMs(scene)}ms` }}>
-          <FilmArt visual={scene.visual} city={city} field={field} years={years} subject={subject} amount={scene.amount} />
+          <FilmArt visual={scene.visual} tone={tone} city={city} field={field} years={years} subject={subject} amount={scene.amount} />
         </div>
 
         <div className={`film-copy scene-${scene.kind}`} key={`copy-${index}`} aria-live="polite">
@@ -119,7 +135,7 @@ export function StudyFilm({ scenes, city, field, years, subject, label }: { scen
             <>
               <p className="film-stat"><CountUp value={scene.value} playing={playing} decimals={scene.decimals} /> <span className="film-unit">{scene.unit}</span></p>
               <Words text={scene.title} className="film-title small-title" />
-              {scene.text && <p className="film-text">{scene.text}</p>}
+              {scene.text && <p className="film-text">{gist(scene.text)}</p>}
             </>
           ) : scene.kind === "list" ? (
             <>
@@ -131,7 +147,7 @@ export function StudyFilm({ scenes, city, field, years, subject, label }: { scen
           ) : (
             <>
               <Words text={scene.title} className={scene.kind === "title" ? "film-title big-title" : "film-title"} />
-              {scene.text && <p className="film-text">{scene.text}</p>}
+              {scene.text && <p className="film-text">{gist(scene.text)}</p>}
             </>
           )}
         </div>
@@ -161,9 +177,7 @@ export function StudyFilm({ scenes, city, field, years, subject, label }: { scen
           ))}
         </ol>
       </div>
-      <figcaption className="small muted">
-        Animasjonsfilm laget av Frem ut fra fakta på siden. Film fra skolen kommer senere.
-      </figcaption>
+      <figcaption className="small muted">{caption}</figcaption>
     </figure>
   );
 }

@@ -12,6 +12,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/site";
 import { SearchBox } from "@/components/SearchBox";
 import { SUGGESTIONS } from "@/lib/suggest";
+import { Team } from "@/components/Team";
+import { Trust } from "@/components/Trust";
 import "./home.css";
 
 const NO_STUDIES = STUDY_ITEMS.filter((s) => s.country === "Norge").length;
@@ -46,10 +48,11 @@ export default function Home() {
       <RevealObserver />
 
       <section className="hero">
-        <Hero3D />
+        <Hero3D film />
         <div className="wrap hero-copy">
-          <h1 className="d1">Finn ut hva du kan bli.</h1>
-          <p className="sub">Se hva du kan studere, hvor du kommer inn og hva det koster. Alle {NO_STUDIES.toLocaleString("nb-NO")} studiene i Samordna opptak.</p>
+          <h1 className="d1">Finn studiet ditt, og se om karakterene rekker.</h1>
+          <p className="sub">Alle {NO_STUDIES.toLocaleString("nb-NO")} studiene i Samordna opptak. Gratis.</p>
+          <Link className="btn hero-main" href="/usikker">Finn studiet mitt</Link>
           <Search id="hero-q" />
         </div>
       </section>
@@ -74,7 +77,7 @@ export default function Home() {
       <section className="band wrap feature" aria-labelledby="inn">
         <div className="feature-text">
           <h2 className="d2" id="inn">Hvor kommer du inn?</h2>
-          <p className="sub">Skriv inn snittet ditt og se hvor langt det rekker. Karakterene lagres ikke.</p>
+          <p className="sub">Skriv inn snittet ditt og se hvor langt det rekker. Karakterene lagres ikke, med mindre du selv velger det.</p>
           <GradeHome />
           <Link className="fields-more" href="/topp">Har du gode karakterer? Se de mest ettertraktede studiene</Link>
         </div>
@@ -143,6 +146,16 @@ export default function Home() {
           <Spot name="jar" />
         </div>
         <LoanCalc />
+      </section>
+
+      <section className="band tinted" aria-labelledby="team">
+        <div className="wrap">
+          <Team headingId="team" more />
+        </div>
+      </section>
+
+      <section className="band wrap" aria-labelledby="kilder">
+        <Trust headingId="kilder" />
       </section>
 
       <section className="band wrap narrow" aria-labelledby="sporsmal">

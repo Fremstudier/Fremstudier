@@ -11,7 +11,7 @@ export type LimitRow = [id: string, name: string, school: string, points: number
 // The front page's answer: how far these grades reach across every Norwegian study.
 // The cut-offs load on the first valid grade, so the page itself stays small.
 export function GradeHome() {
-  const { raw, extra, hasR1 } = useGrade();
+  const { raw, extra, hasR1, remember } = useGrade();
   const grade = parseGrade(raw);
   const wanted = grade !== null;
   const [rows, setRows] = useState<LimitRow[] | null>(null);
@@ -50,7 +50,7 @@ export function GradeHome() {
             </>
           )}
           <Link className="btn" href="/utforsk?sorter=hoyest" onClick={() => setGrade({ onlyFits: true })}>Se hele listen</Link>
-          <p className="small muted">Veiledning, ikke opptak. Grensene endrer seg hvert år. Karakterene forsvinner når du lukker siden.</p>
+          <p className="small muted">Veiledning, ikke opptak. Grensene endrer seg hvert år. {remember ? "Karakterene huskes bare på denne enheten." : "Karakterene forsvinner når du lukker siden."}</p>
         </div>
       ) : null}
     </div>

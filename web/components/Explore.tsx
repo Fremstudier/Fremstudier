@@ -263,16 +263,27 @@ export function Explore({ fields, themes, cats }: {
 
       {browsing ? (
         <div className="edu-browse">
+          <div className="edu-secs">
           {SECTIONS.map((sec) => {
             const inSec = cats.filter((c) => c.section === sec);
             if (!inSec.length) return null;
+            const total = inSec.reduce((n, c) => n + c.count, 0);
+            const reached = inSec.reduce((n, c) => n + (reach.get(c.slug) ?? 0), 0);
+            // Closed to start with, so the page is a short list of subjects; one open at a time.
             return (
-              <section key={sec} aria-labelledby={`sec-${sec}`}>
-                <div className="edu-sec-head">
+              <details key={sec} className="edu-sec" name="fagfelt">
+                <summary className="edu-sec-head">
                   <Mini name={SECTION_MINI[sec]} />
-                  <h2 className="d3" id={`sec-${sec}`}>{sec}</h2>
-                </div>
-                <ul className="edu-list">
+                  <span className="edu-sec-title">
+                    <h2 className="d3" id={`sec-${sec}`}>{sec}</h2>
+                    <span className="muted small">
+                      {inSec.length === 1 ? "1 utdanning" : `${inSec.length} utdanninger`}, {total.toLocaleString("nb-NO")} {total === 1 ? "studium" : "studier"}
+                      {grade ? ` · du når ${reached}` : ""}
+                    </span>
+                  </span>
+                  <svg className="edu-sec-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                </summary>
+                <ul className="edu-list" aria-labelledby={`sec-${sec}`}>
                   {inSec.map((c) => (
                     <li key={c.slug}>
                       <Link href={`${pathname}?utdanning=${c.slug}`}>
@@ -283,9 +294,10 @@ export function Explore({ fields, themes, cats }: {
                     </li>
                   ))}
                 </ul>
-              </section>
+              </details>
             );
           })}
+          </div>
           <section aria-labelledby="sec-tema">
             <h2 className="d3" id="sec-tema">Eller velg et tema</h2>
             <ul className="field-filter theme-row">

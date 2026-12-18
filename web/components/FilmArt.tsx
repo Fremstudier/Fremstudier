@@ -8,7 +8,9 @@ import { BARE_ART, NIGHT_ART, SUBJECT_ART } from "./FilmMotifs";
 
 /** School id; the seven pilot schools have their own landmark, the rest get a small town. */
 export type CityKey = string;
-export type Visual = "city" | "motif" | "timeline" | "careers" | "people" | "plane" | "weather" | "sport" | "limit" | "finish";
+export type Visual = "city" | "motif" | "timeline" | "careers" | "people" | "plane" | "weather" | "sport" | "limit" | "finish"
+  | "diploma" | "boost" | "quota" | "rank" | "lock" | "calendar";
+export type Tone = "sand" | "tint" | "dark" | "green" | "night";
 
 /* ---------- shared scenery ---------- */
 
@@ -555,11 +557,159 @@ function Finish({ amount }: { amount: number }) {
   );
 }
 
+/* ---------- admissions film ---------- */
+
+const T = { fontFamily: "var(--f-display)", fontWeight: 700 } as const;
+
+/** A diploma whose grades pop in, then become points. */
+function Diploma() {
+  const grades = ["5", "4", "5", "6", "4", "5"];
+  return (
+    <g>
+      <g className="fa-rise" style={d(0)}>
+        <g transform="rotate(-6 1200 470)">
+          <rect x="940" y="180" width="540" height="600" rx="18" fill={C.cream} />
+          <rect x="1010" y="250" width="260" height="22" rx="11" fill={C.sand} />
+          <rect x="1010" y="292" width="180" height="16" rx="8" fill={C.soft} />
+          {grades.map((g, i) => (
+            <g key={i}>
+              <rect x="1000" y={360 + i * 58} width="260" height="14" rx="7" fill={C.soft} />
+              <text className="fa-pop" style={d(5 + i * 2)} x="1380" y={378 + i * 58} textAnchor="middle" fontSize="44" fill={C.deep} {...T}>{g}</text>
+            </g>
+          ))}
+          <g className="fa-pop" style={d(20)}>
+            <circle cx="1380" cy="260" r="58" fill={C.brick} />
+            <circle cx="1380" cy="260" r="46" fill="none" stroke={C.cream} strokeWidth="5" strokeDasharray="8 8" />
+          </g>
+        </g>
+      </g>
+    </g>
+  );
+}
+
+/** Extra points stack up like coins, never higher than 4. */
+function Boost() {
+  const coins = ["+1", "+1", "+0,5", "+0,5", "+0,5", "+0,5"];
+  return (
+    <g>
+      <line className="fa-draw" x1="980" y1="800" x2="1480" y2="800" stroke={C.deep} strokeWidth="8" strokeLinecap="round" />
+      {coins.map((c, i) => {
+        const h = c === "+1" ? 84 : 52;
+        const y = 800 - coins.slice(0, i + 1).reduce((a, x) => a + (x === "+1" ? 84 : 52) + 8, 0);
+        return (
+          <g key={i} className="fa-drop-in" style={d(2 + i * 3)}>
+            <rect x="1110" y={y} width="240" height={h} rx={h / 2} fill={i % 2 ? C.ochre : C.cream} stroke={C.deep} strokeWidth="6" />
+            <text x="1230" y={y + h / 2 + 15} textAnchor="middle" fontSize="40" fill={C.deep} {...T}>{c}</text>
+          </g>
+        );
+      })}
+      <g className="fa-pop" style={d(22)}>
+        <line x1="1050" y1="358" x2="1410" y2="358" stroke={C.white} strokeWidth="6" strokeDasharray="16 12" />
+        <text x="1230" y="320" textAnchor="middle" fontSize="40" fill={C.white} {...T}>maks 4</text>
+      </g>
+    </g>
+  );
+}
+
+/** Everyone in one crowd, then half the seats set aside for a first diploma. */
+function Quota() {
+  return (
+    <g>
+      {[0, 1].map((side) => (
+        <g key={side}>
+          <rect className="fa-rise" style={d(side * 2)} x={860 + side * 370} y="250" width="330" height="520" rx="28" fill={side ? C.cream : C.deep} opacity={side ? 0.7 : 0.9} />
+          <text className="fa-pop" style={d(4 + side * 2)} x={1025 + side * 370} y="320" textAnchor="middle" fontSize="34" fill={side ? C.deep : C.cream} {...T}>{side ? "Ordinær" : "Førstegang"}</text>
+          {Array.from({ length: 12 }, (_, i) => {
+            const x = 925 + side * 370 + (i % 4) * 66, y = 400 + Math.floor(i / 4) * 120;
+            const col = side ? C.deep : C.ochre;
+            return (
+              <g key={i} className="fa-person" style={{ ["--d" as string]: `${300 + side * 500 + i * 45}ms` } as CSSProperties}>
+                <circle cx={x} cy={y} r="18" fill={col} />
+                <path d={`M${x - 22} ${y + 70} v-24 a22 22 0 0 1 44 0 v24z`} fill={col} />
+              </g>
+            );
+          })}
+        </g>
+      ))}
+      <text className="fa-pop" style={d(14)} x="1210" y="230" textAnchor="middle" fontSize="36" fill={C.deep} {...T}>50 % · 50 %</text>
+    </g>
+  );
+}
+
+/** Applicants sorted by points; the line falls where the seats run out. */
+function Rank() {
+  const pts = [62, 59, 57, 55, 54, 52, 51, 50, 48, 46, 44, 41, 38];
+  const seats = 8;
+  const base = 800, k = 8.2;
+  const cut = base - (pts[seats - 1] - 20) * k;
+  return (
+    <g>
+      {pts.map((p, i) => {
+        const h = (p - 20) * k, x = 860 + i * 54;
+        const ok = i < seats;
+        return (
+          <rect key={i} className="fa-bar" style={{ ...d(i), transformBox: "fill-box", transformOrigin: "bottom" } as CSSProperties}
+            x={x} y={base - h} width="40" height={h} rx="8" fill={ok ? C.ochre : "rgba(255,255,255,0.28)"} />
+        );
+      })}
+      <line className="fa-draw" style={d(16)} x1="830" y1={cut} x2="1580" y2={cut} stroke={C.white} strokeWidth="6" strokeDasharray="18 12" />
+      <g className="fa-pop" style={d(22)}>
+        <rect x="1300" y={cut - 92} width="250" height="70" rx="35" fill={C.white} />
+        <text x="1425" y={cut - 44} textAnchor="middle" fontSize="34" fill={C.deep} {...T}>Grensen: 50</text>
+      </g>
+    </g>
+  );
+}
+
+/** A padlock that only opens once the requirement is met. */
+function Lock() {
+  return (
+    <g>
+      <g className="fa-pop" style={d(0)}>
+        <path className="fa-unlock" d="M1100 420 v-90 a110 110 0 0 1 220 0 v90" fill="none" stroke={C.cream} strokeWidth="44" strokeLinecap="round" />
+        <rect x="1040" y="400" width="340" height="300" rx="40" fill={C.ochre} />
+        <circle cx="1210" cy="525" r="30" fill={C.deep} />
+        <rect x="1196" y="535" width="28" height="80" rx="12" fill={C.deep} />
+      </g>
+      {[["R1", 860, 300], ["Norsk", 1440, 250], ["Matte", 1460, 640]].map(([t, x, y], i) => (
+        <g key={t as string} className="fa-pop" style={d(8 + i * 3)}>
+          <g className="fa-float" style={d(i * 4)}>
+            <rect x={(x as number) - 90} y={(y as number) - 40} width="180" height="80" rx="40" fill="rgba(255,255,255,0.14)" stroke={C.cream} strokeWidth="4" />
+            <text x={x as number} y={(y as number) + 13} textAnchor="middle" fontSize="36" fill={C.cream} {...T}>{t}</text>
+          </g>
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** Four calendar pages, one for each date that matters. */
+function Calendar() {
+  const days = [["15", "apr"], ["1", "jul"], ["20", "jul"], ["24", "jul"]];
+  return (
+    <g>
+      {days.map(([n, m], i) => {
+        const x = 880 + (i % 2) * 330, y = 200 + Math.floor(i / 2) * 330;
+        return (
+          <g key={n + m} className="fa-pop" style={d(3 + i * 4)}>
+            <g transform={`rotate(${[-4, 3, 2, -3][i]} ${x + 140} ${y + 140})`}>
+              <rect x={x} y={y} width="280" height="290" rx="26" fill={C.cream} stroke={C.deep} strokeWidth="6" />
+              <path d={`M${x} ${y + 26} a26 26 0 0 1 26 -26 h228 a26 26 0 0 1 26 26 v50 h-280z`} fill={i === 0 ? C.brick : C.leaf} />
+              <text x={x + 140} y={y + 58} textAnchor="middle" fontSize="34" fill={C.cream} {...T}>{m}</text>
+              <text x={x + 140} y={y + 220} textAnchor="middle" fontSize="120" fill={C.deep} {...T}>{n}</text>
+            </g>
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
 /* ---------- scene assembly ---------- */
 
-export type ArtProps = { visual: Visual; city: CityKey; field?: string; years?: number; subject?: string; amount?: number };
+export type ArtProps = { visual: Visual; city: CityKey; field?: string; years?: number; subject?: string; amount?: number; tone?: Tone };
 
-export function sceneTone(visual: Visual, city: CityKey, subject?: string): "sand" | "tint" | "dark" | "green" | "night" {
+export function sceneTone(visual: Visual, city: CityKey, subject?: string): Tone {
   if (visual === "motif" && subject && NIGHT_ART.has(subject)) return "night";
   if ((visual === "weather" || visual === "city") && WEATHER[city] === "aurora") return "night";
   if (visual === "careers" || visual === "sport") return "dark";
@@ -568,9 +718,9 @@ export function sceneTone(visual: Visual, city: CityKey, subject?: string): "san
   return "sand";
 }
 
-export function FilmArt({ visual, city, field, years = 3, subject, amount = 50 }: ArtProps) {
+export function FilmArt({ visual, city, field, years = 3, subject, amount = 50, tone: toneIn }: ArtProps) {
   const Landmark = LANDMARK[city] ?? Town;
-  const tone = sceneTone(visual, city, subject);
+  const tone = toneIn ?? sceneTone(visual, city, subject);
   const Drawn = visual === "motif" && subject ? SUBJECT_ART[subject] : undefined;
   const dark = tone === "dark" || tone === "night";
   return (
@@ -596,6 +746,12 @@ export function FilmArt({ visual, city, field, years = 3, subject, amount = 50 }
       {visual === "sport" && <SportArt />}
       {visual === "limit" && <Limit amount={amount} />}
       {visual === "finish" && <Finish amount={amount} />}
+      {visual === "diploma" && <Diploma />}
+      {visual === "boost" && <Boost />}
+      {visual === "quota" && <Quota />}
+      {visual === "rank" && <Rank />}
+      {visual === "lock" && <Lock />}
+      {visual === "calendar" && <Calendar />}
     </svg>
   );
 }

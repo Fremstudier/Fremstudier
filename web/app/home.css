@@ -66,6 +66,9 @@
 /* The sky is painted, so the words on it keep their colours in dark mode too */
 .hero-copy h1 { color: #1F1B17; }
 .hero-copy .search { pointer-events: auto; }
+.hero-copy h1 { max-width: 14em; text-wrap: balance; }
+.hero-main { pointer-events: auto; min-height: 56px; padding: 0 32px; font-size: 1.125rem; font-weight: 700; }
+.hero-copy .hero-main { animation: hero-in 600ms var(--ease-out) 120ms both; --rise: 8px; }
 .hero-copy .search-input { background: #FFFDF8; color: #23241F; border-color: #D9CDB6; }
 .hero-copy .search-input::placeholder { color: #68655A; }
 .hero .btn { background: #AE460A; color: #FFFFFF; }
@@ -159,3 +162,22 @@
 }
 
 .fields-more { margin-top: 28px; display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+
+/* ---------- the explainer film, opened from the hero ---------- */
+.world-btn.play { display: inline-flex; align-items: center; gap: 8px; }
+.world-btn.play .ico { width: 14px; height: 14px; }
+.film-len { padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); font-size: 0.75rem; font-weight: 600; }
+.film-dialog { margin: auto; padding: 0; border: 0; background: transparent; max-width: none; max-height: none; overflow: visible; }
+.film-dialog::backdrop { background: rgba(31, 27, 23, 0.72); backdrop-filter: blur(6px); }
+.film-dialog[open] { animation: film-in 380ms var(--ease-out) both; }
+@keyframes film-in { from { opacity: 0; transform: translateY(16px) scale(0.97); } }
+.film-frame { position: relative; height: min(88svh, calc((100vw - 32px) * 16 / 9)); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #F3EEE2; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); }
+.film-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 999px; background: rgba(255, 253, 248, 0.92); color: #23241F; cursor: pointer; }
+.film-close:active { transform: scale(0.95); }
+@media (prefers-reduced-motion: reduce) { .film-dialog[open] { animation: none; } }
+/* On phones the search button sits under the field; keep the main button the only filled one. */
+@media (max-width: 600px) {
+  .hero .hero-copy .search .btn { background: #FFFDF8; color: #AE460A; box-shadow: inset 0 0 0 2px #AE460A; }
+  .hero-copy h1 { font-size: clamp(2.25rem, 10vw, 3rem); }
+}

@@ -2,11 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CHANGES, GUIDE, RULES_2028 } from "@/lib/guide";
 import { Spot } from "@/components/Spots";
+import { StudyFilm, type Scene } from "@/components/StudyFilm";
 
 export const metadata: Metadata = {
   title: "Slik fungerer opptak | Frem",
   description: "Poeng, kvoter, krav og grader forklart enkelt, med kilde på alt.",
 };
+
+// The short version of this page, for anyone who would rather watch than read.
+// Every line is said in full, with its source, further down the page.
+const FILM: Scene[] = [
+  { visual: "people", tone: "green", kind: "title", title: "Hvordan kommer du egentlig inn?", text: "Hele opptaket, på 30 sekunder." },
+  { visual: "diploma", tone: "tint", kind: "stat", value: 46, unit: "poeng", title: "med snitt 4,6", text: "Snittet ganger 10. Det er startpoengene dine." },
+  { visual: "boost", tone: "dark", kind: "text", title: "Ekstrapoeng", text: "Realfag som R1, R2 og fysikk, og fremmedspråk, gir påfyll. Maks 4." },
+  { visual: "quota", tone: "sand", kind: "text", title: "To kvoter", text: "Halvparten av plassene er for deg med førstegangsvitnemål. Resten konkurrerer alle om." },
+  { visual: "rank", tone: "night", kind: "text", title: "Poenggrensen", text: "Alle rangeres etter poeng. Der plassene tar slutt, havner grensen." },
+  { visual: "lock", tone: "dark", kind: "text", title: "Krav kommer først", text: "Mangler du et fag studiet krever, hjelper ikke poengene." },
+  { visual: "calendar", tone: "tint", kind: "list", title: "Datoene du må huske", items: ["15. april: søknadsfrist", "1. juli: siste endring", "20. juli: svar", "24. juli: takk ja"] },
+  { visual: "limit", tone: "sand", amount: 100, kind: "text", title: "Sett drømmen øverst", text: "Du får tilbud på det øverste du kommer inn på. Så sikt høyt." },
+];
 
 export default function GuidePage() {
   return (
@@ -16,6 +30,10 @@ export default function GuidePage() {
         <p className="sub">Alle ordene du møter på veien, forklart enkelt.</p>
         <Spot name="board" />
       </header>
+
+      <div className="guide-film">
+        <StudyFilm scenes={FILM} city="" years={3} label="Film: slik fungerer opptak" caption="Animasjonsfilm laget av Frem. Alt i filmen er forklart med kilde lenger ned." />
+      </div>
 
       <nav className="toc" aria-label="Innhold">
         <ul className="field-filter">

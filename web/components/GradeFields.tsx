@@ -8,7 +8,7 @@ const EXTRA_STEPS = Array.from({ length: MAX_EXTRA * 2 }, (_, i) => (i + 1) / 2)
 
 // The same fields everywhere, so a grade typed once is there on every page.
 export function GradeFields({ idPrefix }: { idPrefix: string }) {
-  const { raw, extra, hasR1 } = useGrade();
+  const { raw, extra, hasR1, remember } = useGrade();
   const grade = parseGrade(raw);
   const bad = raw !== "" && grade === null;
   // First a yes or no, and only then how many points, so nobody has to know the rules to answer.
@@ -29,7 +29,7 @@ export function GradeFields({ idPrefix }: { idPrefix: string }) {
             aria-invalid={bad} aria-describedby={`${idPrefix}-grade-msg`}
           />
           <span id={`${idPrefix}-grade-msg`} className={bad ? "errtxt" : "hint"}>
-            {bad ? "Skriv et snitt mellom 1,0 og 6,0, eller poeng (for eksempel 52,4)." : "Lagres ikke, og sendes ingen steder."}
+            {bad ? "Skriv et snitt mellom 1,0 og 6,0, eller poeng (for eksempel 52,4)." : remember ? "Huskes bare på denne enheten. Sendes ingen steder." : "Lagres ikke, og sendes ingen steder."}
           </span>
         </div>
         {grade?.kind !== "poeng" && (
@@ -52,6 +52,7 @@ export function GradeFields({ idPrefix }: { idPrefix: string }) {
         )}
       </div>
       <label className="check"><input type="checkbox" checked={hasR1} onChange={(e) => setGrade({ hasR1: e.target.checked })} />Jeg har Matematikk R1 eller tilsvarende</label>
+      <label className="check"><input type="checkbox" checked={remember} onChange={(e) => setGrade({ remember: e.target.checked })} />Husk karakterene på denne enheten</label>
     </>
   );
 }

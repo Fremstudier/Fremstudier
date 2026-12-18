@@ -2,7 +2,7 @@
 
 Send én e-post til hver skole, fra frem.studier@gmail.com. Alt er fylt ut, og alle lenkene er sjekket 20.11.2026: de virker, og antall studier stemmer.
 
-Når du har kjøpt domenet, bytt `https://frem-bay.vercel.app` med det nye før du sender. Den gamle lenken virker uansett.
+Lenkene peker til fremstudier.no (sjekket 04.12.2026).
 
 ---
 
@@ -17,7 +17,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Fagskolen Diakonova er allerede med: 48 av studiene deres ligger på Frem, blant annet Akutt geriatri og E-helse og velferdsteknologi, med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-fd
+Fagskolen Diakonova er allerede med: 48 av studiene deres ligger på Frem, blant annet Akutt geriatri og E-helse og velferdsteknologi, med opptakskrav, sted og lenke til søknaden. Se selv: https://www.fremstudier.no/universitet/fs-fd
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Fagskolen Diakonova med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -43,7 +43,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Vea er allerede med: 10 av studiene deres ligger på Frem, blant annet Anleggsledelse og Grøntanleggsforvaltning, med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-vea
+Vea er allerede med: 10 av studiene deres ligger på Frem, blant annet Anleggsledelse og Grøntanleggsforvaltning, med opptakskrav, sted og lenke til søknaden. Se selv: https://www.fremstudier.no/universitet/fs-vea
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Vea med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -69,7 +69,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Eccera IT Academy er allerede med: 8 av studiene deres ligger på Frem, blant annet Datateknologi, server- og nettverksdrift og System- og nettverksadministrator, med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-eia
+Eccera IT Academy er allerede med: 8 av studiene deres ligger på Frem, blant annet Datateknologi, server- og nettverksdrift og System- og nettverksadministrator, med opptakskrav, sted og lenke til søknaden. Se selv: https://www.fremstudier.no/universitet/fs-eia
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Eccera IT Academy med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -95,7 +95,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Fagskolen Aldring og Helse er allerede med: 8 av studiene deres ligger på Frem, blant annet Demens og psykisk helse hos eldre, med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-fah
+Fagskolen Aldring og Helse er allerede med: 8 av studiene deres ligger på Frem, blant annet Demens og psykisk helse hos eldre, med opptakskrav, sted og lenke til søknaden. Se selv: https://www.fremstudier.no/universitet/fs-fah
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Fagskolen Aldring og Helse med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -119,7 +119,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Norsk Fotofagskole er allerede med: begge studiene deres, Fotografi og film og Foto Prosjektutvikling, ligger på Frem med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-nffs
+Norsk Fotofagskole er allerede med: begge studiene deres, Fotografi og film og Foto Prosjektutvikling, ligger på Frem med opptakskrav, sted og lenke til søknaden. Se selv: https://www.fremstudier.no/universitet/fs-nffs
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Norsk Fotofagskole med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -143,7 +143,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Fagskolen Viken er allerede med: 75 av studiene deres ligger på Frem, blant annet Elkraft, Bygg og Maskinteknikk, med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-fsv
+Fagskolen Viken er allerede med: 75 av studiene deres ligger på Frem, blant annet Elkraft, Bygg og Maskinteknikk, med opptakskrav, sted og lenke til søknaden. Se selv: https://www.fremstudier.no/universitet/fs-fsv
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Fagskolen Viken med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -167,7 +167,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Fagskolen Rogaland er allerede med: 45 av studiene deres ligger på Frem, blant annet Maskinteknikk, Automatisering og Elkraft, med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-fr
+Fagskolen Rogaland er allerede med: 45 av studiene deres ligger på Frem, blant annet Maskinteknikk, Automatisering og Elkraft, med opptakskrav, sted og lenke til søknaden. Se selv: https://www.fremstudier.no/universitet/fs-fr
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Fagskolen Rogaland med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 
@@ -191,7 +191,7 @@ Hei!
 
 Jeg heter Aksel Holden og har laget Frem, et gratis verktøy der ungdom finner ut hva de kan bli, hvor de kan studere det og om karakterene holder.
 
-Fagskolen Innlandet er allerede med: 39 av studiene deres ligger på Frem, blant annet Bygningsvern, Logistikk og Bygg, med opptakskrav, sted og lenke til søknaden. Se selv: https://frem-bay.vercel.app/universitet/fs-fi
+Fagskolen Innlandet er allerede med: 39 av studiene deres ligger på Frem, blant annet Bygningsvern, Logistikk og Bygg, med opptakskrav, sted og lenke til søknaden. Se selv: https://www.fremstudier.no/universitet/fs-fi
 
 Frem er i pilotfase, og jeg ser etter fem skoler som vil være med og forme den. Vil dere at jeg lager en gratis profil for Fagskolen Innlandet med tekst og bilder fra nettsiden deres? Svar «ja», så sender jeg et utkast innen en uke. Dere bestemmer hva som skal stå der.
 

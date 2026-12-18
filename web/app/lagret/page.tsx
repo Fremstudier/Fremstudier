@@ -12,7 +12,7 @@ export default function LagretPage() {
     <div className="wrap page">
       <header className="page-head">
         <h1 className="d2">Lagret.</h1>
-        <p className="sub">Studiene du har lagret, side om side.</p>
+        <p className="sub">Studiene du har lagret, side om side. Listen ligger bare på denne enheten, og ingen andre kan se den.</p>
         <Spot name="saved" />
       </header>
       <SavedList />
