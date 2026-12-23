@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Analytics } from "@/components/Analytics";
 import { ArtDefs } from "@/components/ArtDefs";
+import { Magnetic } from "@/components/Magnetic";
 import { SiteHeader, TabBar } from "@/components/SiteNav";
 import { SpotLife } from "@/components/SpotLife";
 import { SITE_URL } from "@/lib/site";
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </footer>
         <TabBar />
+        <Magnetic />
         <Analytics />
       </body>
     </html>
