@@ -1,6 +1,7 @@
 // The answers to the inspiration questions. Held in memory so that opening a study
 // and coming back keeps the list. Never stored, never sent, gone on reload.
 import { useSyncExternalStore } from "react";
+import type { Msg } from "./advisor";
 import type { Wish } from "./match";
 
 export type InspireState = {
@@ -12,9 +13,15 @@ export type InspireState = {
   dropped: string[];
   banned: { key: string; label: string }[];
   boosts: Wish[];
+  /** The conversation, which follow-ups have been asked, and which studies it has shown. */
+  chat: Msg[];
+  asked: string[];
+  shown: string[];
+  /** What was talked about last, so "kommer jeg inn?" has something to point at. */
+  topic: string;
 };
 
-export const FRESH: InspireState = { step: -1, text: "", picks: {}, others: {}, more: [], dropped: [], banned: [], boosts: [] };
+export const FRESH: InspireState = { step: -1, text: "", picks: {}, others: {}, more: [], dropped: [], banned: [], boosts: [], chat: [], asked: [], shown: [], topic: "" };
 
 let state = FRESH;
 const listeners = new Set<() => void>();
@@ -28,5 +35,7 @@ const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => { listeners.delete(l); };
 };
+
+export const getInspire = () => state;
 
 export const useInspire = () => useSyncExternalStore(subscribe, () => state, () => FRESH);

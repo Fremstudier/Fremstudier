@@ -6,7 +6,8 @@ export type Career = {
   slug: string; title: string; say: string[]; what: string;
   /** Art for the film, from lib/subjects. */
   art?: string;
-  study?: { words: string[]; not?: string[]; minYrs?: number };
+  /** `tag`: some studies lead there without saying so in the name, like the engineering masters at NTNU. */
+  study?: { words: string[]; not?: string[]; minYrs?: number; tag?: string };
   steps: Step[];
   /** Roads that don't go through Samordna opptak. */
   other?: string;
@@ -70,7 +71,7 @@ export const CAREERS: Career[] = [
     steps: [{ title: "Bachelor i økonomi og administrasjon", text: "Vanlig start.", years: 3 }, { title: "Master i regnskap og revisjon", text: "Kreves for å bli statsautorisert.", years: 2 }, { title: "Praksis", text: "Tre års variert revisjonspraksis.", years: 3 }] },
   { slug: "ingenior", title: "ingeniør", say: ["ingeniør", "ingeniører"], art: "machine", what: "Du bruker teknologi og realfag til å løse praktiske problemer.", study: { words: ["ingeniør"] }, ut: "ingenior",
     steps: [{ title: "Bachelor i ingeniørfag", text: "Tre år innen for eksempel bygg, data, elektro eller maskin.", years: 3 }] },
-  { slug: "sivilingenior", title: "sivilingeniør", say: ["sivilingeniør", "siving"], art: "robot", what: "Du er ingeniør på masternivå og jobber med avansert teknologi.", study: { words: ["sivilingeniør", "siv"] }, ut: "sivilingenior",
+  { slug: "sivilingenior", title: "sivilingeniør", say: ["sivilingeniør", "siving"], art: "robot", what: "Du er ingeniør på masternivå og jobber med avansert teknologi.", study: { words: ["sivilingeniør", "siv"], minYrs: 5, tag: "Sivilingeniør" }, ut: "sivilingenior",
     steps: [{ title: "Femårig master i teknologi", text: "Du kan også ta en ingeniørbachelor først, og master etterpå.", years: 5 }] },
   { slug: "arkitekt", title: "arkitekt", say: ["arkitekt", "landskapsarkitekt"], art: "blueprint", what: "Du tegner bygg og steder folk skal leve i.", study: { words: ["arkitektur", "landskapsarkitektur"] }, ut: "arkitekt",
     steps: [{ title: "Master i arkitektur", text: "Fem år eller litt mer, ofte med opptaksprøve.", years: 5 }] },
@@ -121,10 +122,10 @@ export const CAREERS: Career[] = [
 const wordsOf = (s: string) => s.toLowerCase().split(/[^a-zæøå0-9-]+/).filter(Boolean);
 
 /** Studies that lead to a job, from their name and length. */
-export function leadsTo(c: Career, s: { name: string; yrs: number }) {
+export function leadsTo(c: Career, s: { name: string; yrs: number; tags?: string[] }) {
   if (!c.study) return false;
   const words = wordsOf(s.name);
-  return (s.yrs >= (c.study.minYrs ?? 0)) && words.some((w) => c.study!.words.some((k) => w.startsWith(k))) && !words.some((w) => c.study!.not?.includes(w));
+  return (s.yrs >= (c.study.minYrs ?? 0)) && ((!!c.study.tag && !!s.tags?.includes(c.study.tag)) || words.some((w) => c.study!.words.some((k) => (k.length < 4 ? w === k : w.startsWith(k))))) && !words.some((w) => c.study!.not?.includes(w));
 }
 
 const FILLER = new Set("jeg vil ville bli blir kunne ha en et ei å som jobbe jobb med drømmer om ønsker studere yrke hvordan være og i på ved for".split(" "));

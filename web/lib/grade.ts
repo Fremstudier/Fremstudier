@@ -47,4 +47,6 @@ function snapshot() {
   return state;
 }
 
+export const getGrade = () => { load(); return state; };
+
 export const useGrade = () => useSyncExternalStore(subscribe, snapshot, () => EMPTY);

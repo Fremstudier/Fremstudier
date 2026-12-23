@@ -7,7 +7,8 @@ export function Trust({ headingId }: { headingId: string }) {
   return (
     <div className="trust">
       <h2 className="d2" id={headingId}>Hvor tallene kommer fra.</h2>
-      <dl className="trust-list">
+      <p className="sub phone-only">Samordna opptak, DBH og Lånekassen. Hver side viser kilden sin. Frem er gratis og uten reklame.</p>
+      <dl className="trust-list wide-only">
         <div>
           <dt>Kilder</dt>
           <dd>Studier, krav og poenggrenser kommer fra Samordna opptak. Fullføring og frafall fra DBH, lån og stipend fra Lånekassen. Hver side viser kilden sin.</dd>

@@ -21,6 +21,13 @@ const NO_STUDIES = STUDY_ITEMS.filter((s) => s.country === "Norge").length;
 // Gaps that shrink along a row, so it arrives as a wave and not one by one.
 const WAVE = [0, 60, 105, 140, 165];
 
+// On phones the front page is short: these links stand in for the sections that only wide screens show.
+const MORE = [
+  { href: "/forklart", title: "Slik fungerer opptak", text: "Kvoter, krav og poenggrenser" },
+  { href: "/topp", title: "Mest ettertraktede studier", text: "For deg med gode karakterer" },
+  { href: "/idrett", title: "Idrett og studier", text: "Studer og konkurrer i USA" },
+];
+
 const STEPS = ["Finn studiet", "Les deg opp", "Se pris og Lånekassen", "Søk"];
 
 function Search({ id }: { id: string }) {
@@ -28,7 +35,10 @@ function Search({ id }: { id: string }) {
     <form className="search" role="search" action="/utforsk">
       <label htmlFor={id} className="sr-only">Hva vil du studere eller bli?</label>
       <SearchBox id={id} suggestions={SUGGESTIONS} placeholder="Hva vil du studere eller bli?" />
-      <button className="btn" type="submit">Søk</button>
+      <button className="btn" type="submit">
+        <span className="search-word">Søk</span>
+        <svg className="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+      </button>
     </form>
   );
 }
@@ -71,6 +81,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <Link className="fields-more phone-only" href="/utforsk">Se alle fagområdene</Link>
         </div>
       </section>
 
@@ -79,12 +90,26 @@ export default function Home() {
           <h2 className="d2" id="inn">Hvor kommer du inn?</h2>
           <p className="sub">Skriv inn snittet ditt og se hvor langt det rekker. Karakterene lagres ikke, med mindre du selv velger det.</p>
           <GradeHome />
-          <Link className="fields-more" href="/topp">Har du gode karakterer? Se de mest ettertraktede studiene</Link>
+          <Link className="fields-more wide-only" href="/topp">Har du gode karakterer? Se de mest ettertraktede studiene</Link>
         </div>
         <Spot name="desk" />
       </section>
 
-      <section className="band tinted" aria-labelledby="usikker">
+      <nav className="band wrap more phone-only" aria-labelledby="mer">
+        <h2 className="d2" id="mer">Mer hjelp.</h2>
+        <ul className="more-list">
+          {MORE.map((m) => (
+            <li key={m.href}>
+              <Link href={m.href}>
+                <span><b>{m.title}</b><small>{m.text}</small></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <section className="band tinted wide-only" aria-labelledby="usikker">
         <div className="wrap feature flip">
           <Spot name="clouds" />
           <div className="feature-text">
@@ -95,7 +120,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band" aria-labelledby="idrett">
+      <section className="band wide-only" aria-labelledby="idrett">
         <div className="wrap feature">
           <div className="feature-text">
             <h2 className="d2" id="idrett">Driver du med idrett?</h2>
@@ -106,7 +131,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band tinted" aria-labelledby="forstaa">
+      <section className="band tinted wide-only" aria-labelledby="forstaa">
         <div className="wrap feature flip">
           <Spot name="board" />
           <div className="feature-text">
@@ -118,7 +143,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band" aria-labelledby="stopp">
+      <section className="band wide-only" aria-labelledby="stopp">
         <div className="wrap center">
           <h2 className="d2" id="stopp">Fire steg til studiet.</h2>
           <p className="sub">Enten du blir i Norge eller drar over havet.</p>
@@ -137,7 +162,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band wrap" aria-labelledby="lanekassen">
+      <section className="band wrap wide-only" aria-labelledby="lanekassen">
         <div className="feature band-head">
           <div className="feature-text">
             <h2 className="d2" id="lanekassen">Hva dekker Lånekassen?</h2>
@@ -170,7 +195,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band band-deep close" aria-labelledby="klar">
+      <section className="band band-deep close wide-only" aria-labelledby="klar">
         <div className="wrap center">
           <Spot name="boat" />
           <h2 className="d2" id="klar">Hva vil du bli?</h2>

@@ -26,7 +26,7 @@ export function Team({ headingId, more = false }: { headingId: string; more?: bo
       <div className="team-text">
         <h2 className="d2" id={headingId}>Laget av to elever.</h2>
         <p className="sub">Vi går selv i VG3 og står foran det samme valget som deg. Derfor samler vi alt du trenger for å velge studie på ett sted.</p>
-        <dl className="team-people">
+        <dl className={more ? "team-people wide-only" : "team-people"}>
           {FOUNDERS.map((f) => (
             <div key={f.name}>
               <dt>{f.name}, {f.age}</dt>

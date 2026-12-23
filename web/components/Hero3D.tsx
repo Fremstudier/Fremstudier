@@ -7,8 +7,8 @@ import "@/app/home.css";
 // The short film that explains what Frem is and why it helps (public/video).
 // Phones get the tall cut; wide screens get the wide one, so full screen fills the screen.
 const FILMS = {
-  tall: { src: "/video/frem-film.mp4", poster: "/video/frem-film.jpg", length: "36 sek" },
-  wide: { src: "/video/frem-film-bred.mp4", poster: "/video/frem-film-bred.jpg", length: "50 sek" },
+  tall: { src: "/video/frem-film.mp4", poster: "/video/frem-film.jpg", length: "32 sek" },
+  wide: { src: "/video/frem-film-bred.mp4", poster: "/video/frem-film-bred.jpg", length: "44 sek" },
 };
 const WIDE = "(min-aspect-ratio: 4/3) and (min-width: 900px)";
 
@@ -95,7 +95,8 @@ function FilmButton() {
       <div className="world-controls">
         <button className="world-btn play" type="button" onClick={show}>
           <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none" /></svg>
-          Se hva Frem kan hjelpe deg med
+          <span className="wide-only">Se hva Frem kan hjelpe deg med</span>
+          <span className="phone-only">Se filmen</span>
           <span className="film-len">{film.length}</span>
         </button>
       </div>

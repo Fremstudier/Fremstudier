@@ -11,13 +11,15 @@ export type StudyRow = {
 
 export type Indexed = StudyRow & { strong: string[]; weak: string[]; subject?: Subject; where: string };
 
-export type Rule = "nomath" | "short" | "bachelor" | "long" | "online" | "abroad" | "norway";
+export type Rule = "nomath" | "trade" | "short" | "bachelor" | "long" | "online" | "abroad" | "norway";
 
 export type Wish = {
   key: string; label: string; kind: "like" | "avoid" | "place" | "rule";
   terms?: string[]; fields?: Field[]; weight?: number; rule?: Rule; places?: string[];
   /** The person's own words, which beat the concept's wider terms. */
   exact?: string[];
+  /** A named job: the studies that lead straight to it come first. */
+  leads?: { words: string[]; not?: string[]; minYrs?: number; tag?: string };
 };
 
 export type Concept = { id: string; label: string; say: string[]; find: string[]; fields?: Field[]; skip?: string[] };
@@ -34,16 +36,22 @@ export const CONCEPTS: Concept[] = [
   { id: "helse", label: "helse og å hjelpe syke", say: ["sykehus", "syke$", "lege", "sykepleier", "pasient", "ambulanse", "redde liv", "medisin", "kropp", "helse", "operere", "kirurg"], find: ["sykepleie", "medisin", "paramedisin", "ambulanse", "helse", "bioingeniør", "ergoterapi", "fysioterapi", "radiografi"], fields: ["Helse og sosial"] },
   { id: "omsorg", label: "å hjelpe mennesker", say: ["hjelpe", "omsorg", "ta vare på", "støtte", "bry meg", "eldre", "funksjonshem", "rus$", "utsatte"], find: ["sosialt", "sosialfag", "sosionom", "vernepleie", "barnevern", "helse", "ergoterapi", "sykepleie"], fields: ["Helse og sosial"] },
   { id: "psyke", label: "psykologi", say: ["psykologi", "psykisk", "mennesker tenker", "hvorfor folk", "folk tenker", "hjernen", "følelser", "terapi", "samtale"], find: ["psykologi", "psykolog", "psykisk", "terapi", "nevrovitenskap"], fields: ["Samfunn og psykologi"] },
-  { id: "barn", label: "barn og unge", say: ["barn$", "barna", "barnehage", "babyer", "unge$", "ungdom", "elever", "undervise", "lære bort", "lærer", "skole"], find: ["lærer", "lektor", "barnehage", "barnevern", "pedagogikk", "grunnskole", "spesialpedagogikk", "førskolelærer"], fields: ["Lærer og lektor", "Pedagogikk"] },
+  { id: "barn", label: "barn og unge", say: ["barn$", "barna", "barnehage", "babyer", "unge$", "ungdom", "elever", "lærer", "på skole", "på en skole"], find: ["lærer", "lektor", "barnehage", "barnevern", "pedagogikk", "grunnskole", "spesialpedagogikk", "førskolelærer"], fields: ["Lærer og lektor", "Pedagogikk"] },
+  { id: "larebort", label: "å lære bort", say: ["lære bort", "undervise", "forklare ting", "lære andre"], find: ["veiledning", "pedagogikk", "lektor", "lærer"], fields: ["Pedagogikk", "Lærer og lektor"] },
+  { id: "sosial", label: "å være med folk", say: ["sosial$", "sosialt$", "være med venner", "med venner", "prate med folk", "snakke med folk", "møte folk", "møte nye", "folk glade"], find: ["sosialt", "reiseliv", "kommunikasjon", "personal", "ungdomsarbeid", "sosionom"], fields: ["Helse og sosial", "Reiseliv"] },
+  { id: "debatt", label: "å diskutere", say: ["diskuter", "krangle", "debatt", "argumenter", "overbevise", "prosedere"], find: ["rettsvitenskap", "jus$", "statsvitenskap", "retorikk", "filosofi", "politikk"], fields: ["Jus og politi", "Samfunn og psykologi"] },
+  { id: "kreativ", label: "å skape noe", say: ["kreativ", "skape noe", "skapende"], find: ["design", "animasjon", "kunst$", "film", "arkitektur", "spillkunst", "musikkproduksjon"], fields: ["Kunst og musikk"] },
   { id: "sport", label: "idrett og trening", say: ["idrett", "sport", "trening", "trene", "fotball", "håndball", "svømm", "løping", "løpe", "sykling", "gym$", "treningsstudio", "basket", "turn$", "trener", "kampsport", "e-sport"], find: ["idrett", "trening", "trener", "kroppsøving", "fysioterapi", "e-sport", "sport"], fields: ["Idrett og friluftsliv"] },
   { id: "kode", label: "koding og data", say: ["kode", "koding", "programmer", "datamaskin", "pc$", "data$", "nettside", "app$", "apper", "software", "it$", "teknologi", "tech"], find: ["informatikk", "programmering", "data", "datateknologi", "ikt", "informasjonsteknologi", "digital"], fields: ["IT og informatikk"] },
   { id: "ki", label: "kunstig intelligens", say: ["ki$", "ai$", "kunstig intelligens", "chatgpt", "maskinlæring", "robot"], find: ["kunstig", "maskinlæring", "robotikk", "kybernetikk", "datavitenskap"] },
   { id: "hack", label: "datasikkerhet", say: ["hack", "cyber", "datasikkerhet", "sikkerhet på nett"], find: ["cybersikkerhet", "datasikkerhet", "informasjonssikkerhet"] },
   { id: "spill", label: "spill", say: ["gaming", "gamer", "game$", "dataspill", "videospill", "spill$", "spillutvikl", "minecraft", "fortnite", "roblox", "nintendo", "playstation"], find: ["spill", "animasjon", "e-sport"], skip: ["skuespill"] },
   { id: "tegne", label: "tegning og animasjon", say: ["tegn", "male$", "maler", "kunst", "anime", "manga", "tegneserie", "animasjon", "illustr"], find: ["animasjon", "kunst$", "kunstfag", "illustrasjon", "grafisk", "visuell", "tegning"], fields: ["Kunst og musikk"] },
-  { id: "design", label: "design", say: ["design", "form$", "interiør", "mote", "klær", "sy$", "sying", "stil$"], find: ["design", "mote", "interaksjonsdesign", "grafisk"] },
+  { id: "design", label: "design", say: ["design", "form$", "interiør", "mote", "klær", "sy$", "sying", "stil$", "sminke", "makeup"], find: ["design", "mote", "interaksjonsdesign", "grafisk"] },
   { id: "bygg", label: "bygg og arkitektur", say: ["hus$", "bygg", "snekker", "arkitekt", "bruer", "tegne hus", "bolig", "by$", "byer"], find: ["arkitektur", "bygg", "byplanlegging", "landskapsarkitektur", "konstruksjon", "eiendom"] },
-  { id: "maskin", label: "maskiner og biler", say: ["bil$", "biler", "motor", "maskin", "mekke", "skru", "fikse", "fly$", "flyet", "pilot", "drone", "tog$", "bygge ting", "lage ting", "oppfinn"], find: ["maskin", "flyingeniør", "mekatronikk", "produktutvikling", "industriell"], fields: ["Teknologi og ingeniør"], skip: ["maskinlæring", "datamaskin"] },
+  { id: "maskin", label: "maskiner og biler", say: ["maskin", "skru", "fikse", "tog$", "bygge ting", "lage ting", "oppfinn"], find: ["maskin", "mekatronikk", "produktutvikling", "flyingeniør"], fields: ["Teknologi og ingeniør"], skip: ["maskinlæring", "datamaskin"] },
+  { id: "bil", label: "biler", say: ["bil$", "bilen", "biler", "motor", "mekke", "mekanik"], find: ["bilteknikk", "maskinteknikk", "maskiningeniør", "mekatronikk"], fields: ["Teknologi og ingeniør"] },
+  { id: "fly", label: "fly og luftfart", say: ["fly$", "flyet", "flymaskin", "pilot", "drone", "flyvert", "luftfart", "helikopter"], find: ["flyingeniør", "flyteknisk", "droneteknologi", "luftfart"], fields: ["Teknologi og ingeniør"] },
   { id: "hender", label: "praktisk arbeid", say: ["hendene", "håndverk", "praktisk", "snekre", "sløyd", "keramikk", "strikk"], find: ["håndverk", "handverk", "bygghandverk", "yrkesfaglærer", "maskin", "bygg"] },
   { id: "strom", label: "elektronikk", say: ["elektr", "strøm", "kretser", "lodde"], find: ["elektro", "elektronikk", "elkraft", "kommunikasjonsteknologi"] },
   { id: "matte", label: "matematikk", say: ["matte", "matematikk", "tall$", "tallene", "regne", "formler", "statistikk", "algebra", "puslespill", "gåter", "logikk"], find: ["matematikk", "statistikk", "data science", "fysikk", "samfunnsøkonomi"], fields: ["Matte og naturfag"] },
@@ -51,7 +59,7 @@ export const CONCEPTS: Concept[] = [
   { id: "bio", label: "biologi og kjemi", say: ["biologi", "kjemi", "celler", "dna$", "gener", "lab$", "laboratorium", "eksperiment", "forske", "forsker", "vitenskap"], find: ["biologi", "kjemi", "bioteknologi", "molekylær", "biokjemi", "biovitenskap", "bioingeniør"], fields: ["Matte og naturfag"] },
   { id: "mat", label: "mat", say: ["mat$", "maten", "lage mat", "bake", "baking", "kokk", "restaurant", "kosthold", "ernæring", "sunn"], find: ["ernæring", "matvitenskap", "kosthold", "mat$", "gastronomi", "hotell"] },
   { id: "reise", label: "reising og kultur", say: ["reise", "reiser", "reising", "utland", "andre land", "turisme", "turist", "hotell", "andre kulturer", "kultur"], find: ["reiseliv", "hotell", "internasjonal", "sosialantropologi", "antropologi", "utviklingsstudier"], fields: ["Reiseliv"] },
-  { id: "penger", label: "penger og økonomi", say: ["penger", "aksje", "krypto", "tjene godt", "tjene mye", "økonomi", "økonom$", "bank", "investere", "investering", "investor", "rik$", "finans", "megler", "meglar", "børs", "trader", "trading", "fond$", "fondet", "fonds", "kapital", "formue", "revisor", "regnskap", "venture", "valuta"], find: ["finans", "siviløkonom", "økonomi og administrasjon", "bedriftsøkonomi", "økonomi", "regnskap", "revisjon", "samfunnsøkonomi"], fields: ["Økonomi og ledelse"] },
+  { id: "penger", label: "penger og økonomi", say: ["penger", "aksje", "krypto", "tjene godt", "tjene mye", "tjene mest", "tjene bra", "økonomi", "økonom$", "bank", "investere", "investering", "investor", "rik$", "finans", "megler", "meglar", "børs", "trader", "trading", "fond$", "fondet", "fonds", "kapital", "formue", "revisor", "regnskap", "venture", "valuta"], find: ["finans", "siviløkonom", "økonomi og administrasjon", "bedriftsøkonomi", "økonomi", "regnskap", "revisjon", "samfunnsøkonomi"], fields: ["Økonomi og ledelse"] },
   { id: "eiendom", label: "eiendom og bolig", say: ["eiendom", "megler", "meglar", "boligsalg", "selge hus", "selge boliger", "utleie"], find: ["eiendomsmegling", "eiendom"], fields: ["Økonomi og ledelse"] },
   { id: "bedrift", label: "egen bedrift og ledelse", say: ["gründer", "starte bedrift", "egen bedrift", "bedrift", "lede", "leder", "sjef", "salg", "selge", "markedsføring", "reklame", "influenser", "business"], find: ["entreprenørskap", "innovasjon", "ledelse", "markedsføring", "administrasjon", "organisasjon"], fields: ["Økonomi og ledelse"] },
   { id: "lov", label: "jus og rettferdighet", say: ["rettferdig", "jus$", "juss", "lov$", "lover", "advokat", "dommer", "rettighet", "menneskerett"], find: ["rettsvitenskap$", "jus$", "juss$", "menneskerett", "advokat"], fields: ["Jus og politi"] },
@@ -70,9 +78,13 @@ export const CONCEPTS: Concept[] = [
 
 const byId = new Map(CONCEPTS.map((c) => [c.id, c]));
 
-export const STOP = new Set(`jeg meg min mitt mine du deg vi oss er var være blir bli ble har hadde å og i på til fra med for om av en et ei den det de som at så men eller også bare veldig mye litt noe noen ting alt alle hva hvordan hvor hvorfor når kan kunne vil ville skal skulle må burde liker like elsker digger syns synes tror vet tenker tenke interessert interessen opptatt god flink best bedre dårlig studere studie studiet studier student jobbe jobb jobben yrke drømmer drøm ønsker ønske gjerne helst kanskje egentlig ganske sånn slik dette denne her der da nå aldri alltid mange fler flere mer mest andre annet annen få gjøre gjør lage holde med ha gå være in the and of nær nærme hjemme hos ved folk mennesker person personer helt vet fritid fritiden tid tiden dag dagen dagene uke helg helgen`.split(" "));
+export const STOP = new Set(`jeg meg min mitt mine du deg vi oss er var være blir bli ble har hadde å og i på til fra med for om av en et ei den det de som at så men eller også bare veldig mye litt noe noen ting alt alle hva hvordan hvor hvorfor når kan kunne vil ville skal skulle må burde liker like elsker digger syns synes tror vet tenker tenke interessert interessen opptatt god flink best bedre dårlig studere studie studiet studier student jobbe jobb jobben yrke drømmer drøm ønsker ønske gjerne helst kanskje egentlig ganske sånn slik dette denne her der da nå aldri alltid mange fler flere mer mest andre annet annen få gjøre gjør lage holde med ha gå være in the and of nær nærme hjemme hos ved folk mennesker person personer helt vet lyst glad e æ ikkje sjenert alene rolig stille livet lang lenge tar snitt snittet poeng karakterer norge kjempe super sikker usikker trives morsomt gøy kult spennende kjedelig heller mulig tjene tjener inn komme kommer glade hei takk ja nei fritid fritiden tid tiden dag dagen dagene uke helg helgen`.split(" "));
 
 const NOT = /(?<![a-zæøå])(ikke|hater|hate|misliker|avskyr|orker ikke|uten|ingen|slipper|unngå|dårlig i|svak i)\s+([^,.;!?]*?)(?=\s+(?:men|bare|liker|elsker|vil|og jeg|jeg)\b|[,.;!?]|$)/g;
+
+/** The text without the parts that say what someone does not want. */
+export const stripNot = (text: string) => ` ${text.toLowerCase()} `.replace(NOT, " ");
+export const onlyNot = (text: string) => [...` ${text.toLowerCase()} `.matchAll(NOT)].map((m) => m[2]).join(" ");
 
 const PLACES: { say: string[]; label: string; places: string[] }[] = [
   ...["Oslo", "Bergen", "Trondheim", "Stavanger", "Tromsø", "Kristiansand", "Bodø", "Ålesund", "Lillehammer", "Hamar", "Gjøvik", "Halden", "Harstad", "Narvik", "Volda", "Molde", "Drammen", "Kongsberg", "Porsgrunn", "Haugesund", "Sogndal", "Førde", "Alta", "Elverum", "Ås"].map((c) => ({ say: [c.toLowerCase()], label: c, places: [c] })),
@@ -84,7 +96,20 @@ const PLACES: { say: string[]; label: string; places: string[] }[] = [
   { say: ["østlandet"], label: "Østlandet", places: ["Oslo", "Akershus", "Østfold", "Buskerud", "Innlandet", "Vestfold", "Telemark"] },
 ];
 
+// Spellings people use that the word lists do not know.
+const SPELL: [RegExp, string][] = [
+  [/nord[ -]?norge/g, "nord-norge"], [/trondhjem/g, "trondheim"], [/\btrh\b/g, "trondheim"], [/\bikkje\b|\bikke no[ek]n?\b/g, "ikke"],
+  [/\bhata\b/g, "hater"], [/\bjus+en\b/g, "jus"], [/\bdata ?ingeniør/g, "ingeniør data"],
+];
+
+// What a person means by "not this", when it is something no study is named after.
+const DODGE: { say: string[]; label: string; terms: string[] }[] = [
+  { say: ["blod", "sprøyte", "nåler", "operasjon"], label: "blod", terms: ["sykepleie", "medisin", "paramedisin", "bioingeniør", "ambulanse", "operasjon", "radiografi", "jordmor", "prehospital", "odontologi", "tannpleie"] },
+  { say: ["skjerm", "data$", "pc$", "kontor"], label: "skjerm hele dagen", terms: ["informatikk", "programmering", "data", "datateknologi", "ikt", "regnskap", "informasjonssystemer"] },
+];
+
 const RULES: { say: string[]; rule: Rule; label: string }[] = [
+  { say: ["skolelei", "lei skole", "lei av skole", "fagskole", "fagbrev"], rule: "trade", label: "praktisk utdanning" },
   { say: ["ett år", "et år", "kort studie", "kort tid", "årsstudium"], rule: "short", label: "kort studium" },
   { say: ["fem år", "5 år", "lang utdanning", "master"], rule: "long", label: "lang utdanning" },
   { say: ["bachelor", "tre år", "3 år"], rule: "bachelor", label: "bachelor" },
@@ -141,11 +166,17 @@ const stem = (w: string) => w.replace(/(ene|ane|er|en|et|a|e)$/, "");
 export function readText(text: string, vocab: string[], weight = 2): { wishes: Wish[]; unknown: string[] } {
   const wishes: Wish[] = [];
   const add = (w: Wish) => { if (!wishes.some((x) => x.key === w.key)) wishes.push(w); };
-  let rest = ` ${text.toLowerCase()} `;
+  let rest = SPELL.reduce((t, [from, to]) => t.replace(from, to), ` ${text.toLowerCase()} `);
+  if (/(?:liker ikke|hater|orker ikke|lei av|lei) (?:mer |å gå på )?skolen?\b/.test(rest)) {
+    add({ key: "rule:trade", label: "praktisk utdanning", kind: "rule", rule: "trade" });
+    rest = rest.replace(/(?:liker ikke|hater|orker ikke|lei av|lei) (?:mer |å gå på )?skolen?\b/, " ");
+  }
 
   for (const m of rest.matchAll(NOT)) {
     const list = words(m[2]);
     const joined = list.join(" ");
+    const dodge = DODGE.find((d) => d.say.some((s) => said(s, list)));
+    if (dodge) { add({ key: `avoid:${dodge.label}`, label: dodge.label, kind: "avoid", terms: dodge.terms }); continue; }
     const found = CONCEPTS.filter((c) => c.say.some((s) => says(s, list, joined)));
     found.forEach((c) => add(c.id === "matte" ? { key: "rule:nomath", label: "ikke matte", kind: "rule", rule: "nomath" } : conceptWish(c, "avoid", weight)));
     if (!found.length) list.filter((w) => !STOP.has(w) && vocab.some((v) => v.startsWith(stem(w)) && stem(w).length > 3)).forEach((w) => add({ key: `avoid:${w}`, label: w, kind: "avoid", terms: [stem(w)] }));
@@ -178,7 +209,7 @@ export function readText(text: string, vocab: string[], weight = 2): { wishes: W
   const singles = CONCEPTS.flatMap((c) => c.say.filter((s) => !s.includes(" ")).map((s) => [s.replace("$", ""), c] as const));
   for (const w of new Set(list)) {
     if (used.has(w) || STOP.has(w) || w.length < 3 || /^\d/.test(w)) continue;
-    const typo = singles.find(([s]) => near(w, s) || (s.length >= 5 && w.length > s.length && near(w.slice(0, s.length), s)));
+    const typo = singles.find(([s]) => s[0] === w[0] && (near(w, s)) || s[0] === w[0] && (s.length >= 5 && w.length > s.length && near(w.slice(0, s.length), s)));
     if (typo) { add(conceptWish(typo[1], "like", weight)); continue; }
     const base = stem(w);
     const known = vocab.find((v) => v.startsWith(base.length >= 3 ? base : w)) ?? vocab.find((v) => near(w, v));
@@ -203,6 +234,7 @@ export const placeWish = (label: string, places: string[]): Wish => ({ key: `pla
 
 const passes = (s: Indexed, rule: Rule) => {
   if (rule === "nomath") return !s.math;
+  if (rule === "trade") return s.deg === "Fagskole";
   if (rule === "short") return s.yrs <= 1;
   if (rule === "bachelor") return s.deg === "Bachelor";
   if (rule === "long") return s.yrs >= 5;
@@ -217,6 +249,11 @@ export type Suggestion = {
 
 export type Matches = { list: Suggestion[]; relaxed: string[]; surprise: Suggestion[] };
 
+export const leads = (l: NonNullable<Wish["leads"]>, s: StudyRow) => {
+  const name = words(s.name);
+  return s.yrs >= (l.minYrs ?? 0) && ((!!l.tag && !!s.tags?.includes(l.tag)) || name.some((w) => l.words.some((k) => (k.length < 4 ? w === k : w.startsWith(k))))) && !name.some((w) => l.not?.includes(w));
+};
+
 /** Ranks every study. Same name at several schools becomes one suggestion. */
 export function match(rows: Indexed[], wishes: Wish[], banned: string[], keep: (s: Indexed) => boolean = () => true): Matches {
   const likes = wishes.filter((w) => w.kind === "like");
@@ -229,6 +266,7 @@ export function match(rows: Indexed[], wishes: Wish[], banned: string[], keep: (
     if (avoids.some((a) => a.terms?.some((t) => hit(t, s.strong)))) return [];
     let score = 0;
     const why: string[] = [];
+    let lead = false;
     for (const w of likes) {
       const weight = w.weight ?? 1;
       const strong = w.terms?.some((t) => hit(t, s.strong));
@@ -237,26 +275,31 @@ export function match(rows: Indexed[], wishes: Wish[], banned: string[], keep: (
       if (strong) score += 4 * weight;
       else if (weak) score += 2 * weight;
       if (field && (strong || weak)) score += 1 * weight;
+      // Each interest lists the study closest to it first.
+      if (strong && hit(w.terms![0], s.strong)) score += 1 * weight;
       if (w.exact?.some((t) => hit(t, s.strong))) score += 6 * weight;
       if (strong && w.terms?.some((t) => s.strong[0].startsWith(t.replace("$", "")))) score += 3 * weight;
-      if (strong || weak) why.push(w.label);
+      const straight = !!w.leads && leads(w.leads, s);
+      if (straight) { score += 40 * weight; lead = true; }
+      if (strong || weak || straight) why.push(w.label);
     }
     score += Math.max(0, why.length - 1) * 2;
     if (!score) return [];
-    return [{ s, score, why }];
+    return [{ s, score, why, lead }];
   });
 
   // Hard wishes first; if they leave next to nothing, loosen them and say so.
   const relaxed: string[] = [];
   let pool = scored;
+  const enough = (next: typeof scored) => next.length >= 3 || next.some((x) => x.lead);
   for (const r of rules) {
     const next = pool.filter((x) => passes(x.s, r.rule!));
-    if (next.length >= 3) pool = next;
+    if (enough(next)) pool = next;
     else relaxed.push(r.label);
   }
   if (places.length) {
     const next = pool.filter((x) => places.some((p) => x.s.where.includes(p)));
-    if (next.length >= 3) pool = next;
+    if (enough(next)) pool = next;
     else relaxed.push(wishes.filter((w) => w.kind === "place").map((w) => w.label).join(" og "));
   }
 
@@ -269,7 +312,7 @@ export function match(rows: Indexed[], wishes: Wish[], banned: string[], keep: (
       if (score > g.score) { g.score = score; g.why = why; g.first = s; }
     }
   }
-  const sorted = [...groups.values()].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "nb"));
+  const sorted = [...groups.values()].sort((a, b) => b.score - a.score || b.all.length - a.all.length || a.name.localeCompare(b.name, "nb"));
   // Weak matches next to strong ones only add noise.
   const strong = sorted.filter((g) => g.score >= sorted[0].score * 0.3);
   const ranked = strong.length >= 8 ? strong : sorted;

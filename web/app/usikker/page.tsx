@@ -13,7 +13,7 @@ export default function UsikkerPage() {
     <div className="wrap page narrow-page">
       <header className="page-head">
         <h1 className="d2">Vet du ikke hva du vil?</h1>
-        <p className="sub">Helt vanlig. Fortell hva du liker, så leter vi gjennom alle studiene for deg. Ingenting lagres.</p>
+        <p className="sub">Helt vanlig. Fortell hva du liker eller spør om et studium, så leter vi gjennom alle studiene for deg.</p>
         <Spot name="clouds" />
       </header>
       <Quiz />
