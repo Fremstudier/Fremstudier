@@ -27,6 +27,7 @@ export default function PrivacyPage() {
         <dl className="guide-list">
           <div><dt>Karakterer og poeng</dt><dd>Brukes bare i nettleseren din og sendes aldri til oss. Vanligvis forsvinner de når du laster siden på nytt. Krysser du av for «Husk karakterene på denne enheten», lagres de i nettleseren din til du tar bort krysset eller tømmer nettleserdataene.</dd></div>
           <div><dt>Det du skriver på «Usikker?»</dt><dd>Leses i nettleseren din og sendes aldri til oss. Det forsvinner når du laster siden på nytt.</dd></div>
+          <div><dt>Startsiden</dt><dd>Når du har valgt eller hoppet over startsiden, husker nettleseren din at du har sett den, så den ikke kommer opp igjen. Svarene i den korte testen lagres ikke og sendes aldri til oss.</dd></div>
           <div><dt>Lagrede studier</dt><dd>Lagres i nettleseren din på denne enheten, så listen er der neste gang. Trykk «Fjern» for å slette dem, eller tøm nettleserdataene.</dd></div>
         </dl>
       </section>

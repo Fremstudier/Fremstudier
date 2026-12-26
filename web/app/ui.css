@@ -735,3 +735,7 @@
 .chat-foot .link-btn { min-height: 44px; }
 @media (max-width: 860px) { .chat-form { bottom: calc(56px + env(safe-area-inset-bottom, 0px)); padding-bottom: 12px; } }
 @media (prefers-reduced-motion: reduce) { .chat-log > li { animation: none; } }
+
+/* With results on screen, the drawing and intro step aside so the suggestions come first */
+.page:has(.quiz-result) > .page-head { margin-bottom: 20px; }
+.page:has(.quiz-result) > .page-head > :is(.spot, .sub) { display: none; }

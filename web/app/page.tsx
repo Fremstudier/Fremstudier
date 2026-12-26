@@ -10,6 +10,7 @@ import { ACTIVE_THEMES, STUDY_ITEMS } from "@/lib/catalog";
 import { FAQ } from "@/lib/data";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/site";
+import { StartPage } from "@/components/StartPage";
 import { SearchBox } from "@/components/SearchBox";
 import { SUGGESTIONS } from "@/lib/suggest";
 import { Team } from "@/components/Team";
@@ -56,16 +57,14 @@ export default function Home() {
         potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/utforsk?q={search_term_string}`, "query-input": "required name=search_term_string" },
       }} />
       <RevealObserver />
+      <StartPage />
 
       <section className="hero">
         <Hero3D film />
         <div className="wrap hero-copy">
           <h1 className="d1">Finn studiet ditt, og se om karakterene rekker.</h1>
           <p className="sub">Alle {NO_STUDIES.toLocaleString("nb-NO")} studiene i Samordna opptak. Gratis.</p>
-          <nav className="who" aria-label="Er du elev eller foresatt?">
-            <Link className="btn hero-main" href="/usikker"><b>Jeg er elev</b><span>Finn studiet mitt</span></Link>
-            <Link className="btn hero-main second" href="/foresatte"><b>Jeg er foresatt</b><span>Fakta om å studere</span></Link>
-          </nav>
+          <Link className="btn hero-main" href="/usikker">Finn studiet mitt</Link>
           <Search id="hero-q" />
         </div>
       </section>

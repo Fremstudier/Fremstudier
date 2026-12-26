@@ -71,11 +71,6 @@
 .hero-copy .search { pointer-events: auto; }
 .hero-copy h1 { max-width: 14em; text-wrap: balance; }
 .hero-main { pointer-events: auto; min-height: 56px; padding: 0 32px; font-size: 1.125rem; font-weight: 700; }
-/* Pupil or parent: two ways in, side by side. The search below still works for everyone. */
-.who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: min(100%, 460px); }
-.who .hero-main { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 68px; padding: 10px 12px; line-height: 1.15; text-align: center; }
-.who .hero-main span { font-size: 0.875rem; font-weight: 500; }
-.hero .who .second { background: #FFFDF8; color: #823408; }
 .hero-copy .hero-main { animation: hero-in 600ms var(--ease-out) 120ms both; --rise: 8px; }
 .hero-copy .search-input { background: #FFFDF8; color: #23241F; border-color: #D9CDB6; }
 .hero-copy .search-input::placeholder { color: #68655A; }
@@ -216,3 +211,31 @@
 @media (max-width: 600px) {
   .hero-copy h1 { font-size: clamp(2.25rem, 10vw, 3rem); }
 }
+
+/* ---------- the start page: pupil or parent, then a quick test ---------- */
+/* An inline script marks <html> before the first paint, so the front page never flashes first. */
+.start { display: none; }
+html[data-start] body { overflow: hidden; }
+html[data-start] .start {
+  position: fixed; inset: 0; z-index: 100; display: flex; margin: 0; border: 0; overflow-y: auto;
+  width: 100%; height: 100%; max-width: none; max-height: none; color: var(--ink);
+  padding: max(24px, env(safe-area-inset-top, 0px)) 20px max(24px, env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, #E7D3B8 0%, #E9DCC6 45%, #FBF8F1 100%);
+}
+.start::backdrop { background: #E9DCC6; }
+.start-in { width: min(100%, 460px); margin: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; animation: hero-in 420ms var(--ease-out) both; --rise: 10px; }
+.start-in .spot { width: min(56vw, 30svh, 240px); }
+.start-in h1 { font-size: clamp(1.75rem, 7.5vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; outline: none; }
+.start-in > p { color: #4D4A3E; }
+.start-pick { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.start-pick .btn { flex-direction: column; gap: 6px; width: 100%; min-height: 76px; padding: 12px 20px; font-size: 1.1875rem; }
+.start-pick .btn span { font-size: 0.9375rem; font-weight: 400; line-height: 1.25; }
+.start-pick .second { background: #FFFDF8; color: #823408; }
+.start-options { list-style: none; width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.start-options button { width: 100%; min-height: 52px; padding: 8px 20px; border: 1px solid #D9CDB6; border-radius: 999px; background: #FFFDF8; color: var(--ink); font: 500 1.0625rem/1.2 var(--f-text); cursor: pointer; }
+.start-options button:active { background: var(--tint); }
+.start-steps { width: 100%; height: 6px; border-radius: 3px; background: rgba(122, 48, 6, 0.16); overflow: hidden; }
+.start-steps span { display: block; height: 100%; border-radius: 3px; background: var(--button); transition: width 260ms var(--ease-out); }
+.start-row { width: 100%; display: flex; justify-content: center; gap: 28px; }
+.start-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; border: 0; background: none; color: #823408; font: 500 1rem/1 var(--f-text); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .start-in { animation: none; } .start-steps span { transition: none; } }
