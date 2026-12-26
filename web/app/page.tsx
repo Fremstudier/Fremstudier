@@ -62,7 +62,10 @@ export default function Home() {
         <div className="wrap hero-copy">
           <h1 className="d1">Finn studiet ditt, og se om karakterene rekker.</h1>
           <p className="sub">Alle {NO_STUDIES.toLocaleString("nb-NO")} studiene i Samordna opptak. Gratis.</p>
-          <Link className="btn hero-main" href="/usikker">Finn studiet mitt</Link>
+          <nav className="who" aria-label="Er du elev eller foresatt?">
+            <Link className="btn hero-main" href="/usikker"><b>Jeg er elev</b><span>Finn studiet mitt</span></Link>
+            <Link className="btn hero-main second" href="/foresatte"><b>Jeg er foresatt</b><span>Fakta om å studere</span></Link>
+          </nav>
           <Search id="hero-q" />
         </div>
       </section>

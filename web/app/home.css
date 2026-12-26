@@ -71,6 +71,11 @@
 .hero-copy .search { pointer-events: auto; }
 .hero-copy h1 { max-width: 14em; text-wrap: balance; }
 .hero-main { pointer-events: auto; min-height: 56px; padding: 0 32px; font-size: 1.125rem; font-weight: 700; }
+/* Pupil or parent: two ways in, side by side. The search below still works for everyone. */
+.who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: min(100%, 460px); }
+.who .hero-main { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 68px; padding: 10px 12px; line-height: 1.15; text-align: center; }
+.who .hero-main span { font-size: 0.875rem; font-weight: 500; }
+.hero .who .second { background: #FFFDF8; color: #823408; }
 .hero-copy .hero-main { animation: hero-in 600ms var(--ease-out) 120ms both; --rise: 8px; }
 .hero-copy .search-input { background: #FFFDF8; color: #23241F; border-color: #D9CDB6; }
 .hero-copy .search-input::placeholder { color: #68655A; }

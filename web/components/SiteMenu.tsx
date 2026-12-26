@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/universitet", label: "Alle skolene" },
   { href: "/usa", label: "Studere i USA" },
   { href: "/hjelp", label: "Flere som kan hjelpe" },
+  { href: "/foresatte", label: "For foresatte" },
   { href: "/radgiver", label: "For rådgivere" },
   { href: "/for-skoler", label: "For skoler" },
   { href: "/om", label: "Om Frem" },
