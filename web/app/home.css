@@ -56,7 +56,10 @@
 .tour-steps li[data-state="now"] button { width: 36px; background: #FFFDF8; }
 @media (prefers-reduced-motion: reduce) { .tour-shade, .tour-card { animation: none; } .tour-steps button { transition: none; } }
 @media (max-width: 860px) {
-  .world-controls { top: min(calc(100svh - 214px), calc(100% - 60px)); }
+  /* The film button follows the search in the page flow, so it can never land on top of the words or buttons */
+  .hero:has(.world-controls) { display: flex; flex-direction: column; }
+  .hero:has(.world-controls) .hero-copy { width: 100%; }
+  .hero .world-controls { position: relative; top: auto; right: auto; order: 1; justify-content: center; margin-top: 16px; padding-bottom: 16px; }
   .hero[data-flying] { height: calc(100svh - 168px); }
   .hero[data-flying] .tour-card { bottom: 72px; }
 }
@@ -202,7 +205,6 @@
   .hero .hero-copy .search .btn { position: absolute; right: 4px; top: 4px; bottom: 4px; width: 48px; min-height: 0; padding: 0; display: grid; place-items: center; background: transparent; color: #AE460A; }
   .search-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .search-ico { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-  .hero .world-controls { left: 0; right: 0; justify-content: center; }
   .hero .world-btn.play { background: #FFFDF8; color: #23241F; }
   .hero .film-len { background: #EFE6D6; }
 }
