@@ -183,7 +183,11 @@ export function Quiz() {
       <div className="quiz-actions">
         {state.chat.length > 0
           ? <button className="btn alt" type="button" onClick={() => go(-1)}>Tilbake til samtalen</button>
-          : <button className="btn alt" type="button" onClick={() => go(0)}>Endre svarene</button>}
+          : state.quick
+            // A full load, because the start page is switched on before the first paint.
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+            ? <button className="btn alt" type="button" onClick={() => window.location.assign("/?start")}>Ta testen på nytt</button>
+            : <button className="btn alt" type="button" onClick={() => go(0)}>Endre svarene</button>}
         <button className="btn alt" type="button" onClick={() => { setInspire(FRESH); window.scrollTo({ top: 0 }); }}>Begynn på nytt</button>
       </div>
     </div>

@@ -737,5 +737,4 @@
 @media (prefers-reduced-motion: reduce) { .chat-log > li { animation: none; } }
 
 /* With results on screen, the drawing and intro step aside so the suggestions come first */
-.page:has(.quiz-result) > .page-head { margin-bottom: 20px; }
-.page:has(.quiz-result) > .page-head > :is(.spot, .sub) { display: none; }
+.page:has(.quiz-result) > .page-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
