@@ -211,3 +211,49 @@
 @media (max-width: 600px) {
   .hero-copy h1 { font-size: clamp(2.25rem, 10vw, 3rem); }
 }
+
+/* ---------- the start page: pupil or parent, then a quick test ---------- */
+/* An inline script marks <html> before the first paint, so the front page never flashes first. */
+.start { display: none; }
+html[data-start] body { overflow: hidden; }
+/* The landscape behind the first screen is the front page's own, with everything else put away. */
+html[data-start] :is(.note, .top) { display: none; }
+html[data-start] :is(.tabbar, .hero-copy, .world-controls) { visibility: hidden; }
+html[data-start] .hero { min-height: 100svh; height: 100svh; }
+html[data-start] .start {
+  position: fixed; inset: 0; z-index: 100; display: flex; margin: 0; border: 0; overflow-y: auto;
+  width: 100%; height: 100%; max-width: none; max-height: none; color: var(--ink); background: transparent;
+  padding: max(20px, env(safe-area-inset-top, 0px)) 20px max(20px, env(safe-area-inset-bottom, 0px));
+}
+html[data-start] .start[data-stage="test"] { background: linear-gradient(180deg, #F3E4CE 0%, #FBF8F1 60%); }
+.start::backdrop { background: transparent; }
+.start-in { width: min(100%, 480px); margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; animation: hero-in 420ms var(--ease-out) both; --rise: 10px; }
+.start[data-stage="who"] .start-in { width: min(100%, 640px); min-height: 100%; padding-top: clamp(8px, 5svh, 64px); }
+.start[data-stage="who"] .start-pick { max-width: 480px; }
+/* Below the landscape, on its own ground, so it can always be read */
+.start[data-stage="who"] .start-link { margin-top: auto; padding: 0 22px; border-radius: 999px; background: rgba(255, 253, 248, 0.92); text-decoration: none; }
+.start-logo svg { display: block; width: 56px; height: 56px; }
+.start-in h1 { font-size: clamp(2rem, 9vw, 3.25rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.04em; outline: none; color: #1F1B17; }
+.start[data-stage="test"] h1 { font-size: clamp(1.5rem, 6.4vw, 2.125rem); line-height: 1.12; letter-spacing: -0.03em; min-height: 2.24em; display: grid; place-items: center; }
+.start-pick { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+.start-pick .btn { flex-direction: column; gap: 6px; min-height: 92px; padding: 12px; border-radius: 24px; background: #AE460A; color: #FFFFFF; }
+.start-pick .btn b { font-size: 1.1875rem; font-weight: 700; }
+.start-pick .btn span { font-size: 0.9375rem; font-weight: 400; line-height: 1.25; text-wrap: balance; }
+.start-pick .btn.second { background: #FFFDF8; color: #823408; }
+.start-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; border: 0; background: none; color: #6E2C06; font: 500 1rem/1 var(--f-text); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.start-bar { width: 100%; display: flex; align-items: center; gap: 12px; }
+.start-back { display: grid; place-items: center; width: 48px; height: 48px; margin-left: -12px; border: 0; background: none; cursor: pointer; }
+.start-back svg { width: 24px; height: 24px; fill: none; stroke: #6E2C06; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.start-steps { flex: 1; display: flex; gap: 6px; }
+.start-steps i { flex: 1; height: 6px; border-radius: 3px; background: rgba(122, 48, 6, 0.16); transition: background-color 260ms ease; }
+.start-steps i[data-on="true"] { background: #AE460A; }
+.start-cards, .start-options { list-style: none; width: 100%; margin: 0; padding: 0; display: grid; gap: 10px; }
+.start-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.start-cards button, .start-options button { width: 100%; border: 1px solid #E0D3BC; background: #FFFDF8; color: #1F1B17; font: 600 1rem/1.2 var(--f-text); cursor: pointer; transition: transform 160ms var(--ease-out); }
+.start-cards button { height: 100%; min-height: 128px; padding: 10px 10px 12px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.start-cards .mini { width: auto; height: clamp(58px, 10.5svh, 88px); }
+.start-cards button span { flex: 1; display: grid; place-items: center; text-wrap: balance; }
+.start-options button { min-height: 60px; padding: 10px 20px; border-radius: 20px; font-size: 1.0625rem; }
+.start :is(.start-cards, .start-options) button:active { transform: scale(0.97); background: #FBE8D3; border-color: #AE460A; }
+@media (max-height: 520px) and (orientation: landscape) { .start-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .start-in { width: min(100%, 720px); } .start[data-stage="test"] h1 { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .start-in { animation: none; } .start-steps i { transition: none; } }
