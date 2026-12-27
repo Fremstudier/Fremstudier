@@ -84,7 +84,10 @@ export function StartPage() {
               <Link className="btn" href="/usikker" onClick={begin}><b>Jeg er elev</b><span>Fem spørsmål, 30 sekunder</span></Link>
               <Link className="btn second" href="/foresatte" onClick={() => seen("foresatt")}><b>Jeg er foresatt</b><span>Fakta om å studere i Norge</span></Link>
             </div>
-            <Link className="start-link" href="/?hopp" onClick={skip}>Gå rett til nettsiden</Link>
+            <div className="start-row">
+              <Link className="start-link" href="/usikker" onClick={() => { seen("question"); setInspire(FRESH); }}>Still et spørsmål</Link>
+              <Link className="start-link" href="/?hopp" onClick={skip}>Til nettsiden</Link>
+            </div>
           </div>
         ) : (
           <div className="start-in" key={at}>

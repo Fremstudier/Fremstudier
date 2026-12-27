@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Quiz } from "@/components/Quiz";
+import { AI_ON } from "@/lib/ai";
 import { Spot } from "@/components/Spots";
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export default function UsikkerPage() {
         <p className="sub">Helt vanlig. Fortell hva du liker eller spør om et studium, så leter vi gjennom alle studiene for deg.</p>
         <Spot name="clouds" />
       </header>
-      <Quiz />
+      <Quiz ai={AI_ON} />
       <p className="talk-hint">Vil du snakke med en veileder også? <Link href="/hjelp">Se flere som kan hjelpe</Link></p>
     </div>
   );

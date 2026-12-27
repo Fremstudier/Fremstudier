@@ -231,7 +231,8 @@ html[data-start] .start[data-stage="test"] { background: linear-gradient(180deg,
 .start[data-stage="who"] .start-in { width: min(100%, 640px); min-height: 100%; padding-top: clamp(8px, 5svh, 64px); }
 .start[data-stage="who"] .start-pick { max-width: 480px; }
 /* Below the landscape, on its own ground, so it can always be read */
-.start[data-stage="who"] .start-link { margin-top: auto; padding: 0 22px; border-radius: 999px; background: rgba(255, 253, 248, 0.92); text-decoration: none; }
+.start-row { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.start[data-stage="who"] .start-link { padding: 0 clamp(10px, 4vw, 18px); font-size: clamp(0.875rem, 4vw, 1rem); border-radius: 999px; background: rgba(255, 253, 248, 0.92); text-decoration: none; }
 .start-logo svg { display: block; width: 56px; height: 56px; }
 .start-in h1 { font-size: clamp(2rem, 9vw, 3.25rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.04em; outline: none; color: #1F1B17; }
 .start[data-stage="test"] h1 { font-size: clamp(1.5rem, 6.4vw, 2.125rem); line-height: 1.12; letter-spacing: -0.03em; min-height: 2.24em; display: grid; place-items: center; }

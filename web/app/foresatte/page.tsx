@@ -79,7 +79,7 @@ export default function ParentsPage() {
         <p>Skriv hva ungdommen liker, så leter vi gjennom alle studiene. Gjør det gjerne sammen.</p>
         <p className="talk-row">
           <Link className="btn" href="/usikker">Prøv sammen</Link>
-          <Link className="btn alt" href="/utforsk">Se alle studiene</Link>
+          <Link className="btn alt" href="/usikker">Still et spørsmål</Link>
         </p>
       </section>
     </div>

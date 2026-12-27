@@ -42,7 +42,7 @@ function Row({ g, state, fit }: { g: Suggestion; state: InspireState; fit: ((s: 
   );
 }
 
-export function Quiz() {
+export function Quiz({ ai }: { ai: boolean }) {
   const state = useInspire();
   const grades = useGrade();
   const [rows, setRows] = useState<Indexed[] | null>(null);
@@ -73,7 +73,7 @@ export function Quiz() {
   };
   const total = QUESTIONS.length + 1;
 
-  if (step === -1) return <Advisor onQuestions={() => go(0)} onList={() => go(QUESTIONS.length + 1)} />;
+  if (step === -1) return <Advisor ai={ai} onQuestions={() => go(0)} onList={() => go(QUESTIONS.length + 1)} />;
 
   if (step < QUESTIONS.length) {
     const q = QUESTIONS[step];
@@ -174,6 +174,17 @@ export function Quiz() {
           <h3 className="d3 sug-head">Kanskje du ikke har tenkt på disse</h3>
           <ol className="sug-list">{res.surprise.map((g) => <Row key={g.name} g={g} state={state} fit={fit} />)}</ol>
         </>
+      )}
+
+      {state.quick && res.list.length > 0 && (
+        <div className="quiz-ask">
+          <h3 className="d3">Lurer du på noe om forslagene?</h3>
+          <button className="btn" type="button" onClick={() => {
+            const names = res.list.slice(0, 5).map((g) => g.name);
+            setInspire({ chat: state.chat.length ? state.chat : [{ from: "frem", say: [`Testen foreslo ${list(names)}. Hva lurer du på?`] }] });
+            go(-1);
+          }}>Spør Frem</button>
+        </div>
       )}
 
       {state.banned.length > 0 && (
