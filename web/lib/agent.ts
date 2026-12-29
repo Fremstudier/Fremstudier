@@ -126,7 +126,7 @@ function finish(input: Record<string, unknown>): AgentAnswer | null {
   const picks = [...new Set(strings(input.studier))].flatMap((id) => {
     const p = PROGRAMS.find((x) => x.id === id);
     if (!p) return [];
-    return [{ name: p.name, href: `/studie/${p.id}`, meta: `${uniById(p.uni).name}, ${placeOf(p)} · ${fmtGrade(p.yrs)} år · Poenggrense ${cutoff(p)}` }];
+    return [{ name: p.name, href: `/studie/${p.id}`, meta: `${uniById(p.uni).name}, ${placeOf(p)} · ${fmtGrade(p.yrs)} år · ${p.points === 0 ? "Alle kom inn" : `Poenggrense ${cutoff(p)}`}` }];
   }).slice(0, 4);
   return { say, picks, links: [...new Set(strings(input.sider))].filter((h) => h in PAGES).slice(0, 2).map((href) => ({ href, label: PAGES[href] })) };
 }
