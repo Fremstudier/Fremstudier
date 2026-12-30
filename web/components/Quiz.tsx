@@ -42,7 +42,7 @@ function Row({ g, state, fit }: { g: Suggestion; state: InspireState; fit: ((s: 
   );
 }
 
-export function Quiz() {
+export function Quiz({ ai }: { ai: boolean }) {
   const state = useInspire();
   const grades = useGrade();
   const [rows, setRows] = useState<Indexed[] | null>(null);
@@ -73,7 +73,7 @@ export function Quiz() {
   };
   const total = QUESTIONS.length + 1;
 
-  if (step === -1) return <Advisor onQuestions={() => go(0)} onList={() => go(QUESTIONS.length + 1)} />;
+  if (step === -1) return <Advisor ai={ai} onQuestions={() => go(0)} onList={() => go(QUESTIONS.length + 1)} />;
 
   if (step < QUESTIONS.length) {
     const q = QUESTIONS[step];
@@ -176,6 +176,17 @@ export function Quiz() {
         </>
       )}
 
+      {state.quick && res.list.length > 0 && (
+        <div className="quiz-ask">
+          <h3 className="d3">Lurer du på noe om forslagene?</h3>
+          <button className="btn" type="button" onClick={() => {
+            const names = res.list.slice(0, 5).map((g) => g.name);
+            setInspire({ chat: state.chat.length ? state.chat : [{ from: "frem", say: [`Testen foreslo ${list(names)}. Hva lurer du på?`] }] });
+            go(-1);
+          }}>Spør Frem</button>
+        </div>
+      )}
+
       {state.banned.length > 0 && (
         <p className="small muted">Skjult: {list(state.banned.map((b) => b.label))}. <button type="button" className="link-btn" onClick={() => setInspire({ banned: [] })}>Vis igjen</button></p>
       )}
@@ -183,7 +194,11 @@ export function Quiz() {
       <div className="quiz-actions">
         {state.chat.length > 0
           ? <button className="btn alt" type="button" onClick={() => go(-1)}>Tilbake til samtalen</button>
-          : <button className="btn alt" type="button" onClick={() => go(0)}>Endre svarene</button>}
+          : state.quick
+            // A full load, because the start page is switched on before the first paint.
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+            ? <button className="btn alt" type="button" onClick={() => window.location.assign("/?start")}>Ta testen på nytt</button>
+            : <button className="btn alt" type="button" onClick={() => go(0)}>Endre svarene</button>}
         <button className="btn alt" type="button" onClick={() => { setInspire(FRESH); window.scrollTo({ top: 0 }); }}>Begynn på nytt</button>
       </div>
     </div>

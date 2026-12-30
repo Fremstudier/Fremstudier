@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="nb" className={hanken.variable} data-scroll-behavior="smooth">
+    <html lang="nb" className={hanken.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <ArtDefs />
         <Suspense fallback={null}><SpotLife /></Suspense>
@@ -52,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <li><Link href="/yrke">Yrker</Link></li>
               <li><Link href="/andre-veier">Andre veier</Link></li>
               <li><Link href="/hjelp">Flere som kan hjelpe</Link></li>
+              <li><Link href="/foresatte">For foresatte</Link></li>
               <li><Link href="/radgiver">For rådgivere</Link></li>
               <li><Link href="/for-skoler">For skoler</Link></li>
               <li><Link href="/forklart">Slik fungerer opptak</Link></li>

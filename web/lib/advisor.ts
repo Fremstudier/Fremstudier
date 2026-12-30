@@ -50,6 +50,8 @@ export function gradesIn(text: string): Partial<GradeState> | null {
 
 const ACUTE = /selvmord|ta livet (av meg|mitt)|(vil|ønsker å|lyst til å) dø(?![a-zæøå])|(vil|orker) ikke (å )?leve|skade meg selv|selvskad|kutte meg|slutte å leve/;
 const HEAVY = /deprimert|\bangst|panikk|orker ikke mer\s*([.!,]|$)|(føler|er) (meg )?(helt |så |veldig )*(ensom|håpløs|verdiløs)|gråter|(så|veldig|helt) stressa?|mobb/;
+/** Someone who needs a person and not a chat. These messages never leave the browser. */
+export const needsHuman = (text: string) => ACUTE.test(text.toLowerCase()) || HEAVY.test(text.toLowerCase());
 const ASKS = /\?|^\s*(hva|hvor|hvordan|hvilke\w*|hvem|hvorfor|når|kan jeg|må jeg|kommer jeg|trenger jeg|er det|finnes|får jeg|kan man|må man)\b/;
 
 /** The study or job a question is about: "psykologi i oslo", "siving på ntnu". */

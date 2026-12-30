@@ -10,6 +10,7 @@ import { ACTIVE_THEMES, STUDY_ITEMS } from "@/lib/catalog";
 import { FAQ } from "@/lib/data";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/site";
+import { StartPage } from "@/components/StartPage";
 import { SearchBox } from "@/components/SearchBox";
 import { SUGGESTIONS } from "@/lib/suggest";
 import { Team } from "@/components/Team";
@@ -56,6 +57,7 @@ export default function Home() {
         potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/utforsk?q={search_term_string}`, "query-input": "required name=search_term_string" },
       }} />
       <RevealObserver />
+      <StartPage />
 
       <section className="hero">
         <Hero3D film />

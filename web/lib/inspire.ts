@@ -19,9 +19,13 @@ export type InspireState = {
   shown: string[];
   /** What was talked about last, so "kommer jeg inn?" has something to point at. */
   topic: string;
+  /** Came from the quick test on the start page, so "try again" leads back there. */
+  quick?: boolean;
+  /** Whether this visitor has said yes to answers from the AI. Asked again on every visit. */
+  ai?: "yes" | "no";
 };
 
-export const FRESH: InspireState = { step: -1, text: "", picks: {}, others: {}, more: [], dropped: [], banned: [], boosts: [], chat: [], asked: [], shown: [], topic: "" };
+export const FRESH: InspireState = { step: -1, text: "", picks: {}, others: {}, more: [], dropped: [], banned: [], boosts: [], chat: [], asked: [], shown: [], topic: "", quick: false };
 
 let state = FRESH;
 const listeners = new Set<() => void>();

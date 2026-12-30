@@ -32,6 +32,7 @@
 
 /* Lånekassen: real rates, three numbers, then the fine print */
 .loan { max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+.guide-section > .loan { margin-top: 20px; }
 .loan-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; }
 .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--ground-2); }
 .seg button {
@@ -734,3 +735,17 @@
 .chat-foot .link-btn { min-height: 44px; }
 @media (max-width: 860px) { .chat-form { bottom: calc(56px + env(safe-area-inset-bottom, 0px)); padding-bottom: 12px; } }
 @media (prefers-reduced-motion: reduce) { .chat-log > li { animation: none; } }
+
+/* With results on screen, the drawing and intro step aside so the suggestions come first */
+.page:has(.quiz-result) > .page-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The AI in the chat: asked for first, and a calm sign that it is working */
+.chat { scroll-margin-top: 84px; }
+.chat-consent { scroll-margin: 90px 0 150px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; padding: 20px; border: 1px solid var(--rule); border-radius: 20px; background: var(--field); }
+.chat-wait span { display: inline-flex; gap: 4px; margin-left: 8px; }
+.chat-wait i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: chat-dot 1200ms ease-in-out infinite; }
+.chat-wait i:nth-child(2) { animation-delay: 160ms; }
+.chat-wait i:nth-child(3) { animation-delay: 320ms; }
+@keyframes chat-dot { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
+.quiz-ask { margin-top: 32px; padding: 24px; border-radius: 20px; background: var(--tint); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+@media (prefers-reduced-motion: reduce) { .chat-wait i { animation: none; } }
